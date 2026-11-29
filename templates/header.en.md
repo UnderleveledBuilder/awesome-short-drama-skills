@@ -10,7 +10,7 @@ Most projects come from China's short-drama scene (Hongguo, Douyin and others), 
 
 {{count}} skill projects + {{platforms}} related open-source platforms · metadata updated {{updated}}
 
-✍️ **Write a script without installing anything**: [dramawriter](https://write.shortdramaskills.com) is a site made by this list's maintainer. You write one sentence; three skills from "Which skill to install for scripts" below (zenstory, Shanyin and jtydhr88) each write a pitch, and you pick one blind, then see who wrote it. The pitches, the full skeleton, the characters and outline episodes 1–5 are free; after that you pay with credits. It has no effect on what gets listed or how it ranks.
+✍️ **Write a script without installing anything**: [dramawriter](https://write.shortdramaskills.com/?from=gh-drama-en) is a site made by this list's maintainer. You write one sentence; three skills from "Which skill to install for scripts" below (zenstory, Shanyin and jtydhr88) each write a pitch, and you pick one blind, then see who wrote it. The pitches, the full skeleton, the characters and outline episodes 1–5 are free; after that you pay with credits. It has no effect on what gets listed or how it ranks.
 
 ## Which skill to install for scripts
 

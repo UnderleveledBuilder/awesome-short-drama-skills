@@ -10,7 +10,7 @@
 
 收录 {{count}} 个 skill 项目 + {{platforms}} 个相关开源平台 · 元数据更新于 {{updated}}
 
-✍️ **不想自己装，直接写剧本**：[dramawriter](https://write.shortdramaskills.com) 是本清单维护者做的网站。你写一句话，下面「写剧本装哪个」里的 zenstory、山音、jtydhr88 三个 skill 各写一份方案，你盲选，选完才揭晓是谁写的。方案、全剧骨架、人物和分集大纲前 5 集免费，往后按积分付费。它不影响收录和排名。
+✍️ **不想自己装，直接写剧本**：[dramawriter](https://write.shortdramaskills.com/?from=gh-drama) 是本清单维护者做的网站。你写一句话，下面「写剧本装哪个」里的 zenstory、山音、jtydhr88 三个 skill 各写一份方案，你盲选，选完才揭晓是谁写的。方案、全剧骨架、人物和分集大纲前 5 集免费，往后按积分付费。它不影响收录和排名。
 
 ## 写剧本装哪个
 
