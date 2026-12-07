@@ -425,7 +425,7 @@ models  = ["seedance"]
 checked = 2026-11-16
 
 [[skills]]
-repo    = "ADC1920/AI-Short-Drama-Studio"
+repo    = "QIUZHI27/AI-Short-Drama-Studio"
 desc    = "AI 短剧/短视频工作室：十段弹性路由，从概念到出片发布每段可单独进入，28 个机检脚本，即梦 Seedance 出片"
 desc_en = "AI short-drama and short-video studio: ten flexible stages from concept to release, each enterable on its own, with 28 self-checking scripts and Seedance (Jimeng) for video."
 group   = "pipeline"

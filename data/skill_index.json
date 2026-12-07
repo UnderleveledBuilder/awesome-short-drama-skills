@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-11-30",
+  "fetched_at": "2026-12-07",
   "repos": {
     "0xsline/short-drama": {
       "branch": "main",
@@ -196,17 +196,6 @@
       ],
       "total": 1
     },
-    "ADC1920/AI-Short-Drama-Studio": {
-      "branch": "main",
-      "skills": [
-        {
-          "description": "AI 短剧与短视频工作室（双形态·十段弹性路由）：概念→角色→世界观→分场→剧本融合→资产→表演→分镜提示词→出片→后期发布，每段可单独进入也可顺序推进，上游改动只标下游过期。用于 AI 短剧、漫剧、动态漫、竖屏微短剧、60 秒内短视频、口播脚本、开场钩子、发布文案与标签；提到即梦短剧工作室、Seedance、DreamScript、Anycook、DreamShot、宫格分镜、@素材引用、素材锚点、角色设定卡、画风三层、光影三件套、运镜三参数、多集项目、连续性台账、段缝衔接、转场、视频延长、配音/TTS、人脸审核、审核敏感词、否定约束失效、分镜提示词、关键帧、三层工艺分离、多人戏调度、场景…",
-          "name": "ai-short-drama-studio",
-          "path": "SKILL.md"
-        }
-      ],
-      "total": 1
-    },
     "AharaOoO/acheng-director-skill": {
       "branch": "main",
       "skills": [
@@ -288,54 +277,54 @@
           "path": "agent_runtime_profile/.claude/skills/adapt-custom-endpoint/SKILL.md"
         },
         {
-          "description": "在剪辑时间线上剪辑一集，并按要求出成片或导出剪映草稿。本集视频已齐、要剪一版时使用；用户按片段编号提出修改（如「c3 太拖」），或要求配 BGM、出成片、导出剪映草稿、复制或重命名剪辑时间线、回到旧修订时，也使用本 skill。",
+          "description": "在剪辑时间线上剪辑一集、审片挑版本、配 BGM、删除或回滚时间线，并按要求出成片或导出剪映草稿。本集视频已齐要剪一版，或用户要求调整片段、配乐、整理时间线与出片时使用。",
           "name": "edit-video",
           "path": "agent_runtime_profile/.claude/skills/edit-video/SKILL.md"
         },
         {
-          "description": "统一资产生成 skill：接受 `--type=character|scene|prop|product`，或不传自动扫所有 pending（缺 sheet）资源并按类型分发。当用户说“生成角色图”/“生成场景图”/“生成道具图”/“生成商品图”、想为新资产创建参考图、或有资产缺少 *_sheet 时使用。",
+          "description": "为项目的角色、场景、道具、商品及角色衍生生成或整理资产图，涵盖状态查询、提示词预览、版本回滚、衍生管理、本地全局资产库复用与审图检查点。当用户要求生成/重画/编辑资产图、管理角色衍生或跨项目复用本地全局资产时使用。",
           "name": "generate-assets",
           "path": "agent_runtime_profile/.claude/skills/generate-assets/SKILL.md"
         },
         {
-          "description": "生成宫格分镜图。当用户说\"生成宫格\"、\"宫格生图\"、\"用宫格装配生成分镜\"时使用。自动按 segment_break 分组，选择最优宫格大小，生成链式过渡帧宫格联合图；用户审阅联合图并同意后，再切分落格为各分镜的起始分镜图。",
+          "description": "查询多宫格能力与联合图清单、生成或重绘宫格联合图、回滚宫格版本并在用户同意后切分落格。当用户要求开启或使用宫格分镜、查看或重绘某张宫格联合图、切分宫格时使用。",
           "name": "generate-grid",
           "path": "agent_runtime_profile/.claude/skills/generate-grid/SKILL.md"
         },
         {
-          "description": "为 TTS 项目生成旁白配音。首轮自动剪辑需补齐配音、用户要求生成或重合成某个剧本条目或某集配音、或批次中断需恢复时使用。",
+          "description": "查询音频能力与可用音色、配置项目 TTS、生成或重合成旁白配音、回滚配音版本，以及按两步完成角色声音样例生成与采用。当用户要求配音、选音色、生成角色音色样例或恢复中断配音批次时使用。",
           "name": "generate-narration-audio",
           "path": "agent_runtime_profile/.claude/skills/generate-narration-audio/SKILL.md"
         },
         {
-          "description": "提示词编写：调用项目配置的文本模型，为正式脚本中待编写的分镜 / 视频单元补出 image_prompt 与 video_prompt（参考生视频改写单元正文）；ad 项目尚无正式脚本时整份生成。由 create-episode-script 子智能体调用，输入是正式脚本自身的内容与 project.json。",
+          "description": "单集脚本规划、内容确认、创建空白脚本与提示词编写。调用项目文本模型生成或修改 script_plan，确认转为正式脚本，或为正式脚本待编写条目补出 image_prompt / video_prompt（广告项目尚无正式脚本时整份生成）。",
           "name": "generate-script",
           "path": "agent_runtime_profile/.claude/skills/generate-script/SKILL.md"
         },
         {
-          "description": "为分镜生成分镜图。当用户说\"生成分镜\"、\"预览分镜画面\"、想重新生成某些分镜图、或剧本中有分镜缺少分镜图时使用。自动保持角色和画面连续性。",
+          "description": "为分镜生成、预览、局部编辑、配置尾帧或回滚分镜图。当用户说「生成分镜」「预览分镜提示词」「选尾帧」「重画或修改某些分镜图」或剧本有分镜缺少分镜图时使用。",
           "name": "generate-storyboard",
           "path": "agent_runtime_profile/.claude/skills/generate-storyboard/SKILL.md"
         },
         {
-          "description": "为分镜或自包含视频单元生成视频。当用户要求生成或重做视频时使用；支持整集、单项与批量自选。",
+          "description": "为分镜或自包含视频单元生成、预检报价、重做、版本回滚、接续失败下载或排障视频任务。当用户要求生成/重做视频、预览视频提示词、查看视频费用或处理中断的视频批次时使用。",
           "name": "generate-video",
           "path": "agent_runtime_profile/.claude/skills/generate-video/SKILL.md"
         },
         {
-          "description": "项目管理工具集。使用场景：新增/修改角色/场景/道具到 project.json（经 patch_project 工具，按 table+name upsert）、级联重命名资产（rename_asset 工具）、合并同一身份被重复登记的资产（merge_asset 工具）、写顶层 settings 字段、编辑项目概述 overview，以及查询视频模型能力（get_video_capabilities）。分集规划不在本 skill：走 mcp__arcreel__plan_episodes / reset_episode_planning 服务端工具。",
+          "description": "项目创作配置、分集生命周期、资产与角色衍生整理、本地全局资产库复用、全媒体版本回滚、任务/费用排障与四类模型能力查询。需要改项目设置、增删移集、重命名/合并/删除资产或衍生、查能力或查费用任务时使用。",
           "name": "manage-project",
           "path": "agent_runtime_profile/.claude/skills/manage-project/SKILL.md"
+        },
+        {
+          "description": "编排 ArcReel 视频项目的端到端制作工作流（覆盖剧情演绎、旁白/解说、广告/短片）。当用户要求新建或继续项目、推进下一步、查看进度、拆集或走完制作流程时使用；仅执行单项资产、分镜或剪辑操作时直接用对应专项 skill。",
+          "name": "video-workflow",
+          "path": "agent_runtime_profile/.claude/skills/video-workflow/SKILL.md"
         },
         {
           "description": "将当前 Agent 宿主连接到 ArcReel 远程 MCP 服务并验证访问。",
           "name": "setup-arcreel-skills",
           "path": "skills/setup-arcreel-skills/SKILL.md"
-        },
-        {
-          "description": "当用户要求创建视频、新建或继续项目、推进下一步、检查进度、完成或导出时，编排 ArcReel 视频项目。用于端到端工作流请求，不用于仅编辑某个现有产物。",
-          "name": "video-workflow",
-          "path": "skills/video-workflow/SKILL.md"
         }
       ],
       "total": 11
@@ -880,6 +869,17 @@
         }
       ],
       "total": 2
+    },
+    "QIUZHI27/AI-Short-Drama-Studio": {
+      "branch": "main",
+      "skills": [
+        {
+          "description": "AI 短剧与短视频工作室（双形态·十段弹性路由）：概念→角色→世界观→分场→剧本融合→资产→表演→分镜提示词→出片→后期发布，每段可单独进入也可顺序推进，上游改动只标下游过期。用于 AI 短剧、漫剧、动态漫、竖屏微短剧、60 秒内短视频、口播脚本、开场钩子、发布文案与标签；提到即梦短剧工作室、Seedance、DreamScript、Anycook、DreamShot、宫格分镜、@素材引用、素材锚点、角色设定卡、画风三层、光影三件套、运镜三参数、多集项目、连续性台账、段缝衔接、转场、视频延长、配音/TTS、人脸审核、审核敏感词、否定约束失效、分镜提示词、关键帧、三层工艺分离、多人戏调度、场景…",
+          "name": "ai-short-drama-studio",
+          "path": "SKILL.md"
+        }
+      ],
+      "total": 1
     },
     "Shanyin-ai/shanyin-director-master": {
       "branch": "main",
@@ -2745,7 +2745,7 @@
           "path": "skills/kling-ai-generate-video/SKILL.md"
         },
         {
-          "description": "Handle Kling AI / 可灵 requests in Claude Code, including prompt-only planning, missing-asset next steps, generation preparation and approved image/video creation. Route creative work to the dedicated Skills; manage Elements, motion library, uploads, credits, existing tasks and account switching thro…",
+          "description": "Handle Kling AI / 可灵 requests in Claude Code, discover and use official creative workflow Skills through skill_catalog, or route unmatched image/video work to the bundled Skills. Manage Elements, motion library, uploads, credits, existing tasks and account switching through the remote MCP.",
           "name": "kling-ai",
           "path": "skills/kling-ai/SKILL.md"
         }
@@ -2856,12 +2856,17 @@
       "branch": "main",
       "skills": [
         {
+          "description": "为真人质感 AI 视频生成中文提示词与执行管线，覆盖两类任务：(1) 单条人物图生视频——用一张人物照做出不换脸、有真人质感的中文提示词与防崩负面词；(2) 多镜头叙事短片——把故事做成文→资→视→剪的分镜短片，产出角色/场景资产提示词、Seedance 分镜提示词与带对白口型的成片。用户发来人物照片想做逼真视频、写图生视频/Muse/Seedance 提示词、解决换脸/AI味/机械眨眼，或要把自己的人物图套进别人的爆款提示词，或要做故事短片/分镜/成片/多镜头叙事时，都应使用本 Skill。",
+          "name": "realistic-portrait-video",
+          "path": "skills/realistic-portrait-video/SKILL.md"
+        },
+        {
           "description": "生成 AI 短视频（Seedance 2.0 / 即梦 / 小云雀）分镜提示词的专家。当用户想生成任何形式的短视频提示词、视频脚本、分镜脚本时使用——包括但不限于：剧情/叙事视频、打斗/动作视频、风景旅拍、短剧、伪纪录片、家装空间漫游、UI 产品宣传片、口播视频、音乐卡点、品牌广告片 TVC、产品展示、电商带货视频（抖音/TikTok）、真人感种草/探店视频、视频延长或改剧情。只要用户提到\"生成视频提示词\"、\"帮我写分镜\"、\"做个短视频\"、\"带货视频\"、\"产品广告\"等就应触发。",
           "name": "seedance-video-prompt",
           "path": "skills/seedance-video-prompt/SKILL.md"
         }
       ],
-      "total": 1
+      "total": 2
     },
     "liangdabiao/seedance-storyboard-generator-realman": {
       "branch": "main",
@@ -2988,7 +2993,7 @@
       "branch": "master",
       "skills": [
         {
-          "description": "抖音/红果爆款短剧工业化编剧超级系统 v5.1。纯剧本引擎（全赛道公开通用版，不含制作衔接）。核心：动态按需挂载矩阵（10交互模式x仅挂载核心文件，防Context爆炸）、情绪契约单元链往返法+四级被看见圈层阶梯（L1~L4防中后段注水）、40赛道题材全图（男频12/女频14/中性14）、立项常识与礼法逻辑排雷清单+六栏世界规则卡（支持extract_world_rules自动反填）、前三集极速进场五步拍点+女频A/B双轨进场制（前5句挑明算盘+第1集半场必亮首张反制牌）、六母型钩子库+五大断章公式、A~I九类反转手段轮换矩阵+抗上下文压缩滚动递进状态包（rolling_checkpoint…",
+          "description": "抖音/红果爆款短剧工业化编剧超级系统 v6.0（2026-12 广电专项治理与精品化大升级版）。纯剧本引擎（国内精品专用 × 海外双轨兼容，不含制作衔接）。核心：动态按需挂载矩阵（10交互模式x仅挂载核心文件，防Context爆炸）、情绪契约单元链往返法+四级被看见圈层阶梯（L1~L4防中后段注水）、50赛道双轨题材全图（原40赛道分级标注国内去套路改造/海外保留｜国内限流，覆盖平台优先鼓励的五大正向宏大叙事方向（玄幻修仙/古代言情/武侠/游戏/正向男频，减少无脑爽文套路）+ 全量新增10条精品新赛道（含新武侠/游戏电竞冒险+人间烟火/职业写实/实用科普/地方美食文旅/中式科幻/历史切片名著…",
           "name": "short-drama-factory",
           "path": "SKILL.md"
         }
@@ -3162,7 +3167,7 @@
       "branch": "main",
       "skills": [
         {
-          "description": "Use when creating, continuing, revising, or reviewing Chinese novels and screenplays that need persistent outlines, character state, abilities, inventory, continuity, or author controls, including projects started from a source package.",
+          "description": "Use when creating, continuing, revising, or reviewing Chinese screenplays (feature, series, short drama, animation) or novels that need persistent outlines, character state, abilities, inventory, continuity, or author controls. Drafts with isolated writer subagents, extracts state with an extractor…",
           "name": "write-chinese-long-screenplay",
           "path": "integrations/write-chinese-long-screenplay/SKILL.md"
         },
