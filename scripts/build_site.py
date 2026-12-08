@@ -325,14 +325,28 @@ class Site:
     def write_href(self, lang: str, src: str) -> str:
         return f"{WRITE_URL}?from={src}" + ("&lang=en" if lang == "en" else "")
 
-    def write_box(self, lang: str, src: str, title: str, note: str) -> str:
-        """深色框：一句话的输入框和黄按钮，带着这句话去写（write.js）。不开脚本也能点「直接去写」。"""
+    def writer_links(self, lang: str, repo: str) -> str:
+        """三位编剧的项目页：「看范例」去写作站的范例页、按这个 skill 演一遍；「用它写」带着这个 skill 进写作站首页。
+        写作站 12-08 起认 skill=（大小写照仓库名），只接了 WRITERS 这三个；from= 记是哪个按钮。"""
+        owner = repo.split("/")[0].lower()
+        q = urllib.parse.quote(repo, safe="/")
+        en = "&lang=en" if lang == "en" else ""
+        sample = f"{WRITE_URL}sample?skill={q}&from=sds-sample-{owner}{en}"
+        writer = f"{WRITE_URL}?skill={q}&from=sds-writer-{owner}{en}#write"
+        return (f'<div class="write-links"><a class="btn" href="{e(sample)}">{L(lang, "看它写出来的范例", "See a sample it wrote")}</a>'
+                f'<a class="btn" href="{e(writer)}">{L(lang, "用这个 skill 写一部", "Write a drama with this skill")}</a></div>')
+
+    def write_box(self, lang: str, src: str, title: str, note: str, skill: str | None = None) -> str:
+        """深色框：一句话的输入框和黄按钮，带着这句话去写（write.js）。不开脚本也能点「直接去写」。
+        skill：三位编剧的项目页传仓库名，框里多两个按钮（writer_links），输入框也带着 skill= 过去。"""
         lang_field = '<input type="hidden" name="lang" value="en">' if lang == "en" else ""
+        skill_field = f'<input type="hidden" name="skill" value="{e(skill)}">' if skill else ""
         return (f'<form class="write-box" data-write data-write-entry="{src}" action="{WRITE_URL}" method="get">'
                 f'<p class="write-title">{title}</p><p class="write-note">{note}</p>'
+                f'{self.writer_links(lang, skill) if skill else ""}'
                 f'<textarea rows="3" maxlength="{WRITE_MAX}" aria-label="{e(L(lang, "一句话的故事", "Your story in one sentence"))}" '
                 f'placeholder="{e(L(lang, "用一句话说你的故事：谁，想要什么，被什么拦着", "Your story in one sentence: who wants what, and what stands in the way"))}"></textarea>'
-                f'<input type="hidden" name="from" value="{src}">{lang_field}'
+                f'{skill_field}<input type="hidden" name="from" value="{src}">{lang_field}'
                 f'<div class="write-row"><button class="btn primary" type="submit">{L(lang, "让三位编剧接这句话", "Have three writers pitch this")}</button>'
                 f'<a class="write-go" href="{e(self.write_href(lang, src))}">{L(lang, "直接去写剧本网站 →", "Go to the writing site →")}</a></div>'
                 f'<p class="write-fine">{L(lang, "dramawriter 是本站维护者做的写剧本网站。它不影响收录和排名，我们也不写自己的创作 skill。", "dramawriter is a script-writing site made by the people behind this one. It has no effect on what gets listed or how it ranks, and we do not write creative skills of our own.")}</p>'
@@ -893,7 +907,8 @@ class Site:
                 lang, f"sds-writer-{s['repo'].split('/')[0].lower()}",
                 L(lang, "不装也能用：让这位编剧写你的点子", "No install needed: have this writer pitch your idea"),
                 L(lang, f"在 dramawriter 写一句话，{name} 和另外两位编剧各写一份方案；你盲选，选完才揭晓是谁写的。",
-                  f"Write one sentence on dramawriter; {name} and two other writers each write a pitch. You pick blind, then see who wrote it."))
+                  f"Write one sentence on dramawriter; {name} and two other writers each write a pitch. You pick blind, then see who wrote it."),
+                skill=s["repo"])
         elif s["group"] in WRITE_GROUPS and set(s["stages"]) & set(WRITE_STAGES):
             entry = self.write_bar(lang, "sds-skill")
         body = f"""{self.h1(lang, name, ours=False)}

@@ -297,6 +297,9 @@ h1.display { font-size: var(--fs-display-m); font-stretch: var(--narrow); line-h
 .write-box .btn.primary, .write-bar .btn.primary { min-height: var(--control); padding: 0 var(--s-6); background: var(--subtitle); border-color: var(--subtitle); color: var(--ink); font-size: var(--fs-16); }
 .write-box .btn.primary:hover, .write-bar .btn.primary:hover { background: var(--subtitle-hover); border-color: var(--subtitle-hover); }
 .write-box :focus-visible, .write-bar :focus-visible { outline-color: var(--subtitle); }
+.write-links { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.write-links .btn { border-color: var(--on-ink-line); color: var(--on-ink); }
+.write-links .btn:hover { background: none; border-color: var(--on-ink-fog); }
 .write-go { font-size: var(--fs-14); color: var(--on-ink-slate); text-decoration-color: var(--on-ink-fog); }
 .write-go:hover { color: var(--on-ink); }
 .write-fine { margin: 0; font-size: var(--fs-13); color: var(--on-ink-fog); }
