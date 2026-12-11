@@ -94,7 +94,11 @@ WANT = ["lixiaoxiao9888-create/manju-laoli-skill", "lixiaoxiao9888-create/short-
 FREE = {"zh": "免费：三种写法各写一份方案（不用登录，每天 3 次）+ 前 5 集分集大纲和第 1 集剧本（登录以后）",
         "en": "Free: Three ways of writing pitch it (no sign-in, 3 a day) + outline episodes 1–5 and the script of episode 1 (after signing in)"}
 SCENE_FREE = {"zh": "登录后免费写第 1 场的分镜", "en": "Sign in to storyboard scene 1 free"}
-OURS = {"zh": "本站的在线写剧工具，不影响收录和排名。", "en": "This site's own online writing tool; it has no effect on listing or ranking."}
+# 写剧站对外的名字（12-11：下面的中英文名字是占位，Liam 想要更平台化的名字，定了只改这一处）。导航、框里的话、关于页、教程
+# 都从这里取；web/content 里写 {{agent}}。生成时如果别处又把名字写死了，会打一行提示。
+AGENT = {"zh": "短剧 Agent", "en": "Short Drama Agent"}
+OURS = {"zh": f"本站的{AGENT['zh']}：在线替你跑清单里的 skill，不影响收录和排名。",
+        "en": f"This site's {AGENT['en']}: it runs skills from this list online for you, and has no effect on listing or ranking."}
 # 生成完扫一遍：把 skill 叫成「编剧」「writer」的说法不该再出现（skill 名字和引用的原文除外）
 WRITER_WORDS = re.compile(r"[三两几这那每一]位编剧|编剧各写|\b(?:three|two other|this|the three) (?:AI )?writers?\b", re.I)
 
@@ -377,9 +381,9 @@ class Site:
                 f'placeholder="{e(L(lang, "用一句话说你的故事：谁，想要什么，被什么拦着", "Your story in one sentence: who wants what, and what stands in the way"))}"></textarea>'
                 f'{skill_field}<input type="hidden" name="from" value="{src}">{lang_field}'
                 f'<div class="write-row"><button class="btn primary" type="submit">{L(lang, "让三个 skill 接这句话", "Have three skills pitch this")}</button>'
-                f'<a class="write-go" href="{e(self.write_href(lang, src))}">{L(lang, "直接去写 →", "Open the writing tool →")}</a></div>'
+                f'<a class="write-go" href="{e(self.write_href(lang, src))}">{L(lang, f"直接打开{AGENT['zh']} →", f"Open the {AGENT['en']} →")}</a></div>'
                 f'{more}'
-                f'<p class="write-fine">{fine}{L(lang, "本站的在线写剧工具，不影响收录和排名；我们也不写自己的创作 skill。", "This site\'s own online writing tool. It has no effect on what gets listed or how it ranks, and we do not write creative skills of our own.")}</p>'
+                f'<p class="write-fine">{fine}{OURS[lang]}{L(lang, "我们也不写自己的创作 skill。", " We do not write creative skills of our own.")}</p>'
                 f'</form>')
 
     def write_bar(self, lang: str, src: str) -> str:
@@ -509,6 +513,8 @@ class Site:
         nav = "".join(
             f'<a href="{url(lang, p)}"{" aria-current=\"page\"" if p == path or (p != "/" and path.startswith(p)) else ""}>'
             f'{e(L(lang, zh, en))}</a>' for p, zh, en in NAV)
+        # 导航最后一个：去写剧站首页（名字见 AGENT），from=sds-nav；黄字在深色底上（字幕黄只出现在深色上）
+        nav += f'<a class="nav-agent" href="{e(self.write_href(lang, "sds-nav"))}" data-write-entry="sds-nav">{AGENT[lang]}</a>'
         head_ld = "".join(ld(x) for x in [*jsonld, crumb_ld] if x)
         og_image = BASE + SITE["og_image"]
         doc = f"""<!doctype html>
@@ -738,7 +744,7 @@ class Site:
 </section>
 <section class="landing-part" aria-labelledby="who">
 <h2 id="who">Who makes it</h2>
-<p>The writing tool above, dramawriter, is this site's own: you write one sentence and a few script-writing skills from this list each write a pitch. It has no effect on what gets listed or how it ranks, and we do not write creative skills of our own, so none of our own projects are in the tests or the rankings. <a href="{url("en", "/about/")}">About this list →</a></p>
+<p>The {AGENT['en']} above is this site's own: it runs skills from this list online for you. You write one sentence and a few script-writing skills from this list each write a pitch. It has no effect on what gets listed or how it ranks, and we do not write creative skills of our own, so none of our own projects are in the tests or the rankings. <a href="{url("en", "/about/")}">About this list →</a></p>
 </section>
 """
 
@@ -759,7 +765,7 @@ class Site:
             f"{e(s['skill'])} and two other skills each pitch it; you pick blind, then see who wrote it. "
             f"{FREE['en']}.")
         body = (f'<article class="sample">{self.h1("en", s["title"], ours=False)}'
-                f'<p class="sample-stamp">First {s["shown"]} episodes. Written by AI with {repo_link}{" and " + e(model) if model else ""}, on dramawriter. Unedited.</p>'
+                f'<p class="sample-stamp">First {s["shown"]} episodes. Written by AI with {repo_link}{" and " + e(model) if model else ""}, on this site\'s {AGENT["en"]}. Unedited.</p>'
                 f'<dl class="facts">{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl>'
                 f'<div class="script">{script_html(s["script"])}</div>'
                 f'<p class="sample-end">That is the first {s["shown"]} of {s["total"]} episodes. The rest are not published here.</p>'
@@ -1035,7 +1041,7 @@ class Site:
                 skill=s["repo"])
         elif s["repo"] == STORYBOARD_SKILL:
             sample = self.write_href(lang, "sds-sample-shuohao", "sample/storyboard")
-            door = (f'<p class="write-line">{L(lang, "在线写剧站的分镜一步，用的就是这个仓库里的 novel-storyboard。", "The storyboard step of this site\'s online writing tool uses novel-storyboard from this repo.")}'
+            door = (f'<p class="write-line">{L(lang, f"{AGENT['zh']}的分镜一步，用的就是这个仓库里的 novel-storyboard。", f"The {AGENT['en']}\'s storyboard step uses novel-storyboard from this repo.")}'
                     f' <a href="{e(sample)}">{L(lang, "看一份它写的分镜 →", "See a storyboard it wrote →")}</a></p>'
                     + self.video_door(lang, self.video_key(s.get("models", []))))
         elif s["repo"] in WANT:
@@ -1123,14 +1129,14 @@ class Site:
         fields = {k.strip(): v.strip() for k, v in fields.items()}
         body = self.fill(raw[m.end():], lang)
         if "write_title" in fields:
-            body += self.write_box(lang, f"sds-guide-{slug.rsplit('/', 1)[-1]}", e(fields["write_title"]),
-                                   e(fields.get("write_note", "")))
+            body += self.write_box(lang, f"sds-guide-{slug.rsplit('/', 1)[-1]}", e(self.fill(fields["write_title"], lang)),
+                                   e(self.fill(fields.get("write_note", ""), lang)))
         if slug == "evals":
             body = self.evals_entry(body, lang)
         if slug == "guides/install":
             body = (f'<p class="write-line" data-write-entry="sds-guide-install">'
-                    + L(lang, f'不想装？<a href="{e(self.write_href(lang, "sds-guide-install"))}">用本站的在线写剧工具写一句话</a>，三个 skill 各写一份方案。',
-                        f'Rather not install? <a href="{e(self.write_href(lang, "sds-guide-install"))}">Write one sentence in this site\'s online writing tool</a> and three skills each pitch it.')
+                    + L(lang, f'不想装？<a href="{e(self.write_href(lang, "sds-guide-install"))}">在本站的{AGENT['zh']}里写一句话</a>，三个 skill 各写一份方案。',
+                        f'Rather not install? <a href="{e(self.write_href(lang, "sds-guide-install"))}">Write one sentence in this site\'s {AGENT['en']}</a> and three skills each pitch it.')
                     + "</p>" + body)
         updated = fields.get("updated", self.d.updated)
         path = f"/{slug}/"
@@ -1176,7 +1182,7 @@ class Site:
         wx = SITE["wechat"]["name"]
         langs = [s["lang"] for s in d.skills]
         repl = {
-            "count": str(len(d.indexed)), "platforms": str(len(d.skills) - len(d.indexed)),
+            "agent": AGENT[lang], "count": str(len(d.indexed)), "platforms": str(len(d.skills) - len(d.indexed)),
             "ignored": str(len(d.ignored)), "updated": d.updated, "repo_url": REPO_URL,
             "skill_files": str(sum(len(v.get("skills", [])) for v in d.index.values())),
             "lang_zh": str(langs.count("zh")), "lang_en": str(langs.count("en")), "lang_multi": str(langs.count("multi")),
@@ -1479,6 +1485,12 @@ def main() -> None:
     if named:
         print(f"提示：{len(named)} 页把 skill 叫成了「编剧」或 writer（{'、'.join(named[:5])}{' 等' if len(named) > 5 else ''}），"
               "改成「三个 skill 各写一份方案」这类说法。")
+    # 写剧站的名字只放在 AGENT 一处（T196）：别处写死了，改名时会漏
+    stuck = [f"{p.relative_to(ROOT)}:{i}" for p in [ROOT / "scripts" / "build_site.py", *sorted((WEB / "content").rglob("*.html"))]
+             for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1)
+             if any(v in line for v in AGENT.values()) and not line.startswith("AGENT = ")]
+    if stuck:
+        print(f"提示：写剧站的名字写死在 {'、'.join(stuck[:5])}；改成从 AGENT 取（content 里写 {{{{agent}}}}）。")
     if args.serve:
         handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=DIST)
         print("预览：http://localhost:8000")

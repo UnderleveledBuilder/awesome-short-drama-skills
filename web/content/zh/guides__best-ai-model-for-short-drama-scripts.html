@@ -6,16 +6,16 @@ crumb: 哪个模型写剧本好
 kind: 实测
 updated: 2026-12-11
 write_title: 用你自己的点子比一比
-write_note: 写剧本网站上可以自己选模型，也可以勾几个模型同一种写法各写一份方案，并排盲着挑。默认模型是 DeepSeek V4.1 Flash，不用登录就能写；Claude Opus 5.5 这类带锁的模型要用积分。
+write_note: {{agent}}里可以自己选模型，也可以勾几个模型同一种写法各写一份方案，并排盲着挑。默认模型是 DeepSeek V4.1 Flash，不用登录就能写；Claude Opus 5.5 这类带锁的模型要用积分。
 -->
 <p class="lead"><strong>在我们测的四个模型里，Claude Opus 5.5 写的方案和大纲最好；最便宜的 DeepSeek V4.1 Flash 第二，贵几十倍的 Gemini 4 Carbon 和贵几倍的 DeepSeek V4 Pro 都输给了它。但第 1 集剧本 Flash 反而赢了 Opus，差别要细看才看得出。</strong>AI 读者回答“如果花钱买，哪份值”，24 票全投给 Opus；Flash 对 Carbon、对 Pro 都是 8 比 0；第 1 集单独投票，Flash 对 Opus 6 比 2。另一个发现：同一个模型“思考”开到多深，差别可能比换模型还大。下面是怎么测的、输赢在哪、每步花多少钱和等多久，以及这次测试说明不了什么。</p>
 
 <h2>怎么测的</h2>
 <ul>
   <li><strong>时间</strong>：2026 年 12 月 10 日。</li>
-  <li><strong>两个点子</strong>，都是我们写剧本网站上的范例，不是用户写的：①“外卖员发现，自己这个月送的每一单，订餐备注都是一个死人的遗言。”（60 集）②“照《扮穷走亲戚，众人追悔莫及》的打法写一部新剧：换到古代宫廷，主角是刚进宫的宫女”（80 集）。</li>
+  <li><strong>两个点子</strong>，都是本站{{agent}}上的范例，不是用户写的：①“外卖员发现，自己这个月送的每一单，订餐备注都是一个死人的遗言。”（60 集）②“照《扮穷走亲戚，众人追悔莫及》的打法写一部新剧：换到古代宫廷，主角是刚进宫的宫女”（80 集）。</li>
   <li><strong>同一套写法</strong>：都用 <a href="/skills/jtydhr88/screenwriting-skills/">screenwriting-skills</a> 这个剧本 skill 的原文当系统提示，按同样三步问：先要方案，再要前 5 集大纲，再要第 1 集剧本。每个模型每步只写一次，不挑、不重试。</li>
-  <li><strong>四个模型</strong>按我们写剧本网站当天的设置跑：DeepSeek V4.1 Flash 默认会思考；Gemini 4 Carbon 是低档思考；Claude Opus 5.5 是高档思考（只有它走的是 Anthropic 自己的接口；当天网站上经 OpenRouter 给它的是低档）；DeepSeek V4 Pro 没有思考（调用记录里思考用的 token 是 0，这是我们当时的设置问题，后面单独说）。</li>
+  <li><strong>四个模型</strong>按本站{{agent}}当天的设置跑：DeepSeek V4.1 Flash 默认会思考；Gemini 4 Carbon 是低档思考；Claude Opus 5.5 是高档思考（只有它走的是 Anthropic 自己的接口；当天网站上经 OpenRouter 给它的是低档）；DeepSeek V4 Pro 没有思考（调用记录里思考用的 token 是 0，这是我们当时的设置问题，后面单独说）。</li>
   <li><strong>读者</strong>：Claude Sonnet 5.5 当主读者。四个模型两两配对，6 对，每对每个点子请 4 位读者，共 48 次；另请 GPT（Codex）读 24 次做对照。读者不知道哪份是谁写的，先读哪份是打乱的，任务书写明篇幅长短不算优点也不算缺点。</li>
   <li><strong>两个问题</strong>：观众更想接着看哪份；如果你花钱买，哪份值。另做了一组快读，只给开头 400 字。</li>
 </ul>
