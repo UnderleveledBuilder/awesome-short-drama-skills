@@ -69,11 +69,34 @@ TUTORIALS = ["what-is-ai-short-drama", "best-ai-model-for-short-drama-scripts"]
 
 # 写剧本的网站 write.shortdramaskills.com（dramawriter，本站维护者做的）。站内去那里的入口都带 from=，
 # 记下是从哪一处点过去的；英文页再带 lang=en。那边认 #idea= 里的话，填进输入框，不自动开写。
+# 站上不把 skill 叫「编剧」（Liam 12-11："放着skill的概念不用，用了个编剧的概念，徒增隔阂"）：说「三个 skill 各写一份方案」。
 WRITE_URL = "https://write.shortdramaskills.com/"
 WRITERS = {"zenstory-ai/drama-skills", "Shanyin-ai/shanyin-screenwriting-master", "jtydhr88/screenwriting-skills"}  # 它用的三个 skill
 WRITE_STAGES = ("character", "structure", "drafting")  # 人物、集纲、剧本：这几个阶段的列表页底部放一条入口
 WRITE_GROUPS = {"writing", "craft"}  # 编剧、编剧基本功：这两类里做上面几个阶段的 skill 页，底部放一条入口
 WRITE_MAX = 2000  # 那边输入框的字数上限
+
+# 门（T196，12-11）：流量大的页第一屏按来意放一扇门，去写剧站都带 from=，每扇门一个 from= 名（见 doors 的说明）。
+# 看漫剧、视频模型、全流程、分镜的人：「已有剧本或小说？贴进来，出分镜和 <视频模型> 提示词」。
+# 写剧站能出提示词的视频模型只有这几种（它的 app/contract/video-targets.ts）；页上别的模型或没写模型的，说 Seedance。
+VIDEO_TARGETS = {"seedance": "Seedance", "minimax": "MiniMax H3"}
+VIDEO_GROUPS = {"pipeline", "visual"}  # 全流程、分镜和视觉：这两类的列表页和 skill 页放上面那扇门
+VIDEO_STAGES = ("storyboard", "prompt", "production")  # 分镜、提示词、出片：这几个阶段的列表页和做这些的 skill 页也放
+STORYBOARD_SKILL = "eternityspring/shuohao-skills"  # 写剧站的分镜一步用它的 novel-storyboard，页上照实说
+# 清单站流量最大、还没接上在线跑的 skill：页上照实说「还没接上」，点「我想在线用它」去写剧站，from=sds-want-<仓库名>，
+# 写剧站按人数决定先接谁。前 4 个 CTO 点名；后 6 个按 dramawriter-previews/skill-runner/tiers.tsv 只挑有许可证的第 1–4 档，
+# 按 11-09 到 12-07 AI 助手替用户读这一页的次数（geoseo）排。只有这几页放，列表卡片上不加任何「可在线跑」的标记（像排名）。
+WANT = ["lixiaoxiao9888-create/manju-laoli-skill", "lixiaoxiao9888-create/short-drama-factory", "mengxiujie/ManjuForge",
+        "adoria111/emma-screenwriting-skills", "OSideMedia/higgsfield-ai-prompt-skill", "LearnPrompt/awesome-seedance",
+        "smixs/visual-skills", "Vi7QY/screenwriter-skill", "A-cat-with-carrots/OnlyShot", "phileiny/h3-storyboard-skill"]
+# 讲免费范围的话一字照抄写剧站的文案（app/copy/zh.json、en.json），那边改了这里跟着改，不在这里另写许诺：
+# FREE 是 pricing.free.name 加 pricing.free.body；SCENE_FREE 是 login.scene.title（贴剧本以后第 1 场分镜免费，T169）。
+FREE = {"zh": "免费：三种写法各写一份方案（不用登录，每天 3 次）+ 前 5 集分集大纲和第 1 集剧本（登录以后）",
+        "en": "Free: Three ways of writing pitch it (no sign-in, 3 a day) + outline episodes 1–5 and the script of episode 1 (after signing in)"}
+SCENE_FREE = {"zh": "登录后免费写第 1 场的分镜", "en": "Sign in to storyboard scene 1 free"}
+OURS = {"zh": "本站的在线写剧工具，不影响收录和排名。", "en": "This site's own online writing tool; it has no effect on listing or ranking."}
+# 生成完扫一遍：把 skill 叫成「编剧」「writer」的说法不该再出现（skill 名字和引用的原文除外）
+WRITER_WORDS = re.compile(r"[三两几这那每一]位编剧|编剧各写|\b(?:three|two other|this|the three) (?:AI )?writers?\b", re.I)
 
 # 英文样稿：web/samples/en/<slug>.md，dramawriter 写的剧，只放开头几集剧本，原样不改。文件开头 <!-- --> 里是
 # title、genre、idea（那一句话）、skill（owner/repo）、model（写它的模型，可不写）、episodes（"3 of 60"）、written、order；
@@ -326,11 +349,11 @@ class Site:
 
     # ───────────────────────── 去写剧本的入口 ─────────────────────────
 
-    def write_href(self, lang: str, src: str) -> str:
-        return f"{WRITE_URL}?from={src}" + ("&lang=en" if lang == "en" else "")
+    def write_href(self, lang: str, src: str, path: str = "") -> str:
+        return f"{WRITE_URL}{path}?from={src}" + ("&lang=en" if lang == "en" else "")
 
     def writer_links(self, lang: str, repo: str) -> str:
-        """三位编剧的项目页：「看范例」去写作站的范例页、按这个 skill 演一遍；「用它写」带着这个 skill 进写作站首页。
+        """写剧站用的三个 skill 的项目页：「看范例」去写作站的范例页、按这个 skill 演一遍；「用它写」带着这个 skill 进写作站首页。
         写作站 12-08 起认 skill=（大小写照仓库名），只接了 WRITERS 这三个；from= 记是哪个按钮。"""
         owner = repo.split("/")[0].lower()
         q = urllib.parse.quote(repo, safe="/")
@@ -340,9 +363,11 @@ class Site:
         return (f'<div class="write-links"><a class="btn" href="{e(sample)}">{L(lang, "看它写出来的范例", "See a sample it wrote")}</a>'
                 f'<a class="btn" href="{e(writer)}">{L(lang, "用这个 skill 写一部", "Write a drama with this skill")}</a></div>')
 
-    def write_box(self, lang: str, src: str, title: str, note: str, skill: str | None = None) -> str:
+    def write_box(self, lang: str, src: str, title: str, note: str, skill: str | None = None, more: str = "",
+                  fine: str = "") -> str:
         """深色框：一句话的输入框和黄按钮，带着这句话去写（write.js）。不开脚本也能点「直接去写」。
-        skill：三位编剧的项目页传仓库名，框里多两个按钮（writer_links），输入框也带着 skill= 过去。"""
+        skill：写剧站用的三个 skill 的项目页传仓库名，框里多两个按钮（writer_links），输入框也带着 skill= 过去。
+        more：框里按钮下面再开的一扇门（首页的「已有剧本或小说」）；fine：框底小字前面加的一句（首页的免费范围）。"""
         lang_field = '<input type="hidden" name="lang" value="en">' if lang == "en" else ""
         skill_field = f'<input type="hidden" name="skill" value="{e(skill)}">' if skill else ""
         return (f'<form class="write-box" data-write data-write-entry="{src}" action="{WRITE_URL}" method="get">'
@@ -351,17 +376,104 @@ class Site:
                 f'<textarea rows="3" maxlength="{WRITE_MAX}" aria-label="{e(L(lang, "一句话的故事", "Your story in one sentence"))}" '
                 f'placeholder="{e(L(lang, "用一句话说你的故事：谁，想要什么，被什么拦着", "Your story in one sentence: who wants what, and what stands in the way"))}"></textarea>'
                 f'{skill_field}<input type="hidden" name="from" value="{src}">{lang_field}'
-                f'<div class="write-row"><button class="btn primary" type="submit">{L(lang, "让三位编剧接这句话", "Have three writers pitch this")}</button>'
-                f'<a class="write-go" href="{e(self.write_href(lang, src))}">{L(lang, "直接去写剧本网站 →", "Go to the writing site →")}</a></div>'
-                f'<p class="write-fine">{L(lang, "dramawriter 是本站维护者做的写剧本网站。它不影响收录和排名，我们也不写自己的创作 skill。", "dramawriter is a script-writing site made by the people behind this one. It has no effect on what gets listed or how it ranks, and we do not write creative skills of our own.")}</p>'
+                f'<div class="write-row"><button class="btn primary" type="submit">{L(lang, "让三个 skill 接这句话", "Have three skills pitch this")}</button>'
+                f'<a class="write-go" href="{e(self.write_href(lang, src))}">{L(lang, "直接去写 →", "Open the writing tool →")}</a></div>'
+                f'{more}'
+                f'<p class="write-fine">{fine}{L(lang, "本站的在线写剧工具，不影响收录和排名；我们也不写自己的创作 skill。", "This site\'s own online writing tool. It has no effect on what gets listed or how it ranks, and we do not write creative skills of our own.")}</p>'
                 f'</form>')
 
     def write_bar(self, lang: str, src: str) -> str:
         """页面底部一条深色条：一句话加按钮。"""
         return (f'<aside class="write-bar" data-write-entry="{src}">'
-                f'<p>{L(lang, "不想装 skill？在 dramawriter 写一句话，三位编剧各写一份方案，你盲选。", "Rather not install a skill? Write one sentence on dramawriter; three writers each pitch it and you pick one blind.")}'
-                f'<span>{L(lang, "本站维护者做的网站，不影响收录和排名。", "Made by the people behind this site; it has no effect on listing or ranking.")}</span></p>'
+                f'<p>{L(lang, "不想装 skill？写一句话，三个 skill 各写一份方案，你盲选。", "Rather not install a skill? Write one sentence; three skills each pitch it and you pick one blind.")}'
+                f'<span>{OURS[lang]}</span></p>'
                 f'<a class="btn primary" href="{e(self.write_href(lang, src))}">{L(lang, "去写一句话", "Write a sentence")}</a></aside>')
+
+    # ───────────────────────── 门（T196） ─────────────────────────
+    # 第一屏按来意说话的一扇门：首页那一格缩小一号（深色框、黄按钮），一句大字、一句小字、一个按钮，不弹窗、不拦人。
+    # 每扇门一个 from= 名，写剧站的到访表按它数人（英文页同一个名字，另带 lang=en）：
+    #   sds-video-<模型>   漫剧、视频模型、全流程、分镜、推荐组合的列表页和这些类里的 skill 页（video_door）
+    #   sds-idea-<模型>    同一扇门里「没剧本：一句话从头写」那一行
+    #   sds-sample-shuohao shuohao 页「看一份它写的分镜」
+    #   sds-want-<仓库名>  WANT 里还没接上在线跑的 skill 页（want_door）
+    #   sds-evals-top、sds-evals-round-<n>  实测页、各轮记录页（evals_door）
+    #   sds-home-material  首页第二扇门「已有剧本或小说」
+
+    def door(self, lang: str, src: str, title: str, note: str, button: str, *, alt: tuple[str, str] | None = None,
+             fine: str | None = None) -> str:
+        alt_html = f'<a class="door-alt" href="{e(self.write_href(lang, alt[0]))}">{alt[1]}</a>' if alt else ""
+        return (f'<aside class="door" data-write-entry="{src}"><p class="door-title">{title}</p>'
+                + (f'<p class="door-note">{note}</p>' if note else "")
+                + f'<div class="door-row"><a class="btn primary" href="{e(self.write_href(lang, src))}">{button}</a>{alt_html}</div>'
+                + f'<p class="door-fine">{OURS[lang] if fine is None else fine}</p></aside>')
+
+    def video_key(self, models) -> str:
+        """这一页说哪个视频模型：写剧站能出的、页上排第一的那个；都不是就说 Seedance。"""
+        return next((k for k in models if k in VIDEO_TARGETS), "seedance")
+
+    def is_video(self, s: dict) -> bool:
+        """漫剧、视频这一类的 skill：全流程、分镜和视觉，或者做分镜、提示词、出片，或者写明了视频模型。开源平台不算。"""
+        return s["group"] != "platform" and bool(
+            s["group"] in VIDEO_GROUPS or set(s["stages"]) & set(VIDEO_STAGES) or s.get("models"))
+
+    def video_door(self, lang: str, key: str = "seedance", other: str = "") -> str:
+        """已有剧本或小说的人：贴进来，出分镜和这一页的视频模型的提示词。
+        other：这一页的模型写剧站还出不了（可灵等），照实说一句，门上说 Seedance。"""
+        m = VIDEO_TARGETS[key]
+        fine = (L(lang, f"{other} 的提示词格式还没接上，现在能出 Seedance 2.5、Seedance 2.0 和 MiniMax H3。",
+                  f"{other} prompts are not supported yet; it writes for Seedance 2.5, Seedance 2.0 and MiniMax H3.")
+                + " " + OURS[lang]) if other else None
+        return self.door(
+            lang, f"sds-video-{key}",
+            L(lang, f"已有剧本或小说？贴进来，出分镜和 {m} 提示词", f"Have a script or a novel? Paste it in for a storyboard and {m} prompts"),
+            SCENE_FREE[lang], L(lang, "贴剧本，出分镜", "Paste a script"),
+            alt=(f"sds-idea-{key}", L(lang, "没剧本：一句话从头写到提示词 →", "No script yet? Go from one sentence to video prompts →")),
+            fine=fine)
+
+    def live_skills(self, lang: str) -> str:
+        """现在能在线跑的 skill（写剧站接上的、在本清单里的），带项目页链接。"""
+        def link(repo: str) -> str:
+            s = self.d.by_repo.get(repo.lower())
+            return f'<a href="{url(lang, repo_path(s))}">{e(display_name(s))}</a>' if s else e(repo)
+        writers = join(lang, (link(r) for r in ("zenstory-ai/drama-skills", "Shanyin-ai/shanyin-screenwriting-master",
+                                                "jtydhr88/screenwriting-skills")))
+        return L(lang, f"{writers}（写剧本），{link(STORYBOARD_SKILL)} 里的 novel-storyboard（分镜）",
+                 f"{writers} (scripts); novel-storyboard from {link(STORYBOARD_SKILL)} (storyboards)")
+
+    def want_door(self, lang: str, s: dict) -> str:
+        """还没接上在线跑的 skill：照实说没接，想用的点一下，按人数决定先接谁。漫剧、视频这一类的，再给一条贴剧本出分镜的路。"""
+        name = s["repo"].split("/")[1]
+        key = self.video_key(s.get("models", []))
+        alt = ((f"sds-video-{key}", L(lang, f"已有剧本或小说？贴进来，出分镜和 {VIDEO_TARGETS[key]} 提示词 →",
+                                      f"Have a script? Paste it in for a storyboard and {VIDEO_TARGETS[key]} prompts →"))
+               if self.is_video(s) else None)
+        return self.door(
+            lang, f"sds-want-{name}",
+            L(lang, "这个 skill 还没接上在线跑", "This skill does not run online yet"),
+            L(lang, "想在线用，点一下，我们按想用的人数决定先接谁。", "If you want to use it online, click; we connect skills in order of how many people ask."),
+            L(lang, "我想在线用它", "I want to use it online"), alt=alt,
+            fine=L(lang, f"现在能在线跑的 skill：{self.live_skills(lang)}。", f"Skills that run online now: {self.live_skills(lang)}.")
+            + " " + OURS[lang])
+
+    def material_door(self, lang: str) -> str:
+        """首页那一格里的第二扇门：已有剧本或小说的人，不用从一句话起步。"""
+        return (f'<div class="write-more" data-write-entry="sds-home-material">'
+                f'<p>{L(lang, "已有剧本或小说：贴进来，出分镜和视频提示词", "Have a script or a novel? Paste it in for a storyboard and video prompts")}'
+                f'<span>{SCENE_FREE[lang]}</span></p>'
+                f'<a class="btn" href="{e(self.write_href(lang, "sds-home-material"))}">{L(lang, "贴剧本，出分镜 →", "Paste a script →")}</a></div>')
+
+    def evals_door(self, lang: str, rnd: str | None = None) -> str:
+        """实测页、各轮记录页：第一屏结论旁。只有第一轮写剧本赢的三个接上了在线跑，所以别的页照实写是第一轮的。"""
+        names = L(lang, "drama-skills、山音编剧大师、screenwriting-skills", "drama-skills, Shanyin and screenwriting-skills")
+        if rnd == "round-1":
+            title = L(lang, "这一轮赢的几个 skill 现在能在线跑", "This round's winning skills now run online")
+            note = L(lang, f"{names}：写一句话，三个 skill 各写一份方案，你盲着挑。",
+                     f"{names}: write one sentence, three skills each write a pitch, and you pick blind.")
+        else:
+            title = L(lang, "第一轮写剧本赢的几个 skill 现在能在线跑", "Round one's winning script skills now run online")
+            note = L(lang, f"剧本三次全赢对照组的 {names}：写一句话，三个 skill 各写一份方案，你盲着挑。",
+                     f"{names}, which beat the control on scripts in all three runs: write one sentence, three skills each write a pitch, and you pick blind.")
+        return self.door(lang, f"sds-evals-{rnd or 'top'}", title, note, L(lang, "写一句话", "Write a sentence"))
 
     def write(self, lang: str, path: str, page: str) -> None:
         out = DIST / url(lang, path).lstrip("/") / "index.html" if path.endswith("/") else DIST / url(lang, path).lstrip("/")
@@ -557,8 +669,9 @@ class Site:
 """
         if lang == "zh":
             box = self.write_box(
-                lang, "sds-home", "不想装？写一句话，三位编剧各写一份方案",
-                "第一轮实测胜出的 zenstory、山音、jtydhr88 三个 skill 各写一份，你盲选，选完才揭晓是谁写的。方案、全剧骨架、人物和分集大纲前 5 集免费，往后按积分付费。")
+                lang, "sds-home", "不想装？写一句话，三个 skill 各写一份方案",
+                "第一轮实测胜出的 zenstory、山音、jtydhr88 三个 skill 各写一份，你盲选，选完才揭晓是谁写的。",
+                more=self.material_door(lang), fine=FREE[lang] + "。")
             body = f"""
 <section class="hero">
 {self.h1(lang, 'AI 短剧 · 漫剧 Skill 精选')}
@@ -577,7 +690,7 @@ class Site:
         title = L(lang, f"AI 短剧 Skill 精选：{n} 个短剧、漫剧技能包（千问、豆包、龙虾、Claude Code 可用）",
                   f"AI Short Drama Skills: write a vertical short drama from one sentence, or browse {n} curated agent skills")
         desc = L(lang, f"收录 {n} 个 AI 短剧 / 漫剧 skill：小说改编、分集剧本、分镜、角色资产、Seedance / 可灵 / MiniMax 视频提示词，按创作阶段和视频模型整理，千问、豆包、龙虾、Claude Code 等智能体都能装，每周更新。",
-                 f"Write one sentence and three AI writers built on skills from this list each pitch a vertical short drama; read unedited sample scripts. "
+                 f"Write one sentence and three skills from this list each pitch a vertical short drama; read unedited sample scripts. "
                  f"Plus {n} curated agent skills for AI short drama and manju, organized by stage and video model, for Claude Code, Codex, OpenClaw, Qwen and Doubao, updated weekly.")
         website = {"@context": "https://schema.org", "@type": "WebSite", "name": "Awesome Short Drama Skills",
                    "alternateName": L(lang, "AI 短剧 Skill 精选", "AI Short Drama Skills"), "url": abs_url(lang, "/"),
@@ -594,7 +707,8 @@ class Site:
         writers = [d.by_repo[r.lower()] for r in ("zenstory-ai/drama-skills", "Shanyin-ai/shanyin-screenwriting-master",
                                                   "jtydhr88/screenwriting-skills") if r.lower() in d.by_repo]
         writer_links = join("en", (f'<a href="{url("en", repo_path(s))}">{e(display_name(s))}</a>' for s in writers))
-        box = self.write_box("en", "sds-en-home", "Try it with one sentence", "No sign-in needed, 3 a day.")
+        box = self.write_box("en", "sds-en-home", "Try it with one sentence", "No sign-in needed, 3 a day.",
+                             more=self.material_door("en"))
         cards = "".join(
             f'<li><a href="{url("en", "/samples/" + s["slug"] + "/")}">'
             f'<span class="sample-meta">{e(s["genre"])} · {e(s["skill"])}{" · " + e(s["model"]) if s.get("model") else ""}</span>'
@@ -608,23 +722,23 @@ class Site:
 <section class="hero landing">
 {self.h1("en", "One sentence becomes a vertical short drama")}
 <div class="hero-intro">
-<p class="lead">Write one sentence. Three writers each pitch it as a vertical short drama; you pick one blind, and the one you pick goes on to a full script, episode by episode.</p>
-<p class="sub">The writers are three skills from this list, winners of our <a href="{url("en", "/evals/")}">first test round</a>: {writer_links}. You choose first, then we tell you which skill wrote which.</p>
+<p class="lead">Write one sentence. Three skills each pitch it as a vertical short drama; you pick one blind, and the one you pick goes on to a full script, episode by episode.</p>
+<p class="sub">They are three skills from this list, winners of our <a href="{url("en", "/evals/")}">first test round</a>: {writer_links}. You choose first, then we tell you which skill wrote which.</p>
 </div>
 {box}
 </section>
 {samples}
 <section class="landing-part" aria-labelledby="pricing">
 <h2 id="pricing">Pricing</h2>
-<p class="sub">Pitches, the skeleton, the characters and outline episodes 1–5 are free; the rest uses credits as it's written.</p>
+<p class="sub">Pitches, outline episodes 1–5 and the script of episode 1 are free; the rest uses credits as it's written.</p>
 <div class="prices">
-<div class="price"><p class="label">Free</p><p class="amount">$0</p><p>The free part: 3 pitch rounds a day; for the one you pick, the whole-drama skeleton, the characters and outline episodes 1–5.</p></div>
+<div class="price"><p class="label">Free</p><p class="amount">$0</p><p>The free part: 3 pitch rounds a day; for the one you pick, outline episodes 1–5 and the script of episode 1.</p></div>
 <div class="price"><p class="label">1,000-credit pack</p><p class="amount">$9.99</p><p>How many credits a drama takes depends on the model you choose.</p><p>You pay for what's written: nothing for a failed step, nothing if you stop before the first word.</p><p>One-time payment, no renewal. US dollars, by card or Alipay.</p></div>
 </div>
 </section>
 <section class="landing-part" aria-labelledby="who">
 <h2 id="who">Who makes it</h2>
-<p>The people behind this site also made the script-writing site, dramawriter: you write one sentence and a few screenwriting skills from this list each write a pitch. It has no effect on what gets listed or how it ranks, and we do not write creative skills of our own, so none of our own projects are in the tests or the rankings. <a href="{url("en", "/about/")}">About this list →</a></p>
+<p>The writing tool above, dramawriter, is this site's own: you write one sentence and a few script-writing skills from this list each write a pitch. It has no effect on what gets listed or how it ranks, and we do not write creative skills of our own, so none of our own projects are in the tests or the rankings. <a href="{url("en", "/about/")}">About this list →</a></p>
 </section>
 """
 
@@ -642,8 +756,8 @@ class Site:
             facts.append(("The skill in this list", f'<a href="{url("en", repo_path(listed))}">{e(display_name(listed))}</a>'))
         box = self.write_box(
             "en", f"sds-en-sample-{s['slug']}", "Write your own from one sentence",
-            f"{e(s['skill'])} and two other writers each pitch it; you pick blind, then see who wrote it. "
-            "The pitches, the skeleton, the characters and outline episodes 1–5 are free.")
+            f"{e(s['skill'])} and two other skills each pitch it; you pick blind, then see who wrote it. "
+            f"{FREE['en']}.")
         body = (f'<article class="sample">{self.h1("en", s["title"], ours=False)}'
                 f'<p class="sample-stamp">First {s["shown"]} episodes. Written by AI with {repo_link}{" and " + e(model) if model else ""}, on dramawriter. Unedited.</p>'
                 f'<dl class="facts">{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)}</dl>'
@@ -689,8 +803,9 @@ class Site:
                 sections += f"<h2>{name}（{len(group)}）</h2>" if lang == "zh" else f"<h2>{name} ({len(group)})</h2>"
                 sections += self.entries(group, lang)
         bar = self.write_bar(lang, f"sds-stage-{key}") if key in WRITE_STAGES else ""
+        door = self.video_door(lang) if key in VIDEO_STAGES else ""
         body = (self.h1(lang, L(lang, f'短剧{short} Skill：{label}', f'Short drama {short.lower()} skills: {label}'))
-                + f'<p class="lead">{e(lead)}</p>{sections}{bar}')
+                + f'<p class="lead">{e(lead)}</p>{door}{sections}{bar}')
         title = L(lang, f"短剧{short} Skill 推荐：{len(items)} 个能做{label}的 Claude Code / Codex skill",
                   f"Short drama {short.lower()} skills: {len(items)} agent skills for {label}")
         desc = L(lang, f"{len(items)} 个 AI 短剧 / 漫剧{label} skill，按专项和综合分组、按星数排序，包括 {top}。",
@@ -708,7 +823,7 @@ class Site:
                 for k, label in models.items() if d.in_model(k)]
         body = (self.h1(lang, L(lang, "按视频模型找短剧 skill", "Short drama skills by video model"))
                 + f'<p class="lead">{L(lang, "提示词的写法跟模型绑定：给 Seedance 写的提示词，换到可灵上未必好用。这里只收仓库说明里明确写了适配哪个模型的项目。", "Prompt syntax is tied to the model: a prompt written for Seedance may not work in Kling. Only projects whose README names a model are listed.")}</p>'
-                + self.tiles(lang, rows))
+                + self.video_door(lang) + self.tiles(lang, rows))
         self.page(lang, "/model/", title=L(lang, "按视频模型找 AI 短剧 Skill：Seedance、可灵、MiniMax H3", "AI short drama skills by video model: Seedance, Kling, MiniMax H3"),
                   description=L(lang, "按适配的图像 / 视频模型查找 AI 短剧 skill：Seedance / 即梦、MiniMax H3、可灵、通义万相、ComfyUI、Nano Banana、Veo、Sora。",
                                 "Find AI short drama skills by the image or video model they target: Seedance / Jimeng, MiniMax H3, Kling, Wan, ComfyUI, Nano Banana, Veo, Sora."),
@@ -723,7 +838,9 @@ class Site:
         lead = L(lang,
                  f"目前收录 {len(items)} 个在仓库说明里写明适配 {label} 的短剧 skill，覆盖分镜、视频提示词和出片。星数最高的是 {top}。数据更新于 {d.updated}。",
                  f"{len(items)} short drama skills say in their README that they target {label}, covering storyboards, video prompts and production. Most starred: {top}. Data updated {d.updated}.")
-        body = self.h1(lang, L(lang, f'{label} 短剧 Skill', f'{label} skills for AI short drama')) + f'<p class="lead">{e(lead)}</p>{self.entries(items, lang)}'
+        body = (self.h1(lang, L(lang, f'{label} 短剧 Skill', f'{label} skills for AI short drama')) + f'<p class="lead">{e(lead)}</p>'
+                + self.video_door(lang, self.video_key([key]), "" if key in VIDEO_TARGETS else label)
+                + self.entries(items, lang))
         title = L(lang, f"{label} 短剧 Skill：{len(items)} 个适配 {label} 的分镜和提示词 skill",
                   f"{label} skills for AI short drama: {len(items)} storyboard and prompt skills")
         desc = L(lang, f"{len(items)} 个适配 {label} 的 AI 短剧 / 漫剧 skill，包括 {top}，按星数排序。",
@@ -763,7 +880,7 @@ class Site:
         top = join(lang, self.names(by_stars(items, d.meta)))
         body = (self.h1(lang, label) + f'<p class="lead">{e(tr(g, "intro", lang) or "")}</p>'
                 f'<p class="sub">{e(L(lang, f"共 {len(items)} 个，精选在前、其余按星数排序。星数最高的是 {top}。", f"{len(items)} projects, featured first, then by stars. Most starred: {top}."))}</p>'
-                + self.entries(items, lang) + install)
+                + (self.video_door(lang) if key in VIDEO_GROUPS else "") + self.entries(items, lang) + install)
         title = L(lang, f"{label}｜AI 短剧 Skill（{len(items)} 个）", f"{label} | AI short drama skills ({len(items)})")
         desc = L(lang, f"{tr(g, 'intro', lang) or label} 共 {len(items)} 个，包括 {top}。",
                  f"{tr(g, 'intro', lang) or label} {len(items)} projects, including {top}.")
@@ -784,6 +901,7 @@ class Site:
                     f'<p>{e(tr(p, "why", lang))}</p></section>')
         body = (self.h1(lang, L(lang, "短剧 skill 推荐组合", "Suggested short drama skill stacks"))
                 + f'<p class="lead">{L(lang, "一个 skill 很少能包办全部。这里按目标给出几个可以搭配使用的项目，前一个的产出交给后一个。", "One skill rarely covers everything. Each stack chains a few projects toward one goal, passing one output to the next.")}</p>'
+                + self.video_door(lang) +
                 f'<div class="note"><p>{L(lang, "初版组合依据仓库说明搭配，尚未实测；实测完成后会更新，见", "These stacks are a first pass based on each README and have not been tested yet. They will be updated after testing; see")} <a href="{url(lang, "/evals/")}">{L(lang, "实测", "Tests")}</a>{L(lang, "。", ".")}</p></div>{out}')
         self.page(lang, "/packs/", title=L(lang, "AI 短剧 Skill 推荐组合：小说改编、爆款剧本、Seedance 出片、漫剧连载", "Suggested AI short drama skill stacks: adaptation, hit scripts, Seedance, manju serials"),
                   description=L(lang, "按目标搭配好的 AI 短剧 skill 组合：小说改编短剧、原创红果 / 抖音剧本、用 Seedance 出片、漫剧长线连载。",
@@ -905,18 +1023,31 @@ class Site:
         alt = (f'<h2>{L(lang, "同类项目", "Similar projects")}</h2>{self.entries(peers[:5], lang)}' if peers else "")
 
         issue = f"{REPO_URL}/issues/new?title=" + urllib.parse.quote(f"[更正] {s['repo']}")
-        entry = ""
+        # 第一屏的门（T196）：写剧站在用的三个 skill，原来那个框挪到标题下；分镜一步用的 shuohao，照实说一句加看分镜；
+        # WANT 里还没接上的，照实说没接、想用就点；别的漫剧、视频类 skill，贴剧本出分镜。都不是的（写作类）页底照旧一条。
+        top = door = entry = ""
         if s["repo"] in WRITERS:
-            entry = self.write_box(
+            top = self.write_box(
                 lang, f"sds-writer-{s['repo'].split('/')[0].lower()}",
-                L(lang, "不装也能用：让这位编剧写你的点子", "No install needed: have this writer pitch your idea"),
-                L(lang, f"在 dramawriter 写一句话，{name} 和另外两位编剧各写一份方案；你盲选，选完才揭晓是谁写的。",
-                  f"Write one sentence on dramawriter; {name} and two other writers each write a pitch. You pick blind, then see who wrote it."),
+                L(lang, "不装也能用：让这个 skill 写你的点子", "No install needed: have this skill pitch your idea"),
+                L(lang, f"写一句话，{name} 和另外两个 skill 各写一份方案；你盲选，选完才揭晓是谁写的。",
+                  f"Write one sentence; {name} and two other skills each write a pitch. You pick blind, then see who wrote it."),
                 skill=s["repo"])
-        elif s["group"] in WRITE_GROUPS and set(s["stages"]) & set(WRITE_STAGES):
+        elif s["repo"] == STORYBOARD_SKILL:
+            sample = self.write_href(lang, "sds-sample-shuohao", "sample/storyboard")
+            door = (f'<p class="write-line">{L(lang, "在线写剧站的分镜一步，用的就是这个仓库里的 novel-storyboard。", "The storyboard step of this site\'s online writing tool uses novel-storyboard from this repo.")}'
+                    f' <a href="{e(sample)}">{L(lang, "看一份它写的分镜 →", "See a storyboard it wrote →")}</a></p>'
+                    + self.video_door(lang, self.video_key(s.get("models", []))))
+        elif s["repo"] in WANT:
+            door = self.want_door(lang, s)
+        elif self.is_video(s):
+            door = self.video_door(lang, self.video_key(s.get("models", [])))
+        if s["repo"] not in WRITERS and s["group"] in WRITE_GROUPS and set(s["stages"]) & set(WRITE_STAGES):
             entry = self.write_bar(lang, "sds-skill")
+        # 门紧挨标题下：开头那段摘要很长，放在它后面手机上就掉出第一屏了
         body = f"""{self.h1(lang, name, ours=False)}
 <p class="sub">{e(s['repo'])}</p>
+{top}{door}
 <p class="lead">{e(summary)}</p>
 {note}
 {overview}
@@ -924,12 +1055,11 @@ class Site:
 <div class="actions"><a class="btn primary" href="https://github.com/{e(s['repo'])}">{L(lang, '在 GitHub 查看', 'View on GitHub')}</a><a class="btn" href="{issue}">{L(lang, '信息有误？提交更正', 'Report an error')}</a></div>
 {about}
 {tested}
-{entry if s["repo"] in WRITERS else ""}
 {skill_html}
 {install}
 {packs_html}
 {alt}
-{"" if s["repo"] in WRITERS else entry}
+{entry}
 """
         title = L(lang, f"{name}：{clip(desc, 40)}｜AI 短剧 Skill", f"{name}: {clip(desc, 70)} | AI Short Drama Skills")
         meta_desc = clip(summary, 150 if lang == "zh" else 300)
@@ -999,8 +1129,8 @@ class Site:
             body = self.evals_entry(body, lang)
         if slug == "guides/install":
             body = (f'<p class="write-line" data-write-entry="sds-guide-install">'
-                    + L(lang, f'不想装？<a href="{e(self.write_href(lang, "sds-guide-install"))}">在 dramawriter 写一句话</a>，三位编剧各写一份方案（本站维护者做的网站）。',
-                        f'Rather not install? <a href="{e(self.write_href(lang, "sds-guide-install"))}">Write one sentence on dramawriter</a> and three writers each pitch it (a site by the people behind this one).')
+                    + L(lang, f'不想装？<a href="{e(self.write_href(lang, "sds-guide-install"))}">用本站的在线写剧工具写一句话</a>，三个 skill 各写一份方案。',
+                        f'Rather not install? <a href="{e(self.write_href(lang, "sds-guide-install"))}">Write one sentence in this site\'s online writing tool</a> and three skills each pitch it.')
                     + "</p>" + body)
         updated = fields.get("updated", self.d.updated)
         path = f"/{slug}/"
@@ -1022,7 +1152,12 @@ class Site:
                   lastmod=updated, og_type="article", zh_only=zh_only, switch="/guides/" if zh_only else None)
 
     def evals_entry(self, body: str, lang: str) -> str:
-        """实测页：第一轮剧本实测的「主要发现」下面放深色框。它的三个编剧就是这一轮两位评审都判三次全赢对照组的其中三个。"""
+        """实测页：第一屏开头那段话下面一扇门（T196）；第一轮剧本实测的「主要发现」下面再放深色框。
+        写剧站用的三个 skill 就是这一轮两位评审都判三次全赢对照组的其中三个。"""
+        lead_end = body.find("</p>")
+        if lead_end >= 0:
+            lead_end += len("</p>")
+            body = body[:lead_end] + self.evals_door(lang) + body[lead_end:]
         start = body.find('<h2 id="round-1">')
         end = body.find("</ol>", start) if start >= 0 else -1
         if end < 0:
@@ -1032,8 +1167,8 @@ class Site:
         box = self.write_box(
             lang, "sds-evals-r1",
             L(lang, "这一轮胜出的写法，现在能直接替你写", "This round's winning approach can now write for you"),
-            L(lang, "上面剧本三次全赢对照组的 drama-skills、山音编剧大师、screenwriting-skills，就是 dramawriter 的三位编剧。写一句话，它们各写一份方案，你盲选。",
-              "Three of the skills above that beat the control on scripts in all three runs, drama-skills, Shanyin and screenwriting-skills, are dramawriter's three writers. Write one sentence; each writes a pitch and you pick blind."))
+            L(lang, "上面剧本三次全赢对照组的 drama-skills、山音编剧大师、screenwriting-skills，现在能在线跑。写一句话，三个 skill 各写一份方案，你盲选。",
+              "Three of the skills above that beat the control on scripts in all three runs, drama-skills, Shanyin and screenwriting-skills, now run online. Write one sentence; three skills each write a pitch and you pick blind."))
         return body[:end] + box + body[end:]
 
     def fill(self, text: str, lang: str) -> str:
@@ -1338,6 +1473,12 @@ def main() -> None:
     if site.d.untranslated:
         print(f"提示：英文版有 {len(site.d.untranslated)} 段第三方中文说明没有译文，暂不显示；"
               "把「原文: 译文」补进 data/translations.json 即可。")
+    # 把 skill 叫成编剧的说法（T196）：只扫本站自己写的页，实测记录页里是原稿和评审原文，不扫
+    named = sorted({str(p.relative_to(DIST)) for p in DIST.rglob("*.html") if not str(p.relative_to(DIST)).startswith("evals/round-")
+                    and WRITER_WORDS.search(re.sub(r"<[^>]+>", " ", p.read_text(encoding="utf-8")))})
+    if named:
+        print(f"提示：{len(named)} 页把 skill 叫成了「编剧」或 writer（{'、'.join(named[:5])}{' 等' if len(named) > 5 else ''}），"
+              "改成「三个 skill 各写一份方案」这类说法。")
     if args.serve:
         handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=DIST)
         print("预览：http://localhost:8000")

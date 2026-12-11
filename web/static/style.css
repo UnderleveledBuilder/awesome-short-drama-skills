@@ -308,6 +308,26 @@ h1.display { font-size: var(--fs-display-m); font-stretch: var(--narrow); line-h
 .write-bar p span { display: block; margin-top: var(--s-1); font-size: var(--fs-13); color: var(--on-ink-fog); }
 .write-line { margin: var(--s-4) 0 var(--s-6); padding: var(--s-3) var(--s-4); border-radius: var(--r-control); background: var(--hover); font-size: var(--fs-14); color: var(--slate); }
 .write-line a { color: var(--ink); }
+/* 首页那一格里的第二扇门：已有剧本或小说 */
+.write-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--on-ink-line); }
+.write-more p { flex: 1 1 240px; margin: 0; font-size: var(--fs-16); line-height: var(--lh-tight); color: var(--on-ink); }
+.write-more p span { display: block; margin-top: var(--s-1); font-size: var(--fs-13); color: var(--on-ink-slate); }
+.write-more .btn { border-color: var(--on-ink-fog); color: var(--on-ink); }
+.write-more .btn:hover { background: none; border-color: var(--on-ink); }
+
+/* 门（T196）：流量大的页第一屏，按来意说一句话。首页那一格缩小一号：深色框、黄按钮，不放输入框。 */
+.door { margin: var(--s-6) 0; padding: var(--s-6); border-radius: var(--r-surface); background: var(--ink); color: var(--on-ink); }
+.door p { margin: 0; }
+.door .door-title { font-size: var(--fs-18); font-weight: var(--medium); line-height: var(--lh-tight); color: var(--on-ink); }
+.door .door-note { margin-top: var(--s-1); font-size: var(--fs-14); color: var(--on-ink-slate); }
+.door-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-6); margin-top: var(--s-4); }
+.door .btn.primary { background: var(--subtitle); border-color: var(--subtitle); color: var(--ink); }
+.door .btn.primary:hover { background: var(--subtitle-hover); border-color: var(--subtitle-hover); }
+.door-alt { font-size: var(--fs-14); color: var(--on-ink-slate); text-decoration-color: var(--on-ink-fog); }
+.door-alt:hover { color: var(--on-ink); }
+.door .door-fine { margin-top: var(--s-3); font-size: var(--fs-13); color: var(--on-ink-fog); }
+.door-fine a { color: var(--on-ink-slate); text-decoration-color: var(--on-ink-fog); }
+.door :focus-visible { outline-color: var(--subtitle); }
 
 /* ---------- 首页第一屏：左边这个站是什么、按阶段找；右边一句话的输入框 ---------- */
 .hero {
@@ -326,6 +346,13 @@ h1.display { font-size: var(--fs-display-m); font-stretch: var(--narrow); line-h
 @media (max-width: 960px) {
   .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "box" "stages" "intro"; grid-template-rows: none; padding-top: var(--s-8); }
   .hero .write-box { margin-top: var(--s-6); min-height: 0; }
+}
+@media (max-width: 720px) {
+  /* 手机上框里两扇门都要落在第一屏（T196）：标题、输入框都矮一点 */
+  .hero { padding-top: var(--s-6); }
+  .hero h1.display { font-size: var(--fs-display-m); }
+  .hero .write-box { margin-top: var(--s-4); }
+  .hero .write-box textarea { flex: none; min-height: 88px; }
 }
 
 /* ---------- 英文首页：上半截是写剧本网站的落地页（样稿、收费、谁做的），下面接目录 ---------- */
@@ -379,6 +406,7 @@ h1.display { font-size: var(--fs-display-m); font-stretch: var(--narrow); line-h
   .facts dd { margin-bottom: var(--s-2); }
   .write-box { padding: var(--s-6); }
   .write-bar { padding: var(--s-6); }
+  .door { padding: var(--s-4); }
   .note { padding: var(--s-3) var(--s-4); }
 }
 
