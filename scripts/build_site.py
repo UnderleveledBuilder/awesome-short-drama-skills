@@ -57,11 +57,15 @@ NAV = [
     ("/model/", "按视频模型", "By video model"),
     ("/type/", "按类型", "By type"),
     ("/packs/", "推荐组合", "Stacks"),
-    ("/guides/", "指南", "Guides"),
+    ("/guides/", "教程", "Guides"),
     ("/evals/", "实测", "Tests"),
     ("/about/", "关于", "About"),
 ]
 GUIDES = ["what-is-a-short-drama-skill", "install", "how-to-choose", "write-script-with-ai"]
+# 教程（12-11 起每天两篇，选题和排期见 dramawriter-previews/content/PLAN.md）：先只出中文，文件开头 kind: 写
+# 「入门」或「实测」，指南首页按它分组；按这里的顺序排。哪篇写了英文版，就挪进上面的 GUIDES。
+# 文件开头写了 write_title（可再写 write_note），文末放一个去写剧本的输入框，from=sds-guide-<slug>。
+TUTORIALS = ["what-is-ai-short-drama", "best-ai-model-for-short-drama-scripts"]
 
 # 写剧本的网站 write.shortdramaskills.com（dramawriter，本站维护者做的）。站内去那里的入口都带 from=，
 # 记下是从哪一处点过去的；英文页再带 lang=en。那边认 #idea= 里的话，填进输入框，不自动开写。
@@ -366,7 +370,7 @@ class Site:
 
     def page(self, lang: str, path: str, *, title: str, description: str, body: str, crumbs: list[tuple[str, str]],
              jsonld: list[dict] = (), lastmod: str | None = None, og_type: str = "website",
-             zh_only: bool = False, en_only: bool = False, wide: bool = False) -> None:
+             zh_only: bool = False, en_only: bool = False, wide: bool = False, switch: str | None = None) -> None:
         if lang == "zh":
             (self.zh_pages if zh_only else self.pages).append((path, lastmod or self.d.updated))
         if en_only:
@@ -378,7 +382,7 @@ class Site:
                       f'<link rel="alternate" hreflang="zh-CN" href="{abs_url("zh", path)}">\n'
                       f'<link rel="alternate" hreflang="en" href="{abs_url("en", path)}">\n'
                       f'<link rel="alternate" hreflang="x-default" href="{abs_url("zh", path)}">')
-        switch = url(other, "/evals/" if zh_only else "/" if en_only else path)
+        switch = url(other, switch or ("/evals/" if zh_only else "/" if en_only else path))
         trail = [(L(lang, "首页", "Home"), "/"), *crumbs]
         crumb_ld = {
             "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -982,12 +986,15 @@ class Site:
                        f"{go[0]} won, {go[1]} tied, {go[2]} lost. ")
         return "<p>" + L(lang, f"参加了{zh_n}剧本实测。", f"Took part in {en_n} of our script tests. ") + score + links
 
-    def content(self, lang: str, slug: str, crumbs: list[tuple[str, str]]) -> None:
+    def content(self, lang: str, slug: str, crumbs: list[tuple[str, str]], *, zh_only: bool = False) -> None:
         raw = (WEB / "content" / lang / f"{slug.replace('/', '__')}.html").read_text(encoding="utf-8")
         m = re.match(r"<!--\s*\n(.*?)\n-->\s*\n", raw, re.S)
         fields = dict(line.split(":", 1) for line in m.group(1).splitlines() if ":" in line)
         fields = {k.strip(): v.strip() for k, v in fields.items()}
         body = self.fill(raw[m.end():], lang)
+        if "write_title" in fields:
+            body += self.write_box(lang, f"sds-guide-{slug.rsplit('/', 1)[-1]}", e(fields["write_title"]),
+                                   e(fields.get("write_note", "")))
         if slug == "evals":
             body = self.evals_entry(body, lang)
         if slug == "guides/install":
@@ -1012,7 +1019,7 @@ class Site:
                 f'<p class="updated">{L(lang, "更新于", "Updated")} {updated}</p></article>')
         self.page(lang, path, title=fields.get("seo_title", fields["title"]), description=fields["description"],
                   body=page, crumbs=crumbs + [(fields.get("crumb", fields["title"]), path)], jsonld=jsonld,
-                  lastmod=updated, og_type="article")
+                  lastmod=updated, og_type="article", zh_only=zh_only, switch="/guides/" if zh_only else None)
 
     def evals_entry(self, body: str, lang: str) -> str:
         """实测页：第一轮剧本实测的「主要发现」下面放深色框。它的三个编剧就是这一轮两位评审都判三次全赢对照组的其中三个。"""
@@ -1045,20 +1052,36 @@ class Site:
         return re.sub(r"\{\{(\w+)\}\}", lambda m: repl[m.group(1)], text)
 
     def guides_index(self, lang: str) -> None:
-        items = ""
-        for slug in GUIDES:
-            raw = (WEB / "content" / lang / f"guides__{slug}.html").read_text(encoding="utf-8")
-            title = re.search(r"title:\s*(.+)", raw).group(1).strip()
-            desc = re.search(r"description:\s*(.+)", raw).group(1).strip()
-            items += f'<li class="entry"><a class="entry-name" href="{url(lang, f"/guides/{slug}/")}">{e(title)}</a><p class="entry-desc">{e(desc)}</p></li>'
+        def entries(slugs: list[str]) -> str:
+            out = ""
+            for slug in slugs:
+                raw = (WEB / "content" / lang / f"guides__{slug}.html").read_text(encoding="utf-8")
+                title = re.search(r"title:\s*(.+)", raw).group(1).strip()
+                desc = re.search(r"description:\s*(.+)", raw).group(1).strip()
+                out += f'<li class="entry"><a class="entry-name" href="{url(lang, f"/guides/{slug}/")}">{e(title)}</a><p class="entry-desc">{e(desc)}</p></li>'
+            return out
+
+        items = entries(GUIDES)
         items += (f'<li class="entry"><a class="entry-name" href="{url(lang, "/glossary/")}">{L(lang, "短剧术语表", "Short drama glossary")}</a>'
                   f'<p class="entry-desc">{L(lang, "漫剧、集纲、钩子、付费卡点、分镜、角色一致性等常用词的解释。", "Plain definitions of manju, episode outlines, hooks, paywall points, storyboards, character consistency and more.")}</p></li>')
-        body = (self.h1(lang, L(lang, "指南", "Guides")) + f'<p class="lead">{L(lang, "第一次用 agent 做短剧，从这几篇看起。", "New to making short dramas with an agent? Start here.")}</p>'
-                f'<ul class="entries">{items}</ul>')
-        self.page(lang, "/guides/", title=L(lang, "AI 短剧 Skill 指南：是什么、怎么装、怎么选", "AI short drama skill guides: what they are, how to install, how to choose"),
-                  description=L(lang, "AI 短剧 skill 入门：什么是短剧 skill、在千问、豆包、龙虾、Claude Code 等智能体里怎么安装、怎么挑选，以及常用术语。",
+        if lang == "zh":
+            kinds = {s: re.search(r"kind:\s*(.+)", (WEB / "content" / "zh" / f"guides__{s}.html").read_text(encoding="utf-8")).group(1).strip()
+                     for s in TUTORIALS}
+            basics = entries([s for s in TUTORIALS if kinds[s] == "入门"])
+            tested = entries([s for s in TUTORIALS if kinds[s] == "实测"])
+            body = (self.h1(lang, "教程")
+                    + '<p class="lead">第一次做 AI 短剧，先看入门教程：是什么、怎么做、用什么工具。想知道哪种做法更好，看「我们测过的」，每篇都写清怎么测、测了多少、哪里没把握。</p>'
+                    + f'<h2 id="basics">入门教程</h2><ul class="entries">{basics}</ul>'
+                    + f'<h2 id="tested">我们测过的</h2><ul class="entries">{tested}</ul>'
+                    + f'<p>每一轮实测的原始稿子和判决在<a href="{url(lang, "/evals/")}">实测</a>页。</p>'
+                    + f'<h2 id="skills">短剧 Skill 指南</h2><ul class="entries">{items}</ul>')
+        else:
+            body = (self.h1(lang, "Guides") + '<p class="lead">New to making short dramas with an agent? Start here.</p>'
+                    f'<ul class="entries">{items}</ul>')
+        self.page(lang, "/guides/", title=L(lang, "AI 短剧教程：怎么做、用什么工具、我们实测过什么", "AI short drama skill guides: what they are, how to install, how to choose"),
+                  description=L(lang, "AI 短剧入门教程和实测：AI 短剧是什么、怎么做、哪个模型写剧本好，以及短剧 skill 在千问、豆包、龙虾、Claude Code 里怎么装、怎么选。",
                                 "Getting started with AI short drama skills: what they are, how to install them in Claude Code, Codex, OpenClaw, Qwen or Doubao, how to choose, and key terms."),
-                  body=body, crumbs=[(L(lang, "指南", "Guides"), "/guides/")])
+                  body=body, crumbs=[(L(lang, "教程", "Guides"), "/guides/")])
 
     def not_found(self) -> None:
         body = """<h1 class="display">页面不存在 · Page not found</h1>
@@ -1240,7 +1263,10 @@ class Site:
                 self.repo(lang, s)
             self.guides_index(lang)
             for slug in GUIDES:
-                self.content(lang, f"guides/{slug}", [(L(lang, "指南", "Guides"), "/guides/")])
+                self.content(lang, f"guides/{slug}", [(L(lang, "教程", "Guides"), "/guides/")])
+            if lang == "zh":
+                for slug in TUTORIALS:
+                    self.content(lang, f"guides/{slug}", [("教程", "/guides/")], zh_only=True)
             self.content(lang, "glossary", [])
             self.content(lang, "evals", [])
             self.content(lang, "about", [])
