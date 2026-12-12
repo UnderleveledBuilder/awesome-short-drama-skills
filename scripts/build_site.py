@@ -75,6 +75,9 @@ WRITERS = {"zenstory-ai/drama-skills", "Shanyin-ai/shanyin-screenwriting-master"
 WRITE_STAGES = ("character", "structure", "drafting")  # 人物、集纲、剧本：这几个阶段的列表页底部放一条入口
 WRITE_GROUPS = {"writing", "craft"}  # 编剧、编剧基本功：这两类里做上面几个阶段的 skill 页，底部放一条入口
 WRITE_MAX = 2000  # 那边输入框的字数上限
+# 写剧站的到访记录只收这样的 from=（dramawriter app/contract/arrivals.ts 的 FROM_PATTERN），不合的整条丢掉，
+# 所以站内的 from= 名都过 from_name：转小写、最多 40 个字；生成完再扫一遍 dist，有不合的就报错退出。
+FROM_OK = re.compile(r"[a-z0-9-]{1,40}")
 
 # 门（T196，12-11）：流量大的页第一屏按来意放一扇门，去写剧站都带 from=，每扇门一个 from= 名（见 doors 的说明）。
 # 看漫剧、视频模型、全流程、分镜的人：「已有剧本或小说？贴进来，出分镜和 <视频模型> 提示词」。
@@ -116,6 +119,18 @@ DOUYIN = {
     "url": "https://raw.githubusercontent.com/bytedance/fonts/5bb3d89fda16c90b8d8f315faa4b55639171c309/DouyinSans/DouyinSansBold.ttf",
     "sha256": "fbecfacdfac33982774e301073a8d357a09c698cd3134bb6ddec0f5bfc268fa1",
 }
+
+
+FROM_SEEN: dict[str, set[str]] = {}  # 生成时用过的 from= 名 → 原来的写法（截短后撞名要提示）
+
+
+def from_name(src: str) -> str:
+    """站内的 from= 名：全小写，最多 40 个字，截完去掉结尾的短横线。还不合 FROM_OK 就是写错了，报错退出。"""
+    name = src.lower()[:40].rstrip("-")
+    if not FROM_OK.fullmatch(name):
+        raise SystemExit(f"from= 名 {src!r} 不合写剧站的规矩 {FROM_OK.pattern}（会被整条丢掉）")
+    FROM_SEEN.setdefault(name, set()).add(src)
+    return name
 
 
 def L(lang: str, zh: str, en: str) -> str:
@@ -354,7 +369,7 @@ class Site:
     # ───────────────────────── 去写剧本的入口 ─────────────────────────
 
     def write_href(self, lang: str, src: str, path: str = "") -> str:
-        return f"{WRITE_URL}{path}?from={src}" + ("&lang=en" if lang == "en" else "")
+        return f"{WRITE_URL}{path}?from={from_name(src)}" + ("&lang=en" if lang == "en" else "")
 
     def writer_links(self, lang: str, repo: str) -> str:
         """写剧站用的三个 skill 的项目页：「看范例」去写作站的范例页、按这个 skill 演一遍；「用它写」带着这个 skill 进写作站首页。
@@ -372,6 +387,7 @@ class Site:
         """深色框：一句话的输入框和黄按钮，带着这句话去写（write.js）。不开脚本也能点「直接去写」。
         skill：写剧站用的三个 skill 的项目页传仓库名，框里多两个按钮（writer_links），输入框也带着 skill= 过去。
         more：框里按钮下面再开的一扇门（首页的「已有剧本或小说」）；fine：框底小字前面加的一句（首页的免费范围）。"""
+        src = from_name(src)
         lang_field = '<input type="hidden" name="lang" value="en">' if lang == "en" else ""
         skill_field = f'<input type="hidden" name="skill" value="{e(skill)}">' if skill else ""
         return (f'<form class="write-box" data-write data-write-entry="{src}" action="{WRITE_URL}" method="get">'
@@ -388,6 +404,7 @@ class Site:
 
     def write_bar(self, lang: str, src: str) -> str:
         """页面底部一条深色条：一句话加按钮。"""
+        src = from_name(src)
         return (f'<aside class="write-bar" data-write-entry="{src}">'
                 f'<p>{L(lang, "不想装 skill？写一句话，三个 skill 各写一份方案，你盲选。", "Rather not install a skill? Write one sentence; three skills each pitch it and you pick one blind.")}'
                 f'<span>{OURS[lang]}</span></p>'
@@ -399,12 +416,13 @@ class Site:
     #   sds-video-<模型>   漫剧、视频模型、全流程、分镜、推荐组合的列表页和这些类里的 skill 页（video_door）
     #   sds-idea-<模型>    同一扇门里「没剧本：一句话从头写」那一行
     #   sds-sample-shuohao shuohao 页「看一份它写的分镜」
-    #   sds-want-<仓库名>  WANT 里还没接上在线跑的 skill 页（want_door）
+    #   sds-want-<仓库名>  WANT 里还没接上在线跑的 skill 页（want_door）；仓库名转小写、最多 31 个字
     #   sds-evals-top、sds-evals-round-<n>  实测页、各轮记录页（evals_door）
     #   sds-home-material  首页第二扇门「已有剧本或小说」
 
     def door(self, lang: str, src: str, title: str, note: str, button: str, *, alt: tuple[str, str] | None = None,
              fine: str | None = None) -> str:
+        src = from_name(src)
         alt_html = f'<a class="door-alt" href="{e(self.write_href(lang, alt[0]))}">{alt[1]}</a>' if alt else ""
         return (f'<aside class="door" data-write-entry="{src}"><p class="door-title">{title}</p>'
                 + (f'<p class="door-note">{note}</p>' if note else "")
@@ -446,7 +464,7 @@ class Site:
 
     def want_door(self, lang: str, s: dict) -> str:
         """还没接上在线跑的 skill：照实说没接，想用的点一下，按人数决定先接谁。漫剧、视频这一类的，再给一条贴剧本出分镜的路。"""
-        name = s["repo"].split("/")[1]
+        name = s["repo"].split("/")[1].lower()[:31].rstrip("-")  # sds-want- 加上它不超过 40 个字
         key = self.video_key(s.get("models", []))
         alt = ((f"sds-video-{key}", L(lang, f"已有剧本或小说？贴进来，出分镜和 {VIDEO_TARGETS[key]} 提示词 →",
                                       f"Have a script? Paste it in for a storyboard and {VIDEO_TARGETS[key]} prompts →"))
@@ -1485,6 +1503,18 @@ def main() -> None:
     if named:
         print(f"提示：{len(named)} 页把 skill 叫成了「编剧」或 writer（{'、'.join(named[:5])}{' 等' if len(named) > 5 else ''}），"
               "改成「三个 skill 各写一份方案」这类说法。")
+    # 去写剧站的 from=（T196）：dist 里所有链接和表单里的都要合 FROM_OK，不合的写剧站整条丢掉，所以报错退出
+    bad = sorted({f"{p.relative_to(DIST)}: {v}" for p in DIST.rglob("*.html")
+                  for v in re.findall(r'write\.shortdramaskills\.com/[^"\'\s]*?[?&](?:amp;)?from=([^&"#\'\s]*)'
+                                      r'|name="from" value="([^"]*)"', p.read_text(encoding="utf-8"))
+                  for v in v if v and not FROM_OK.fullmatch(v)} |
+                 {f"{p.relative_to(DIST)}: (空)" for p in DIST.rglob("*.html")
+                  if re.search(r'[?&](?:amp;)?from=(?:&|"|#)', p.read_text(encoding="utf-8"))})
+    if bad:
+        raise SystemExit(f"{len(bad)} 处 from= 不合写剧站的规矩 {FROM_OK.pattern}：{'；'.join(bad[:8])}")
+    clash = {k: sorted(v) for k, v in FROM_SEEN.items() if len({x.lower() for x in v} - {k}) > 1}  # 原名不同、截完一样
+    if clash:
+        print(f"提示：这些 from= 截短后撞名，分不出是哪一处：{clash}")
     # 写剧站的名字只放在 AGENT 一处（T196）：别处写死了，改名时会漏
     stuck = [f"{p.relative_to(ROOT)}:{i}" for p in [ROOT / "scripts" / "build_site.py", *sorted((WEB / "content").rglob("*.html"))]
              for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1)
