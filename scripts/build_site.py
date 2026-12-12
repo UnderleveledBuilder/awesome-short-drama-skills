@@ -65,7 +65,7 @@ GUIDES = ["what-is-a-short-drama-skill", "install", "how-to-choose", "write-scri
 # 教程（12-11 起每天两篇，选题和排期见 dramawriter-previews/content/PLAN.md）：先只出中文，文件开头 kind: 写
 # 「入门」或「实测」，指南首页按它分组；按这里的顺序排。哪篇写了英文版，就挪进上面的 GUIDES。
 # 文件开头写了 write_title（可再写 write_note），文末放一个去写剧本的输入框，from=sds-guide-<slug>。
-TUTORIALS = ["what-is-ai-short-drama", "best-ai-model-for-short-drama-scripts"]
+TUTORIALS = ["what-is-ai-short-drama", "best-ai-model-for-short-drama-scripts", "ways-to-ask-ai-for-a-script", "can-ai-short-drama-make-money"]
 
 # 写剧本的网站 write.shortdramaskills.com（dramawriter，本站维护者做的）。站内去那里的入口都带 from=，
 # 记下是从哪一处点过去的；英文页再带 lang=en。那边认 #idea= 里的话，填进输入框，不自动开写。
