@@ -72,6 +72,9 @@ TUTORIALS = ["what-is-ai-short-drama", "best-ai-model-for-short-drama-scripts"]
 # 站上不把 skill 叫「编剧」（Liam 12-11："放着skill的概念不用，用了个编剧的概念，徒增隔阂"）：说「三个 skill 各写一份方案」。
 WRITE_URL = "https://write.shortdramaskills.com/"
 WRITERS = {"zenstory-ai/drama-skills", "Shanyin-ai/shanyin-screenwriting-master", "jtydhr88/screenwriting-skills"}  # 它用的三个 skill
+# 写剧站一轮三份方案怎么来（dramawriter app/src/worker/api.ts orderForRound）：官方写法（不带 skill）加这个长度的两个 skill，
+# 随机抽、随机排；长剧（30 到 80 集）的两个从上面三个里抽。从 skill 页带 skill= 去的，三份都用它（app/contract/drama.ts pickedOrder）。
+# 站上照这个说：「清单里的两个 skill 加官方写法各写一份方案」；skill 页说「用它写三份方案」。
 WRITE_STAGES = ("character", "structure", "drafting")  # 人物、集纲、剧本：这几个阶段的列表页底部放一条入口
 WRITE_GROUPS = {"writing", "craft"}  # 编剧、编剧基本功：这两类里做上面几个阶段的 skill 页，底部放一条入口
 WRITE_MAX = 2000  # 那边输入框的字数上限
@@ -396,7 +399,7 @@ class Site:
                 f'<textarea rows="3" maxlength="{WRITE_MAX}" aria-label="{e(L(lang, "一句话的故事", "Your story in one sentence"))}" '
                 f'placeholder="{e(L(lang, "用一句话说你的故事：谁，想要什么，被什么拦着", "Your story in one sentence: who wants what, and what stands in the way"))}"></textarea>'
                 f'{skill_field}<input type="hidden" name="from" value="{src}">{lang_field}'
-                f'<div class="write-row"><button class="btn primary" type="submit">{L(lang, "让三个 skill 接这句话", "Have three skills pitch this")}</button>'
+                f'<div class="write-row"><button class="btn primary" type="submit">{L(lang, "写三份方案", "Get three pitches")}</button>'
                 f'<a class="write-go" href="{e(self.write_href(lang, src))}">{L(lang, f"直接打开{AGENT['zh']} →", f"Open the {AGENT['en']} →")}</a></div>'
                 f'{more}'
                 f'<p class="write-fine">{fine}{OURS[lang]}{L(lang, "我们也不写自己的创作 skill。", " We do not write creative skills of our own.")}</p>'
@@ -406,7 +409,7 @@ class Site:
         """页面底部一条深色条：一句话加按钮。"""
         src = from_name(src)
         return (f'<aside class="write-bar" data-write-entry="{src}">'
-                f'<p>{L(lang, "不想装 skill？写一句话，三个 skill 各写一份方案，你盲选。", "Rather not install a skill? Write one sentence; three skills each pitch it and you pick one blind.")}'
+                f'<p>{L(lang, "不想装 skill？写一句话，清单里的两个 skill 加官方写法各写一份方案，你盲着挑。", "Rather not install a skill? Write one sentence; two skills from this list and the official way each write a pitch, and you pick one blind.")}'
                 f'<span>{OURS[lang]}</span></p>'
                 f'<a class="btn primary" href="{e(self.write_href(lang, src))}">{L(lang, "去写一句话", "Write a sentence")}</a></aside>')
 
@@ -489,12 +492,12 @@ class Site:
         names = L(lang, "drama-skills、山音编剧大师、screenwriting-skills", "drama-skills, Shanyin and screenwriting-skills")
         if rnd == "round-1":
             title = L(lang, "这一轮赢的几个 skill 现在能在线跑", "This round's winning skills now run online")
-            note = L(lang, f"{names}：写一句话，三个 skill 各写一份方案，你盲着挑。",
-                     f"{names}: write one sentence, three skills each write a pitch, and you pick blind.")
+            note = L(lang, f"{names}：写一句话，写长剧时从中抽两个，加官方写法，各写一份方案，你盲着挑。",
+                     f"{names}: write one sentence; for a long drama two of them and the official way each write a pitch, and you pick blind.")
         else:
             title = L(lang, "第一轮写剧本赢的几个 skill 现在能在线跑", "Round one's winning script skills now run online")
-            note = L(lang, f"剧本三次全赢对照组的 {names}：写一句话，三个 skill 各写一份方案，你盲着挑。",
-                     f"{names}, which beat the control on scripts in all three runs: write one sentence, three skills each write a pitch, and you pick blind.")
+            note = L(lang, f"剧本三次全赢对照组的 {names}：写一句话，写长剧时从中抽两个，加官方写法，各写一份方案，你盲着挑。",
+                     f"{names}, which beat the control on scripts in all three runs: write one sentence; for a long drama two of them and the official way each write a pitch, and you pick blind.")
         return self.door(lang, f"sds-evals-{rnd or 'top'}", title, note, L(lang, "写一句话", "Write a sentence"))
 
     def write(self, lang: str, path: str, page: str) -> None:
@@ -693,8 +696,8 @@ class Site:
 """
         if lang == "zh":
             box = self.write_box(
-                lang, "sds-home", "不想装？写一句话，三个 skill 各写一份方案",
-                "第一轮实测胜出的 zenstory、山音、jtydhr88 三个 skill 各写一份，你盲选，选完才揭晓是谁写的。",
+                lang, "sds-home", "不想装？写一句话，两个 skill 加官方写法各写一份方案",
+                "长剧从第一轮实测胜出的 zenstory、山音、jtydhr88 里抽两个，加一份不带 skill 的官方写法；你盲着挑，挑完才揭晓哪份是谁写的。",
                 more=self.material_door(lang), fine=FREE[lang] + "。")
             body = f"""
 <section class="hero">
@@ -714,7 +717,7 @@ class Site:
         title = L(lang, f"AI 短剧 Skill 精选：{n} 个短剧、漫剧技能包（千问、豆包、龙虾、Claude Code 可用）",
                   f"AI Short Drama Skills: write a vertical short drama from one sentence, or browse {n} curated agent skills")
         desc = L(lang, f"收录 {n} 个 AI 短剧 / 漫剧 skill：小说改编、分集剧本、分镜、角色资产、Seedance / 可灵 / MiniMax 视频提示词，按创作阶段和视频模型整理，千问、豆包、龙虾、Claude Code 等智能体都能装，每周更新。",
-                 f"Write one sentence and three skills from this list each pitch a vertical short drama; read unedited sample scripts. "
+                 f"Write one sentence and two skills from this list plus the official way each pitch a vertical short drama; read unedited sample scripts. "
                  f"Plus {n} curated agent skills for AI short drama and manju, organized by stage and video model, for Claude Code, Codex, OpenClaw, Qwen and Doubao, updated weekly.")
         website = {"@context": "https://schema.org", "@type": "WebSite", "name": "Awesome Short Drama Skills",
                    "alternateName": L(lang, "AI 短剧 Skill 精选", "AI Short Drama Skills"), "url": abs_url(lang, "/"),
@@ -746,8 +749,8 @@ class Site:
 <section class="hero landing">
 {self.h1("en", "One sentence becomes a vertical short drama")}
 <div class="hero-intro">
-<p class="lead">Write one sentence. Three skills each pitch it as a vertical short drama; you pick one blind, and the one you pick goes on to a full script, episode by episode.</p>
-<p class="sub">They are three skills from this list, winners of our <a href="{url("en", "/evals/")}">first test round</a>: {writer_links}. You choose first, then we tell you which skill wrote which.</p>
+<p class="lead">Write one sentence. Two skills from this list and the official way each pitch it as a vertical short drama; you pick one blind, and the one you pick goes on to a full script, episode by episode.</p>
+<p class="sub">For a 30-to-80-episode drama the two skills are drawn from three winners of our <a href="{url("en", "/evals/")}">first test round</a>: {writer_links}. The official way uses no skill. You choose first, then we tell you which wrote which.</p>
 </div>
 {box}
 </section>
@@ -762,7 +765,7 @@ class Site:
 </section>
 <section class="landing-part" aria-labelledby="who">
 <h2 id="who">Who makes it</h2>
-<p>The {AGENT['en']} above is this site's own: it runs skills from this list online for you. You write one sentence and a few script-writing skills from this list each write a pitch. It has no effect on what gets listed or how it ranks, and we do not write creative skills of our own, so none of our own projects are in the tests or the rankings. <a href="{url("en", "/about/")}">About this list →</a></p>
+<p>The {AGENT['en']} above is this site's own: it runs skills from this list online for you. You write one sentence; two script-writing skills from this list and the official way each write a pitch. It has no effect on what gets listed or how it ranks, and we do not write creative skills of our own, so none of our own projects are in the tests or the rankings. <a href="{url("en", "/about/")}">About this list →</a></p>
 </section>
 """
 
@@ -780,7 +783,7 @@ class Site:
             facts.append(("The skill in this list", f'<a href="{url("en", repo_path(listed))}">{e(display_name(listed))}</a>'))
         box = self.write_box(
             "en", f"sds-en-sample-{s['slug']}", "Write your own from one sentence",
-            f"{e(s['skill'])} and two other skills each pitch it; you pick blind, then see who wrote it. "
+            f"Two skills from this list and the official way each pitch it; you pick blind, then see who wrote which. "
             f"{FREE['en']}.")
         body = (f'<article class="sample">{self.h1("en", s["title"], ours=False)}'
                 f'<p class="sample-stamp">First {s["shown"]} episodes. Written by AI with {repo_link}{" and " + e(model) if model else ""}, on this site\'s {AGENT["en"]}. Unedited.</p>'
@@ -1054,13 +1057,14 @@ class Site:
             top = self.write_box(
                 lang, f"sds-writer-{s['repo'].split('/')[0].lower()}",
                 L(lang, "不装也能用：让这个 skill 写你的点子", "No install needed: have this skill pitch your idea"),
-                L(lang, f"写一句话，{name} 和另外两个 skill 各写一份方案；你盲选，选完才揭晓是谁写的。",
-                  f"Write one sentence; {name} and two other skills each write a pitch. You pick blind, then see who wrote it."),
+                L(lang, f"写一句话，用 {name} 写三份方案，你盲着挑一份。",
+                  f"Write one sentence; {name} writes three pitches and you pick one blind."),
                 skill=s["repo"])
         elif s["repo"] == STORYBOARD_SKILL:
             sample = self.write_href(lang, "sds-sample-shuohao", "sample/storyboard")
             door = (f'<p class="write-line">{L(lang, f"{AGENT['zh']}的分镜一步，用的就是这个仓库里的 novel-storyboard。", f"The {AGENT['en']}\'s storyboard step uses novel-storyboard from this repo.")}'
-                    f' <a href="{e(sample)}">{L(lang, "看一份它写的分镜 →", "See a storyboard it wrote →")}</a></p>'
+                    f' <a href="{e(sample)}">{L(lang, "看一份范例分镜", "See a sample storyboard")}</a>'
+                    f'{L(lang, "：剧本是另一个 skill 写的，分镜这一步用的就是它。", ": another skill wrote the script; the storyboard step is this one.")}</p>'
                     + self.video_door(lang, self.video_key(s.get("models", []))))
         elif s["repo"] in WANT:
             door = self.want_door(lang, s)
@@ -1153,8 +1157,8 @@ class Site:
             body = self.evals_entry(body, lang)
         if slug == "guides/install":
             body = (f'<p class="write-line" data-write-entry="sds-guide-install">'
-                    + L(lang, f'不想装？<a href="{e(self.write_href(lang, "sds-guide-install"))}">在本站的{AGENT['zh']}里写一句话</a>，三个 skill 各写一份方案。',
-                        f'Rather not install? <a href="{e(self.write_href(lang, "sds-guide-install"))}">Write one sentence in this site\'s {AGENT['en']}</a> and three skills each pitch it.')
+                    + L(lang, f'不想装？<a href="{e(self.write_href(lang, "sds-guide-install"))}">在本站的{AGENT['zh']}里写一句话</a>，清单里的两个 skill 加官方写法各写一份方案。',
+                        f'Rather not install? <a href="{e(self.write_href(lang, "sds-guide-install"))}">Write one sentence in this site\'s {AGENT['en']}</a>; two skills from this list and the official way each pitch it.')
                     + "</p>" + body)
         updated = fields.get("updated", self.d.updated)
         path = f"/{slug}/"
@@ -1191,8 +1195,8 @@ class Site:
         box = self.write_box(
             lang, "sds-evals-r1",
             L(lang, "这一轮胜出的写法，现在能直接替你写", "This round's winning approach can now write for you"),
-            L(lang, "上面剧本三次全赢对照组的 drama-skills、山音编剧大师、screenwriting-skills，现在能在线跑。写一句话，三个 skill 各写一份方案，你盲选。",
-              "Three of the skills above that beat the control on scripts in all three runs, drama-skills, Shanyin and screenwriting-skills, now run online. Write one sentence; three skills each write a pitch and you pick blind."))
+            L(lang, "上面剧本三次全赢对照组的 drama-skills、山音编剧大师、screenwriting-skills，现在能在线跑。写一句话，写长剧时从中抽两个，加官方写法，各写一份方案，你盲着挑。",
+              "Three of the skills above that beat the control on scripts in all three runs, drama-skills, Shanyin and screenwriting-skills, now run online. Write one sentence; for a long drama two of them and the official way each write a pitch, and you pick blind."))
         return body[:end] + box + body[end:]
 
     def fill(self, text: str, lang: str) -> str:
@@ -1502,7 +1506,7 @@ def main() -> None:
                     and WRITER_WORDS.search(re.sub(r"<[^>]+>", " ", p.read_text(encoding="utf-8")))})
     if named:
         print(f"提示：{len(named)} 页把 skill 叫成了「编剧」或 writer（{'、'.join(named[:5])}{' 等' if len(named) > 5 else ''}），"
-              "改成「三个 skill 各写一份方案」这类说法。")
+              "改成「两个 skill 加官方写法各写一份方案」这类说法。")
     # 去写剧站的 from=（T196）：dist 里所有链接和表单里的都要合 FROM_OK，不合的写剧站整条丢掉，所以报错退出
     bad = sorted({f"{p.relative_to(DIST)}: {v}" for p in DIST.rglob("*.html")
                   for v in re.findall(r'write\.shortdramaskills\.com/[^"\'\s]*?[?&](?:amp;)?from=([^&"#\'\s]*)'
