@@ -142,7 +142,7 @@ class Record:
         steps = [
             ("#input", "需求", "一份开放题：只写篇幅和三项交付，不给题材、人物和情节"),
             ("#runs", f"运行 {n_runs} 次", f"{len(self.repos) - 1} 个 skill 加 1 个不装 skill 的对照组，各跑 {r.runs_per} 次，"
-                                         f"同一个模型、同一条开场指令和固定回复，按 API 价格折算共 {money(cost)}"),
+                                         f"同一个模型、同一条开场指令和固定回复，按 API 价格折算共 {money(cost)}（12-11 更正过）"),
             ("#runs", "找出三项交付", "每次运行可能写出很多文件，先认出哪个是人物小传、分集大纲、剧本，人工核对"),
             (f"{self.tree}blind", f"匿名打包 {len(list((r.dir / 'blind').glob('*.md')))} 份",
              "每次运行拆成小传、大纲、剧本三份，随机三位编号，抹掉 skill 名、仓库名和作者名"),
@@ -161,6 +161,7 @@ class Record:
         body = [f"<h1>{e(self.title)}实测记录：剧本类 skill · 开放题</h1>",
                 '<p class="lead">这一页把第一轮实测的全过程摆出来：给了 agent 什么、每次运行它做了什么、评审看到了什么、'
                 '怎么判的。每一步都能点开看原始的输入和输出。页面上的数字都是生成网站时从仓库里的原始数据现算的。</p>',
+                self.site.evals_door("zh", self.base.strip("/").rsplit("/", 1)[-1]),
                 f'<p class="sub">结论和逐个点评见<a href="/evals/#round-1">实测页</a>。这里只放过程和证据。</p>',
                 f'<ol class="flow">{flow}</ol>']
 
@@ -238,6 +239,7 @@ class Record:
                              f'{self.minutes(m)} 分钟 · {money(self.run_cost(k))}</small></td>')
             body.append(f"<tr><th>{self.name_cell(s)}</th>{''.join(cells)}</tr>")
         body.append("</tbody></table>")
+        body.append(f'<p class="sub">{self.cost_fix(sum(self.run_cost(k) for k in self.meta))}</p>')
         return "".join(body)
 
     def verify_html(self) -> str:
@@ -274,7 +276,17 @@ class Record:
         return [json.loads(l) for l in (self.r.dir / "logs" / "runs" / f"{run}.jsonl").open(encoding="utf-8")]
 
     def run_cost(self, run: str) -> float:
-        return sum(ev.get("total_cost_usd") or 0 for ev in self.events(run) if ev["type"] == "result")
+        """一次运行的花费。续跑同一个会话时，Claude Code 每一轮报的 total_cost_usd 是到这一轮为止的累计数，
+        所以按每轮累计数相减（runner.turn_costs）再加，等于最后一轮的累计数。12-11 以前把每轮的累计数又加了一遍，算重了。"""
+        return sum(runner.turn_costs([ev.get("total_cost_usd") for ev in self.events(run) if ev["type"] == "result"]))
+
+    def old_cost(self) -> float:
+        """12-11 以前页面上写的合计（每轮的累计数直接相加），只用来在更正说明里写原来的数。"""
+        return sum(ev.get("total_cost_usd") or 0 for k in self.meta for ev in self.events(k) if ev["type"] == "result")
+
+    def cost_fix(self, cost: float) -> str:
+        return (f"12-11 更正：原来把累计花费重复相加了。续跑同一个会话时，Claude Code 每一轮报的花费是到这一轮为止的累计数，"
+                f"原来又把每一轮的累计数加了一遍，合计写成 {money(self.old_cost())}；现在按每轮累计数相减算，合计 {money(cost)}。")
 
     def results_table(self) -> str:
         r = self.r
@@ -397,7 +409,7 @@ class Record:
                 for b in ev["message"]["content"]:
                     if b.get("type") == "tool_result":
                         results[b["tool_use_id"]] = b
-        out, turn = [], 0
+        out, turn, spent = [], 0, 0.0  # spent：上一轮结束时的累计花费
 
         def start_turn(text: str) -> None:
             nonlocal turn
@@ -440,8 +452,10 @@ class Record:
                 bits = []
                 if ev.get("duration_ms"):
                     bits.append(f"耗时 {ev['duration_ms'] / 60000:.1f} 分钟")
-                if ev.get("total_cost_usd"):
-                    bits.append(f"按 API 价格折算 {money(ev['total_cost_usd'])}")
+                if ev.get("total_cost_usd"):  # 累计数：这一轮的花费是它减去上一轮的累计数
+                    cost = runner.turn_costs([spent, ev["total_cost_usd"]])[1]
+                    spent = ev["total_cost_usd"]
+                    bits.append(f"按 API 价格折算 {money(cost)}")
                 out.append(f'<p class="ev end">这一轮结束{"：" + "，".join(bits) if bits else ""}</p>')
         return "".join(out)
 
@@ -863,7 +877,7 @@ class PairRecord(Record):
         steps = [
             ("#input", "需求", self.input_step),
             ("#runs", f"运行 {n_runs} 次", f"{n_skills} 个 skill 加 1 个不装 skill 的对照组，各跑 {r.runs_per} 次，"
-                                         f"同一个模型、同一条开场指令和固定回复，按 API 价格折算共 {money(cost)}"),
+                                         f"同一个模型、同一条开场指令和固定回复，按 API 价格折算共 {money(cost)}（12-11 更正过）"),
             ("#runs", *self.deliv_step),
             (f"{self.tree}blind", f"匿名打包 {len(list((r.dir / 'blind').glob('*.md')))} 份",
              "随机三位编号，抹掉 skill 名、仓库名和作者名"),
@@ -882,6 +896,7 @@ class PairRecord(Record):
         body = [f"<h1>{e(self.title)}实测记录：{e(self.topic)}</h1>",
                 f'<p class="lead">这一页把{e(self.title)}实测的全过程摆出来：给了 agent 什么、每次运行它做了什么、评审看到了什么、'
                 '怎么判的。每一步都能点开看原始的输入和输出。页面上的数字都是生成网站时从仓库里的原始数据现算的。</p>',
+                self.site.evals_door("zh", self.base.strip("/").rsplit("/", 1)[-1]),
                 f'<p class="sub">结论和逐个点评见<a href="/evals/#{e(self.base.strip("/").rsplit("/", 1)[-1])}">实测页</a>。'
                 '这里只放过程和证据。</p>',
                 f'<ol class="flow">{flow}</ol>']

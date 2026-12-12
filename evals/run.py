@@ -156,6 +156,20 @@ def claude(ws: Path, prompt: str, session: str, resume: bool, log: Path, allow: 
     return result
 
 
+def turn_costs(cumulative: list[float | None]) -> list[float]:
+    """每一轮的花费。续跑同一个会话（--resume）时，Claude Code 每一轮结果里的 total_cost_usd 是到这一轮为止的
+    累计数，所以这一轮的花费 = 它减去上一轮的累计数。没报花费的轮记 0；累计数变小了（换了新会话）就从头算。
+    12-11 以前把每一轮的累计数直接相加，算重了（第一轮实测合计写成 $352.97，实际 $131.32）。"""
+    out, last = [], 0.0
+    for c in cumulative:
+        if c is None:
+            out.append(0.0)
+            continue
+        out.append(c - last if c >= last else c)
+        last = c
+    return out
+
+
 def deliverables(ws: Path) -> list[Path]:
     return sorted(p for p in ws.rglob("*") if p.is_file() and ".claude" not in p.relative_to(ws).parts
                   and p.name != "premise.md")
@@ -256,7 +270,7 @@ def save(ws: Path, out: Path, state: dict) -> None:
                   f"- 安装的 skill：{'、'.join(state['installed']) or '（无）'}"]
     else:
         lines += ["- 对照组：不安装任何 skill"]
-    total = sum(t["cost_usd"] or 0 for t in state["turns"])
+    total = sum(turn_costs([t["cost_usd"] for t in state["turns"]]))  # cost_usd 是累计数，见 turn_costs
     lines += [f"- 环境：{state['claude_code']}，模型 {state['model']}，推理强度 {state['effort']}",
               f"- 开始：{state['started']}，结束：{state.get('finished', '—')}",
               f"- 轮数：{len(state['turns'])}，总耗时 {sum(t['duration_s'] for t in state['turns']) // 60} 分钟，"
