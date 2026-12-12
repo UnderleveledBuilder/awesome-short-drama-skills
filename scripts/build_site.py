@@ -99,7 +99,7 @@ FREE = {"zh": "免费：三种写法各写一份方案（不用登录，每天 3
 SCENE_FREE = {"zh": "登录后免费写第 1 场的分镜", "en": "Sign in to storyboard scene 1 free"}
 # 写剧站对外的名字（12-11：下面的中英文名字是占位，Liam 想要更平台化的名字，定了只改这一处）。导航、框里的话、关于页、教程
 # 都从这里取；web/content 里写 {{agent}}。生成时如果别处又把名字写死了，会打一行提示。
-AGENT = {"zh": "短剧 Agent", "en": "Short Drama Agent"}
+AGENT = {"zh": "剧技场", "en": "Drama Skill Arena"}
 OURS = {"zh": f"本站的{AGENT['zh']}：在线替你跑清单里的 skill，不影响收录和排名。",
         "en": f"This site's {AGENT['en']}: it runs skills from this list online for you, and has no effect on listing or ranking."}
 # 生成完扫一遍：把 skill 叫成「编剧」「writer」的说法不该再出现（skill 名字和引用的原文除外）

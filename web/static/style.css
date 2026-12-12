@@ -174,7 +174,7 @@ main { max-width: var(--reading); padding-bottom: var(--s-16); overflow-wrap: br
 .site-nav a { padding: var(--s-1) 0; border-bottom: 2px solid transparent; color: var(--slate); text-decoration: none; white-space: nowrap; transition: color var(--fast) var(--ease); }
 .site-nav a:hover { color: var(--ink); }
 .site-nav a[aria-current="page"] { color: var(--ink); font-weight: var(--medium); border-bottom-color: var(--ink); }
-/* 导航最后一个：本站的短剧 Agent。黄字放在深色的小块上（字幕黄只出现在深色上），手机上跟着导航折行，仍在第一屏 */
+/* 导航最后一个：写剧站（名字见 scripts/build_site.py 的 AGENT）。黄字放在深色的小块上（字幕黄只出现在深色上），手机上跟着导航折行，仍在第一屏 */
 .site-nav a.nav-agent { padding: var(--s-1) var(--s-3); border: 0; border-radius: var(--r-control); background: var(--ink); color: var(--subtitle); font-weight: var(--medium); }
 .site-nav a.nav-agent:hover { background: var(--slate); color: var(--subtitle-hover); }
 .site-nav a.nav-agent:focus-visible { outline-color: var(--ink); }
