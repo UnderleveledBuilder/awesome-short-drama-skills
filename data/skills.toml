@@ -1303,8 +1303,8 @@ checked = 2026-11-18
 [[skills]]
 repo    = "wyun100/lxmone-mcp-server"
 name    = "lxmone-mcp-server (lxmone-multimodal)"
-desc    = "多模态出图出视频：调 Seedance 2.5、Wan 3.0、MiniMax H3 与 GPT-Image-2，支持参考图编码和断点查单"
-desc_en = "Multimodal image and video skill + MCP server: calls Seedance 2.5, Wan 3.0, MiniMax H3 and GPT-Image-2 via one gateway and a zero-dependency Node CLI, with local reference-image base64 encoding and resumable task polling."
+desc    = "多模态出图出视频：调 Seedance 2.5/2.0、Wan 3.0、MiniMax H3 与 GPT-Image-2，支持参考图编码和断点查单"
+desc_en = "Multimodal image and video skill + MCP server: calls Seedance 2.5/2.0, Wan 3.0, MiniMax H3 and GPT-Image-2 via one gateway and a zero-dependency Node CLI, with local reference-image base64 encoding and resumable task polling."
 group   = "visual"
 stages  = ["character", "storyboard", "production"]
 format  = "skill"
