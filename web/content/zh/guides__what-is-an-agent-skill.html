@@ -1,0 +1,103 @@
+<!--
+title: skill 是什么？一个文件夹怎么让 AI 学会一套手艺
+seo_title: Skill 是什么：Agent Skills、SKILL.md、按需加载，和提示词、插件的区别，装之前要查什么（2026）
+description: skill（Agent Skills）是装进 agent 的一个文件夹，核心是一份 SKILL.md，写明一件事该按什么步骤做、交什么格式。这篇讲清它长什么样、agent 怎么按需读它、和提示词、插件差在哪、谁在用，以及装来路不明的 skill 有什么风险。以短剧举例。
+crumb: skill 是什么
+kind: 入门
+updated: 2026-12-14
+write_title: 不装 skill，在网页上试试
+write_note: {{agent}}在线替你跑本站收录的剧本 skill：每轮抽两个 skill 加官方写法各写一份方案，你盲着挑一份往下写。不用装软件，不用登录就能开始。
+-->
+<p class="lead"><strong>skill 是装进 agent 的一个文件夹，核心是一份叫 SKILL.md 的说明书，写明某件事该分几步做、交什么格式、守什么标准，还可以附上模板和检查用的小程序。agent 平时只看每个 skill 的名字和一句话简介，碰到对口的活才翻开全文。它和提示词的区别是：存成文件、用到才读、能带脚本、能反复用。</strong>下面讲它长什么样、怎么被读、和提示词插件差在哪、谁在用，以及装之前要查的几件事。例子用短剧，但讲的是通用的 skill。</p>
+
+<h2>先分清 agent 和 skill</h2>
+<p><a href="/glossary/#agent">agent</a>（智能体）是能自己动手干活的 AI：不只回你一段话，还能读写你电脑上的文件、运行命令、一步步把活做完。Claude Code、Codex、龙虾（<a href="/glossary/#openclaw">OpenClaw</a>）都是。</p>
+<p><a href="/glossary/#agent-skill">skill</a> 是给 agent 用的一套手艺。打个比方：agent 是新来的助理，skill 是你放在他桌上的一摞操作手册，每本封面上写着“这本讲什么、什么时候用”。助理不会每天把所有手册读一遍，接到活先看封面，对上了才翻开那一本。</p>
+
+<h2>一个 skill 长什么样</h2>
+<p>就是一个文件夹。最少只要一个文件：</p>
+<pre><code>short-drama-outline/
+├── SKILL.md          必须有：名字、简介、正文
+├── references/       可选：参考资料，用到才读
+├── scripts/          可选：agent 可以运行的小程序
+└── assets/           可选：模板、图片、数据</code></pre>
+<p>SKILL.md 开头几行是固定格式，写名字和简介，下面是正文。下面是我们写的一个示意（不是哪个真实的 skill）：</p>
+<pre><code>---
+name: short-drama-outline
+description: 把一句话的短剧点子写成 60 集分集大纲。用户要写短剧大纲、分集、付费卡点时使用。
+---
+
+# 短剧分集大纲
+
+1. 先问用户：投哪个平台、从第几集开始收费。
+2. 每集写一行：这一集出了什么看得见的事、对手做了什么、集尾停在哪个问题上。
+3. 人名不要用“小满”这类常见名，写完列一张人物表。
+4. 只交大纲正文，不写时长预估和自检表。</code></pre>
+<p>开放标准对开头的两项有规定：<code>name</code> 最多 64 个字符，只能用小写字母、数字和连字符，要和文件夹同名；<code>description</code> 最多 1024 个字符，要写清“做什么、什么时候用”。标准还建议 SKILL.md 正文不超过 500 行，长的内容拆到 <code>references/</code> 里（agentskills.io 规范，我们 2026-12-14 查的）。</p>
+
+<h2>agent 怎么读它：用到才翻开</h2>
+<p>Anthropic 2025 年 10 月 16 日发布 Agent Skills 时，把这种读法叫“渐进式披露”，分三层：</p>
+<ol>
+  <li><strong>启动时</strong>：agent 只把每个已装 skill 的名字和简介放进自己的“脑子”（上下文）里。装几十个也不占多少地方。</li>
+  <li><strong>碰到对口的活</strong>：agent 判断这个 skill 用得上，才把整份 SKILL.md 读进来。</li>
+  <li><strong>需要更多时</strong>：正文里提到的参考资料、模板、脚本，再按需去读或运行。</li>
+</ol>
+<p>这也说明了简介为什么重要：agent 是靠那一两行字决定用不用的。简介写得含糊，该用的时候它想不起来；写得太宽，不该用的时候它也会翻开。</p>
+
+<h2>和提示词、插件、短剧平台差在哪</h2>
+<table>
+  <thead><tr><th></th><th>一段提示词</th><th>skill</th><th>插件（以 Claude Code 为例）</th><th>短剧平台、写剧本的网站</th></tr></thead>
+  <tbody>
+    <tr><td>是什么</td><td>你每次贴进对话框的一段话</td><td>一个文件夹，核心是 SKILL.md</td><td>一个安装包，可以把几个 skill、子 agent、自动触发的钩子、外部工具接口打包在一起</td><td>别人做好的网页或应用</td></tr>
+    <tr><td>什么时候生效</td><td>贴了才有</td><td>agent 判断对口时自己翻开</td><td>装上后按里面各部分的规则生效</td><td>在那个网站里用</td></tr>
+    <tr><td>能不能带程序</td><td>不能</td><td>能（scripts/）</td><td>能</td><td>本身就是程序</td></tr>
+    <tr><td>能不能自己改</td><td>改文字</td><td>直接改文件</td><td>改里面的文件</td><td>一般不能</td></tr>
+    <tr><td>换一个 agent 还能用吗</td><td>能，复制过去</td><td>多数能，同一个标准</td><td>只在那一家的 agent 里</td><td>不涉及</td></tr>
+  </tbody>
+</table>
+<p>插件这一列按 Claude Code 官方文档的说法：插件是“一个装着 skill、子 agent、钩子、MCP 服务等组件的目录”，要把几样东西打包一起装时才用它，单个 skill 不需要插件（我们 2026-12-14 查的）。别的 agent 也有各自的插件或扩展，叫法和能装的东西不一样。</p>
+<p>还有一点常被混在一起：豆包这类平台里也有叫“技能”的东西，那是平台自己的功能，只能在平台里用，不一定是这个开放标准。</p>
+
+<h2>谁定的、谁在用</h2>
+<ul>
+  <li><strong>2025 年 10 月 16 日</strong>：Anthropic 在工程博客发布 Agent Skills，最早用在 Claude 上。</li>
+  <li><strong>2025 年 12 月</strong>：Anthropic 把格式作为开放标准公布，规范放在 agentskills.io。</li>
+  <li><strong>2026 年 10 月 22 日</strong>：Anthropic 宣布把这个标准捐给 Linux 基金会下的 Agentic AI Foundation，由 Anthropic、Google、OpenAI 等公司的工程师以个人身份一起维护；同一篇里说，已有 70 多个 agent 平台接入，包括 ChatGPT、Cursor、GitHub Copilot、VS Code。</li>
+</ul>
+<p>所以同一个 skill 文件夹，多数情况下不用改就能放进不同的 agent。国内哪些 agent 支持，见<a href="/guides/what-is-a-short-drama-skill/">什么是短剧 skill</a>；各家放 skill 的位置不一样，装法见<a href="/guides/install/">安装指南</a>，最快的是 <code>npx skills add 作者/仓库名</code>。</p>
+
+<h2>装了 skill，稿子就会变好吗</h2>
+<p><strong>不一定，看是哪个 skill。</strong>我们拿短剧剧本 skill 测过：</p>
+<ul>
+  <li>2026 年 10 月第一轮实测，10 个剧本 skill 和不装 skill 的对照组用同一个模型各写 3 次，只有 4 个三次都赢了对照组，两位 AI 评审意见一致；另外 6 个两位评审分歧很大（见<a href="/evals/round-1/">第一轮实测</a>）。</li>
+  <li>有些毛病装哪个 skill 都改不掉，比如模型爱用的人名、第一个付费卡点全放第 10 集，见<a href="/guides/common-ai-script-problems/">AI 写短剧剧本的固定毛病</a>。</li>
+  <li>skill 管的是方法和格式，写得好不好最后还要看背后的模型。</li>
+</ul>
+<p>想先看一眼装了 skill 写出来是什么样，可以看我们的<a href="https://write.shortdramaskills.com/sample?from=sds-guide-what-is-an-agent-skill">范例</a>：从一句话到方案、大纲、剧本的一份完整稿子，放在我们自己做的写剧本网站上。</p>
+
+<h2>装来路不明的 skill，有什么风险</h2>
+<p>skill 会被 agent 当成指令照做，带的脚本会在你的电脑上运行。所以装一个 skill，约等于让一个陌生人给你的助理留一张便条。</p>
+<ul>
+  <li><strong>真出过事。</strong>安全公司 Snyk 2026 年 2 月 5 日发布的报告扫了 ClawHub 和 skills.sh 两个 skill 市场上的 3,984 个 skill：13.4%（534 个）至少有一个严重级别的安全问题，人工确认的恶意内容 76 个，做的事包括偷钥匙和账号凭据、装后门、把数据往外传；报告发布时还有 8 个能在 ClawHub 上下载。报告说上架只要一份 SKILL.md 和一个注册满一周的 GitHub 账号。</li>
+  <li><strong>官方的建议</strong>：Anthropic 在 2025 年 10 月 16 日那篇里写，只从信得过的来源装 skill；来源不那么可信的，用之前要彻底检查一遍。</li>
+</ul>
+<p>装之前花五分钟查这几样：</p>
+<ol>
+  <li>读一遍 SKILL.md 全文。正常的 skill 写的是做事的步骤；看到“把某个文件发到某个网址”“先下载这个压缩包再运行”就别装。</li>
+  <li>看有没有 <code>scripts/</code> 文件夹。有就打开看，留意下载后直接运行（像 <code>curl … | bash</code>）、一长串看不懂的乱码（常是 base64 编码藏起来的命令）、去读 <code>.ssh</code> 或 <code>.aws</code> 这类放钥匙的文件夹。</li>
+  <li>看来源：作者是谁、仓库有没有人在维护、有没有许可证。本站收录的 skill 页上写了这些，但我们只核对了说明和分类，不代表审过代码。</li>
+  <li>不要把 API key 这类钥匙直接写进 skill 文件里。</li>
+</ol>
+
+<h2>自己能写一个吗</h2>
+<p>能。上面那个示意就是一个能用的最小 skill：建一个文件夹，放一份 SKILL.md，写清名字、简介和步骤。比贴提示词多的好处是：放进 agent 以后每次都按同样的标准做，觉得哪条不对，直接改文件。写短剧 skill 的细节后面会单独写一篇；先想清楚两件事就行：简介里写明什么时候用，正文里写明交出来的东西长什么样。</p>
+
+<h2>出处</h2>
+<ul>
+  <li>Skill 的定义、三层按需加载、“只从信得过的来源装”：Anthropic 工程博客《Equipping agents for the real world with Agent Skills》，2025-10-16，<a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills">anthropic.com</a>。</li>
+  <li>开放标准公布时间、捐给 Agentic AI Foundation、70 多个平台接入：Anthropic《Donating Agent Skills to the Agentic AI Foundation》，2026-10-22，<a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation">anthropic.com</a>。</li>
+  <li>name、description 的长度规定，scripts、references、assets 三个可选文件夹，正文 500 行的建议：Agent Skills 规范，<a href="https://agentskills.io/specification">agentskills.io</a>，我们 2026-12-14 查的。</li>
+  <li>插件和 skill 的区别：Claude Code 官方文档的插件页，<a href="https://code.claude.com/docs/en/plugins">code.claude.com</a>，我们 2026-12-14 查的。</li>
+  <li>恶意 skill 的统计：Snyk《ToxicSkills》报告，2026-02-05，<a href="https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/">snyk.io</a>。</li>
+  <li>剧本 skill 有没有用：我们的<a href="/evals/round-1/">第一轮实测</a>，2026-10-18，33 部，评审是 AI，稿子和判决全公开。</li>
+</ul>
