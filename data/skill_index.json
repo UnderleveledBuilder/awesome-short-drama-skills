@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-07",
+  "fetched_at": "2026-12-14",
   "repos": {
     "0xsline/short-drama": {
       "branch": "main",
@@ -272,62 +272,12 @@
       "branch": "main",
       "skills": [
         {
-          "description": "当用户要求把采用 JSON 提交后轮询协议的视频或图片供应商接入 ArcReel，或要求编写、验证、测试、保存自定义调用端点定义时使用。",
-          "name": "adapt-custom-endpoint",
-          "path": "agent_runtime_profile/.claude/skills/adapt-custom-endpoint/SKILL.md"
-        },
-        {
-          "description": "在剪辑时间线上剪辑一集、审片挑版本、配 BGM、删除或回滚时间线，并按要求出成片或导出剪映草稿。本集视频已齐要剪一版，或用户要求调整片段、配乐、整理时间线与出片时使用。",
-          "name": "edit-video",
-          "path": "agent_runtime_profile/.claude/skills/edit-video/SKILL.md"
-        },
-        {
-          "description": "为项目的角色、场景、道具、商品及角色衍生生成或整理资产图，涵盖状态查询、提示词预览、版本回滚、衍生管理、本地全局资产库复用与审图检查点。当用户要求生成/重画/编辑资产图、管理角色衍生或跨项目复用本地全局资产时使用。",
-          "name": "generate-assets",
-          "path": "agent_runtime_profile/.claude/skills/generate-assets/SKILL.md"
-        },
-        {
-          "description": "查询多宫格能力与联合图清单、生成或重绘宫格联合图、回滚宫格版本并在用户同意后切分落格。当用户要求开启或使用宫格分镜、查看或重绘某张宫格联合图、切分宫格时使用。",
-          "name": "generate-grid",
-          "path": "agent_runtime_profile/.claude/skills/generate-grid/SKILL.md"
-        },
-        {
-          "description": "查询音频能力与可用音色、配置项目 TTS、生成或重合成旁白配音、回滚配音版本，以及按两步完成角色声音样例生成与采用。当用户要求配音、选音色、生成角色音色样例或恢复中断配音批次时使用。",
-          "name": "generate-narration-audio",
-          "path": "agent_runtime_profile/.claude/skills/generate-narration-audio/SKILL.md"
-        },
-        {
-          "description": "单集脚本规划、内容确认、创建空白脚本与提示词编写。调用项目文本模型生成或修改 script_plan，确认转为正式脚本，或为正式脚本待编写条目补出 image_prompt / video_prompt（广告项目尚无正式脚本时整份生成）。",
-          "name": "generate-script",
-          "path": "agent_runtime_profile/.claude/skills/generate-script/SKILL.md"
-        },
-        {
-          "description": "为分镜生成、预览、局部编辑、配置尾帧或回滚分镜图。当用户说「生成分镜」「预览分镜提示词」「选尾帧」「重画或修改某些分镜图」或剧本有分镜缺少分镜图时使用。",
-          "name": "generate-storyboard",
-          "path": "agent_runtime_profile/.claude/skills/generate-storyboard/SKILL.md"
-        },
-        {
-          "description": "为分镜或自包含视频单元生成、预检报价、重做、版本回滚、接续失败下载或排障视频任务。当用户要求生成/重做视频、预览视频提示词、查看视频费用或处理中断的视频批次时使用。",
-          "name": "generate-video",
-          "path": "agent_runtime_profile/.claude/skills/generate-video/SKILL.md"
-        },
-        {
-          "description": "项目创作配置、分集生命周期、资产与角色衍生整理、本地全局资产库复用、全媒体版本回滚、任务/费用排障与四类模型能力查询。需要改项目设置、增删移集、重命名/合并/删除资产或衍生、查能力或查费用任务时使用。",
-          "name": "manage-project",
-          "path": "agent_runtime_profile/.claude/skills/manage-project/SKILL.md"
-        },
-        {
-          "description": "编排 ArcReel 视频项目的端到端制作工作流（覆盖剧情演绎、旁白/解说、广告/短片）。当用户要求新建或继续项目、推进下一步、查看进度、拆集或走完制作流程时使用；仅执行单项资产、分镜或剪辑操作时直接用对应专项 skill。",
-          "name": "video-workflow",
-          "path": "agent_runtime_profile/.claude/skills/video-workflow/SKILL.md"
-        },
-        {
           "description": "将当前 Agent 宿主连接到 ArcReel 远程 MCP 服务并验证访问。",
           "name": "setup-arcreel-skills",
           "path": "skills/setup-arcreel-skills/SKILL.md"
         }
       ],
-      "total": 11
+      "total": 1
     },
     "AtlasCloudAI/awesome-seedance-2.5-prompts-skills": {
       "branch": "main",
@@ -349,7 +299,7 @@
       "branch": "main",
       "skills": [
         {
-          "description": "按用户当前要的产物创建或检查短剧、漫剧、人物与场景资产、剧本、对白、钩子、分镜、图片提示词、H3 文戏武戏提示词；阶段可跳过，只加载当前任务需要的文件。关键词：短剧、漫剧、分镜、文戏、武戏、必杀技、H3 提示词、多参考 Ref2VA、首尾帧。",
+          "description": "按用户当前要的产物创建或检查短剧、漫剧、人物与场景资产、剧本、对白、钩子、分镜、图片提示词、H3 文戏武戏提示词；阶段可跳过，只加载当前任务需要的文件。关键词：短剧、漫剧、分镜、文戏、武戏、必杀技、降龙十八掌、H3 提示词、多参考 Ref2VA、首尾帧。",
           "name": "ai-short-drama",
           "path": "SKILL.md"
         }
@@ -360,12 +310,12 @@
       "branch": "main",
       "skills": [
         {
-          "description": "Integrate HotAPI image, video, and audio generation into an application. Use for endpoint selection, asynchronous task handling, idempotent submissions, webhooks, errors, credits, and result persistence.",
+          "description": "Integrate HotAPI image, video, audio, and chat generation into an application. Use for SDK/CLI selection, endpoint selection, asynchronous task handling, idempotent submissions, webhooks, errors, credits, and result persistence.",
           "name": "hotapi",
           "path": "hotapi/SKILL.md"
         },
         {
-          "description": "End-to-end Asset-First storyboard-to-video pipeline on HotAPI using Seedream 5.0 (character/scene/prop locking) and Seedance 2.5 / 2.0 (reference-to-video, draft-first 480p preview, 1080p finalize, and offline HTML review board). Use for multi-shot AI short dramas, consistent-character video genera…",
+          "description": "End-to-end Asset-First storyboard-to-video pipeline on HotAPI using Seedream 5.0 (character/scene/prop locking) and Seedance 2.5 / 2.0 (reference-to-video, draft-first 480p preview, 1080p or 4K finalize, and offline HTML review board). Use for multi-shot AI short dramas, consistent-character video…",
           "name": "seedance-storyboard",
           "path": "seedance-storyboard/SKILL.md"
         }
@@ -874,7 +824,7 @@
       "branch": "main",
       "skills": [
         {
-          "description": "AI 短剧与短视频工作室（双形态·十段弹性路由）：概念→角色→世界观→分场→剧本融合→资产→表演→分镜提示词→出片→后期发布，每段可单独进入也可顺序推进，上游改动只标下游过期。用于 AI 短剧、漫剧、动态漫、竖屏微短剧、60 秒内短视频、口播脚本、开场钩子、发布文案与标签；提到即梦短剧工作室、Seedance、DreamScript、Anycook、DreamShot、宫格分镜、@素材引用、素材锚点、角色设定卡、画风三层、光影三件套、运镜三参数、多集项目、连续性台账、段缝衔接、转场、视频延长、配音/TTS、人脸审核、审核敏感词、否定约束失效、分镜提示词、关键帧、三层工艺分离、多人戏调度、场景…",
+          "description": "AI 短剧与短视频工作室（三形态·短剧/短视频十段、视频复刻七步）：概念→角色→世界观→分场→剧本融合→资产→表演→分镜提示词→出片→后期发布，每段可单独进入也可顺序推进，上游改动只标下游过期。支持小说分集、接力续作、修订某集某场、查询制作进度。安装、代码维护与普通问答不启动制作。用于照原片复刻、视频换人、保留运镜、切镜、一采二采，以及 AI 短剧、漫剧、动态漫、竖屏微短剧、60 秒内短视频、口播脚本、开场钩子、发布文案与标签；提到即梦短剧工作室、Seedance、DreamScript、Anycook、DreamShot、宫格分镜、@素材引用、素材锚点、角色设定卡、画风三层、光影三件套、运…",
           "name": "ai-short-drama-studio",
           "path": "SKILL.md"
         }
@@ -1875,9 +1825,14 @@
           "description": "剪映 (JianYing) AI自动化剪辑的高级封装 API (JyWrapper)，提供开箱即用的 Python 接口，支持录屏、素材导入、字幕生成、Web 动效合成及项目导出。全面适配 MacOS (Apple Silicon/Intel) 与 Windows，支持 v5.9+ (draft_info.json) 架构、工程自修复、智能配音字幕及录屏变焦。",
           "name": "jianying-editor",
           "path": "jianying-editor/SKILL.md"
+        },
+        {
+          "description": "给一个视频链接或整段分享文案就下载到本地（默认 720p MP4、优先 H.264，横屏竖屏都自动选对档位）。覆盖视频号、抖音、快手、小红书、B站、YouTube、TikTok、X 等上千站点。下载完如果这条片是剧情演绎类，还能把它还原成正式剧本（分集 / 场次 / 人物 / △ 动作 / 原文台词）。当用户发来视频链接并说「下载 / 存下来 / 扒下来 / 保存这个视频 / 存到本地」，或要求指定清晰度、只要音频、附带字幕、下载整个合集、先看有哪些清晰度，或者说「把这条视频转成剧本 / 转写剧本 / 扒台词 / 还原成分镜脚本」时使用。",
+          "name": "video-download",
+          "path": "tools/video-download/SKILL.md"
         }
       ],
-      "total": 2
+      "total": 3
     },
     "ZzzAloong/fight-scene-director": {
       "branch": "main",
@@ -2082,9 +2037,14 @@
           "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says. Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dashes everywhere, inflated claims, sales language, stock AI words, bold labels, or filler.",
           "name": "humanizer",
           "path": "SKILL.md"
+        },
+        {
+          "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says. Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dashes everywhere, inflated claims, sales language, stock AI words, bold labels, or filler.",
+          "name": "humanizer",
+          "path": "skills/humanizer/SKILL.md"
         }
       ],
-      "total": 1
+      "total": 2
     },
     "catyiqian/qianqianwriting": {
       "branch": "main",
@@ -2283,7 +2243,7 @@
       "branch": "main",
       "skills": [
         {
-          "description": "写剧本 skill（v6.3 顶级导演与编剧引擎 · 自由创作 × Hell Grind 跨段景别大跳切与纯地标 GEO 地图 × 活表演心法 × 纯原生音效去原生BGM版）： 打破机械格式清单与八股束缚，以“顶级电影导演 + 好莱坞/院线编剧 + 场记连戏督导”思维将小说、粗纲或创意转译为高密度、强视听张力且段间严丝合缝的导演级剧本。 全维度按用户定制：横屏电影（16:9 / 2.39:1）与竖屏短剧（9:16）自由切换；中式古装/志怪/权谋/都市、美式/出海英文潜台词、日韩暗黑悬疑全适配；短剧与中长剧不设死板段数上限。 核心：1. 感官钩子直入 + 带血短锋对白 + 活表演三原则（手上有…",
+          "description": "Write and adapt cinema-grade Chinese or overseas screenplays and verify them with scripts/script_lint.py, bible_check.py, and outline_check.py.",
           "name": "write-screenplay",
           "path": "SKILL.md"
         }
@@ -2735,6 +2695,11 @@
       "branch": "main",
       "skills": [
         {
+          "description": "Write Kling AI / 可灵 audio prompts for speech, dialogue, sound effects, ambience, and music, prepare fast or professional Audio 1.0 settings and voice bindings for approval, and submit authorized text-to-audio, professional audio-edit, or on-demand MP3/WAV stem download requests in Claude Code.",
+          "name": "kling-ai-generate-audio",
+          "path": "skills/kling-ai-generate-audio/SKILL.md"
+        },
+        {
           "description": "Write or refine Kling AI image prompts, including prompt-only requests, or generate and edit images through the Kling AI MCP in Claude Code. Use for posters, product photography, portraits, covers, advertising stills, visual concepts, and controlled variants.",
           "name": "kling-ai-generate-image",
           "path": "skills/kling-ai-generate-image/SKILL.md"
@@ -2745,18 +2710,23 @@
           "path": "skills/kling-ai-generate-video/SKILL.md"
         },
         {
-          "description": "Handle Kling AI / 可灵 requests in Claude Code, discover and use official creative workflow Skills through skill_catalog, or route unmatched image/video work to the bundled Skills. Manage Elements, motion library, uploads, credits, existing tasks and account switching through the remote MCP.",
+          "description": "Handle Kling AI / 可灵 requests in Claude Code, discover and use official creative workflow Skills through skill_catalog, or route unmatched image/video/audio work to the bundled Skills. Manage Elements, voices, motion library, uploads, credits, existing tasks, audio stem downloads and account switch…",
           "name": "kling-ai",
           "path": "skills/kling-ai/SKILL.md"
         }
       ],
-      "total": 3
+      "total": 4
     },
     "klingai-tech/claude-plugin-cn": {
       "branch": "main",
       "skills": [
         {
-          "description": "Write or refine Kling AI image prompts, including prompt-only requests, or generate and edit images through the Kling AI MCP. Use for Kling Image 4.0 / 可灵图片 4.0, 8K images, continuous image series, posters, product photography, portraits, covers, advertising stills, visual concepts, and controlled…",
+          "description": "用可灵 Audio 1.0 为对白、旁白、音效、环境音或音乐编写提示词，准备快速或专业模式的生成设置，绑定音色，并按授权生成音频、编辑专业作品或下载 MP3、WAV 和分轨文件。",
+          "name": "kling-ai-generate-audio",
+          "path": "skills/kling-ai-generate-audio/SKILL.md"
+        },
+        {
+          "description": "Write or refine Kling AI image prompts, including prompt-only requests, or generate and edit images through the Kling AI MCP. Use for Kling Image 4.0 / 可灵图片 4.0, continuous image series, posters, product photography, portraits, covers, advertising stills, visual concepts, and controlled variants.",
           "name": "kling-ai-generate-image",
           "path": "skills/kling-ai-generate-image/SKILL.md"
         },
@@ -2766,18 +2736,18 @@
           "path": "skills/kling-ai-generate-video/SKILL.md"
         },
         {
-          "description": "Handle Kling AI / 可灵 requests, including prompt-only planning, missing-asset next steps, generation preparation and approved image/video creation. Route creative work to the dedicated Skills; manage Elements, motion library, uploads, credits, existing tasks and account switching through the remote…",
+          "description": "Handle Kling AI / 可灵 requests, including prompt-only planning, missing-asset next steps, generation preparation and approved image/video/audio generation or editing. Route creative work to the dedicated Skills; manage voices, Elements, motion library, uploads, credits, existing tasks and account sw…",
           "name": "kling-ai",
           "path": "skills/kling-ai/SKILL.md"
         }
       ],
-      "total": 3
+      "total": 4
     },
     "klingai-tech/skills": {
       "branch": "main",
       "skills": [
         {
-          "description": "可灵 AI（Kling）官方 CLI 的使用技能：图片/视频生成、可复用 Element 主体、动作控制。CLI 通过 MCP 服务与可灵交互： 调用 text_to_image / image_to_image / text_to_video / image_to_video / omni_ref_video / motion_control（模型与参数规格由 who_am_i 动态声明）， 返回 generationId 后用 query_tasks 轮询，完成后提取 works[].url 展示给用户。命令无别名。 触发词：可灵、Kling、文生图、参考图生图、文生视频、图生视频、Om…",
+          "description": "可灵 AI（Kling）官方 CLI 的使用技能：从远端目录查找并加载创作工作流、生成图片、视频和音频、使用可复用 Element 主体和动作控制。CLI 通过 MCP 服务与可灵交互： 调用 text_to_image / image_to_image / text_to_video / image_to_video / omni_ref_video / motion_control / text_to_audio / audio_edit（模型与参数规格由 who_am_i 动态声明）， 返回 generationId 后用 query_tasks 轮询，完成后按作品类型交付图像、视频或…",
           "name": "kling-cli",
           "path": "SKILL.md"
         }
@@ -3083,7 +3053,7 @@
           "path": "script-generator/SKILL.md"
         },
         {
-          "description": "爆款编剧skill（飞书版）。以《The Coffee Break Screenwriter》为主的自写方法卡共创人物、因果反转和对白，支持创意发散、故事开发、直接成稿、续写、定点修改及参考片研究，分批交付标准中文Markdown剧本；可选本地工作或与导演共用飞书多维表，自动同步定稿及采用修订。",
+          "description": "爆款编剧skill（飞书版）。把一句口述、零散画面、大纲或对标作品发展成可演的中文Markdown剧本。以《The Coffee Break Screenwriter》方法卡构思人物、因果反转、对白与场景质感，支持直接成稿、共创、续写、定点修改、评估及参考片研究。可选飞书协作，定稿及采用修订同步同一项目。",
           "name": "viral-screenwriter",
           "path": "viral-screenwriter/SKILL.md"
         }
@@ -3340,7 +3310,7 @@
       "branch": "main",
       "skills": [
         {
-          "description": "Image prompting skill for Nano Banana (NBP/NB2) and GPT Image 2.5 (Flare/Sunburst). Writes ready-to-use prompts with model/quality/size recommendations. Use when: \"нарисуй\", \"сгенерируй картинку\", \"image prompt\", \"промпт для картинки\", blog covers, slides, posters, product shots, UI mockups, storyb…",
+          "description": "Image prompts, Style Roulette and reference style extraction. Use when the entire message is \"рандом\" or \"random\" (new visual style), \"экстракт\" or \"extract\" (reference style), even without a subject or attachment. Also use for \"random style\", \"surprise me with a look\", \"match this reference\", \"нар…",
           "name": "image",
           "path": "image/SKILL.md"
         },
@@ -3729,12 +3699,57 @@
       "branch": "main",
       "skills": [
         {
+          "description": "Run Dramake's four-gate anti-slop QA review—narrative comprehension, identity/style lock, physics/continuity evidence, comedy legibility, blind candidate scoring, minimal repair routing, and --clean-deliverable gating.",
+          "name": "dramake-anti-slop-review",
+          "path": "skills/dramake-anti-slop-review/SKILL.md"
+        },
+        {
+          "description": "Build consistent character, creature, recurring-prop, location, and voice bibles with a duty-bearing reference dependency graph so faces, wardrobes, props, printed labels, and speaker voices never drift across AI video blocks.",
+          "name": "dramake-character-bible",
+          "path": "skills/dramake-character-bible/SKILL.md"
+        },
+        {
+          "description": "Validate reviewed media handoffs, render local rough-cut previews, HTML storyboard boards, CMX 3600 EDL, Jianying drafts, and unified shot-manifest.json packages, run export preflight and scene-cut diff checks, and bridge into ClipForge, HotClip, or FFmpeg.",
+          "name": "dramake-delivery-qa",
+          "path": "skills/dramake-delivery-qa/SKILL.md"
+        },
+        {
+          "description": "English-default entrypoint for the full Dramake AI short drama and short film production pipeline across Codex, Claude Code, OpenClaw, WorkBuddy, and Agent Skills clients. Turns an idea, outline, novel, screenplay, storyboard, or existing media into a coherent, evidence-gated final cut without lock…",
+          "name": "dramake-en",
+          "path": "skills/dramake-en/SKILL.md"
+        },
+        {
+          "description": "Route 4–15 second high-motion hero inserts, impact shots, sensory peaks, high-resolution selective beats, and tight first/last-frame bridges to MiniMax H3 / H3 Max without overspending on ordinary coverage.",
+          "name": "dramake-minimax-h3",
+          "path": "skills/dramake-minimax-h3/SKILL.md"
+        },
+        {
+          "description": "Adapt a novel chapter, web-fiction IP, one-line premise, or prose outline into filmable short-drama episode beats, visual hooks, causal reversals, and cross-episode series memory without losing cold-viewer comprehension.",
+          "name": "dramake-novel-adapt",
+          "path": "skills/dramake-novel-adapt/SKILL.md"
+        },
+        {
+          "description": "Route high-value dialogue, rich multimodal image/video/audio referencing, reference-audio continuity, and surgical edit/extend repairs to Seedance 2.5 (plus Seedance 2.0 / Fast previews) without vendor lock-in.",
+          "name": "dramake-seedance25",
+          "path": "skills/dramake-seedance25/SKILL.md"
+        },
+        {
+          "description": "Design dual-timescale AI video block manifests, motivated shot plans, spatial blocking maps, coverage auditions, and compiled director prompts so long video blocks stay tightly paced, spatially coherent, and cleanly joinable.",
+          "name": "dramake-storyboard",
+          "path": "skills/dramake-storyboard/SKILL.md"
+        },
+        {
+          "description": "Route 20–30 second multi-beat narrative blocks and reference-driven multi-speaker native dialogue to Wan 3.0 / Wan 3.0 Prime while respecting R2V vs first/last-frame exclusivity, input-video duration budgets, and late-block drift checks.",
+          "name": "dramake-wan3",
+          "path": "skills/dramake-wan3/SKILL.md"
+        },
+        {
           "description": "面向 Codex、Claude Code、WorkBuddy 和其他 Agent Skills 客户端，把一句话点子、故事梗概、小说、文案、剧本、分镜或已有素材，串成可理解、可衔接、可发布的 AI 短剧与 AI 短片。适用于抖音、红果短剧、视频号、快手、B站、YouTube 等横屏或竖屏内容；支持真人、独立短片、单元剧、连续剧、宠物、拟人奇幻、动画/漫剧、UGC 和品牌剧情。用于故事诊断、编剧、分镜、角色/重复道具一致性、Wan 3、Seedance 2.5/2.0/Fast、MiniMax H3 等模型选路、15–30 秒长段、原生对白、参考音频、配音、付费预算、连续性剪辑、物理质检和冷观…",
           "name": "dramake",
           "path": "skills/dramake/SKILL.md"
         }
       ],
-      "total": 1
+      "total": 10
     },
     "z2x7d54/ai-drama-director-skill": {
       "branch": "main",
