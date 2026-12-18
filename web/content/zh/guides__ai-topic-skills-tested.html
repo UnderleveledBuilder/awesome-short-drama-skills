@@ -1,0 +1,122 @@
+<!--
+title: 让 AI 定短剧选题，装 skill 有用吗？11 个选题 skill 和不装的盲测结果
+seo_title: 让 AI 定短剧选题靠谱吗：11 个 AI 选题 skill 和不装 skill 两两盲比，36 份选题的名次和撞题统计（2026 年 10 月实测）
+description: 11 个网文和短剧选题 skill 加不装 skill 的对照组，同一个模型各定 3 次选题，两两盲比：8 个 skill 排在不装前面，3 个排在后面。36 份选题里 19 份撞题，5 份书名以“冷静期”开头。附怎么测的和局限。
+crumb: AI 定选题靠谱吗
+kind: 实测
+updated: 2026-12-18
+write_title: 选题定了，拿那一句话试试
+write_note: 写一句话：谁，想要什么，被什么拦着。{{agent}}每轮从本站收录的剧本 skill 里抽两个，加官方写法各写一份方案，你盲着挑。不用登录就能开始。
+-->
+<p class="lead"><strong>有用，但不是每个都有用。11 个选题 skill 和不装 skill 的 AI 用同一个模型各定 3 次选题，两两盲比：8 个 skill 排在不装的前面，3 个排在后面。更要紧的是撞题：36 份 AI 选题里 19 份和别人写成了同一类故事，5 份书名以“冷静期”开头。</strong>写选题的是 Claude Opus 5.5，评审也是 AI，比的只是纸面上的选题，没有一份拍出来给观众看过。下面是怎么测的、谁排在前面、AI 自己爱往哪儿选、你该怎么用，以及这次测试说明不了什么。</p>
+
+<h2>怎么测的</h2>
+<ul>
+  <li><strong>时间</strong>：选题是 2026 年 10 月 20 日写的。现在公开的名次，是 10 月 23 日换了评分标准以后重判的（原来按“有经验的编辑”的眼光评，后来改成按“交给 AI 从头拍成竖屏短剧”来评）。</li>
+  <li><strong>题目</strong>：给一个新的爽文故事定选题，这个故事以后可以写成网文，也可以拍成竖屏<a href="/glossary/#micro-drama">短剧</a>。只定选题，不写大纲和正文。交两样：一句话卖点；选题说明（题材，写给谁看，主角和对手，核心冲突，开篇钩子，爽点从哪来，打算写多长、为什么撑得住）。题材、篇幅、平台都不给。</li>
+  <li><strong>谁参赛</strong>：短剧和网文小说两份 skill 清单里，标了“选题”环节的 <a href="/glossary/#agent-skill">skill</a> 共 31 个。按 GitHub 星数从高到低挑了 11 个能从零出选题的；8 个没进，原因各不相同，比如要先有一部作品、只能从联网扫榜开始、和已参赛的几乎一样；12 个不到 20 星的没排上。再加 1 个不装 skill 的对照组。</li>
+  <li><strong>同一个环境</strong>：都用 Claude Code、Claude Opus 5.5、高档思考，开场指令和固定回复一字不差，唯一的变量是装了哪个 skill。skill 给出几个方案时，固定回复让它选自己最推荐的那个。每个参赛者跑 3 次，36 次全部保留，不挑。</li>
+  <li><strong>不能联网</strong>：为了安全，命令都在隔离环境里跑。好几个 skill 定选题的第一步是查起点、番茄这些平台的榜单，这次查不了，只能凭模型已有的印象。</li>
+  <li><strong>怎么比</strong>：选题去掉仓库名、skill 名和作者名，随机编号。12 个参赛者两两比，66 对，每对比 3 次（第 n 次对第 n 次），每次把先后顺序对调再判一次，共 396 场。两种顺序都赢才算赢，一胜一负算平；赢记 1 分，平记 0.5 分，每个参赛者比 33 次。</li>
+  <li><strong>看五项</strong>：卖点（一句话能不能让人立刻想看）、新意（是不是常见套路换个名字）、冲突和<a href="/glossary/#shuangdian">爽点</a>、续航（按它自己打算的篇幅撑不撑得住）、上屏（观众代入谁，爽点落在谁脸上，关键情绪靠不靠心里话撑）。篇幅、排版和市场分析不加分。</li>
+  <li><strong>谁来评</strong>：主评审是 Claude Opus 5.5，和写选题的是同一个模型；又请 GPT（gpt-6-astra）用一字不差的提示词把 396 场重判了一遍。</li>
+  <li><strong>花费</strong>：36 次运行按 API 价目折算共 24.53 美元，每次 0.29 到 1.22 美元、1 到 6 分钟；Opus 评审另花 41.37 美元。</li>
+</ul>
+
+<h2>结果：8 个排在不装前面，3 个排在后面</h2>
+<table>
+  <thead><tr><th>名次</th><th>参赛者</th><th>积分（赢-平-输）</th><th>对不装 skill 的 3 次</th><th>GPT 重判的名次</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><a href="https://github.com/Tomsawyerhu/Chinese-WebNovel-Skill">Chinese-WebNovel-Skill</a></td><td>31（29-4-0）</td><td>3 赢</td><td>第 2</td></tr>
+    <tr><td>2</td><td><a href="https://github.com/lingfengQAQ/webnovel-writer">webnovel-writer</a></td><td>29（27-4-2）</td><td>3 赢</td><td>第 3</td></tr>
+    <tr><td>3</td><td><a href="/skills/hao0321/ai-short-drama/">ai-short-drama</a></td><td>21（19-4-10）</td><td>3 赢</td><td>第 1</td></tr>
+    <tr><td>4</td><td><a href="/skills/0xsline/short-drama/">0xsline/short-drama</a></td><td>20.5（17-7-9）</td><td>2 赢 1 平</td><td>第 7</td></tr>
+    <tr><td>5</td><td><a href="https://github.com/xindoo/sumeru">sumeru</a></td><td>18.5（16-5-12）</td><td>2 赢 1 输</td><td>第 8</td></tr>
+    <tr><td>6</td><td><a href="https://github.com/LanyXiaosheng/bookflow-skill">bookflow-skill</a></td><td>16（13-6-14）</td><td>1 赢 1 平 1 输</td><td>第 4</td></tr>
+    <tr><td>7</td><td><a href="https://github.com/tance-mang/chinese-webnovel-skills">chinese-webnovel-skills</a></td><td>15（13-4-16）</td><td>2 赢 1 输</td><td>第 6</td></tr>
+    <tr><td>8</td><td><a href="https://github.com/qingyabailu-git/webfiction-write">webfiction-write</a></td><td>13.5（11-5-17）</td><td>1 赢 1 平 1 输</td><td>第 5</td></tr>
+    <tr><td>9</td><td><strong>对照组（不装 skill）</strong></td><td>11（9-4-20）</td><td></td><td>第 9</td></tr>
+    <tr><td>10</td><td><a href="https://github.com/xiaofeng-928/chinese-longnovel-skill">chinese-longnovel-skill</a></td><td>10（7-6-20）</td><td>1 赢 1 平 1 输</td><td>第 10</td></tr>
+    <tr><td>11</td><td><a href="https://github.com/dama-cyber/Distilled-Novel-Toolbox">Distilled-Novel-Toolbox</a></td><td>9.5（8-3-22）</td><td>1 赢 2 输</td><td>第 11</td></tr>
+    <tr><td>12</td><td><a href="https://github.com/zenstory-ai/oh-story-claudecode">oh-story-claudecode</a></td><td>3（2-2-29）</td><td>1 赢 2 输</td><td>第 12</td></tr>
+  </tbody>
+</table>
+<p>名次按主评审 Opus 的积分排。两位评审排出的名次大体一致（相关系数 0.87，1 是完全一致）：前三名是同样三个 skill，只是顺序不同；不装 skill 的对照组都排第 9；最后三名一模一样。中间几个分歧大：第 4、5、8 名在 GPT 那里排第 7、8、5，第 6 名排第 4，谁更好这一轮说不清。</p>
+<p>直接对着不装 skill 的那 3 次（表里是主评审的判决）：三次全赢的只有前三名，这一条 GPT 判的也一样；第 4 名两赢一平，其余 7 个都输过至少一次。</p>
+
+<h2>前三名好在哪</h2>
+<ul>
+  <li><strong>Chinese-WebNovel-Skill</strong>：三次都给主角一个少见的法律职业（破产管理人、遗嘱考察人），再拿身份翻转做卖点。比如：“十三年前，陆家逼死她爸、抄了她家；十三年后，法院摇号摇中了她，派她去抄陆家。”卖点一项的 66 次判断里，Opus 判它赢 59 次，GPT 52 次。短处是新意和续航：第三次的退休法官卧底当保姆，被看作常见的扮猪吃虎；它自己也在选题里写，“案子结了，这条引擎就停了”。</li>
+  <li><strong>webnovel-writer</strong>：三次都是“能看见别人头顶的数字”这一类设定，但每次都配了带代价的规矩，比如“只讨真账、多拿反噬”；主角只要对欠债的人说出“算了”，那张欠条当场作废。新意一项 Opus 判赢 54 次，GPT 62 次。短处是讨账反复循环，中段容易重复；第一次和第三次几乎是同一个故事。</li>
+  <li><strong>ai-short-drama</strong>：新意最强（Opus 判赢 55 次，GPT 60 次），一句话卖点里就有画面：“首富白天要拆他的铺子，到了夜里却得跪在柜台前求他续当。”短处是规矩把主角限得太被动，爽点来得慢，冲突和爽点一项 Opus 判它输 36 次。</li>
+</ul>
+<p>我们的读法：三个都没有停在“隐藏身份”“逆袭”这类大标签上，而是多给了一样具体的东西，一个少见的职业，或者一条带代价的规矩。</p>
+
+<h2>不装 skill，AI 自己定出什么</h2>
+<p>对照组三次定的是《冷静期》《她只是个记账的》《后座》：全职主妇其实是传说级的离婚律师；给夫家当了五年不拿钱的会计，净身出户时带走一个记满黑账的 U 盘；被做局顶罪的审计师出狱后当代驾，靠老板们在后座说的话翻案。</p>
+<p>它的长处是一句话卖点直接，比如：“当了七年全职主妇，离婚冷静期第一天，丈夫请来的律师，是我当年亲手带出来的徒弟。”短处在冲突、续航和上屏：评审说它的底子是常见的隐藏身份套路，爽点常靠念法条、讲查账，或者在镜头外兑现。上屏一项，Opus 的 66 次判断里它输了 45 次。</p>
+<p>它也是最快、最便宜的：三次各用 1 到 2 分钟，折算 0.29 到 0.50 美元。</p>
+
+<h2>排在不装后面的三个，输在哪</h2>
+<p>chinese-longnovel-skill、Distilled-Novel-Toolbox 和 oh-story-claudecode，两位评审都把它们排在对照组后面，顺序也一样。</p>
+<ul>
+  <li><strong>两个本来要先查榜。</strong>oh-story 和 chinese-longnovel-skill 定选题的第一步都是联网查榜单。这次不能联网，它们都在稿子里写明了没拿到数据。评审的提示词写了市场分析不加分，所以扣分不是因为缺数据，而是选题本身。</li>
+  <li><strong>没有榜单时，往最稳的大类靠。</strong>oh-story 三次定的是两个重生、一个鉴宝当铺，它在选题里写，选都市重生是因为它“是男频都市最稳的底盘”。chinese-longnovel-skill 给短剧版写的一句话卖点是“落魄鉴定师开当铺，一眼看穿豪门底牌”。卖点一项，Opus 判这两个各输了 51 次和 55 次。</li>
+  <li><strong>关键信息在主角心里。</strong>一个靠当票上浮出来的字加内心独白，一个靠脑子里闪回前世的账，评审认为脸上演不出来，上屏吃亏。</li>
+  <li><strong>Distilled-Novel-Toolbox</strong> 前两次定的都是离婚冷静期，和别人撞了题，新意一项 Opus 判它输 47 次。</li>
+</ul>
+<p>联网的时候这几个 skill 选得怎样，这一轮测不出来。</p>
+
+<h2>AI 爱往哪儿选：36 份里 19 份撞题</h2>
+<p>主评审把 36 份选题按“换个名字就是同一个故事”分组，分出 25 类（GPT 分成 26 类，两种分法几乎一样）。其中 8 类有不止一份，合起来 19 份：</p>
+<ul>
+  <li>借三十天离婚冷静期查账、揭穿丈夫藏钱：3 份，来自 3 个 skill。</li>
+  <li>全职太太其实是金牌离婚律师：3 份，对照组 1 份、skill 2 份。</li>
+  <li>能看见别人欠自己的账，当面讨回来：3 份。</li>
+  <li>代驾听后座的秘密翻案：2 份，对照组和一个 skill 各一份，书名都叫《后座》。</li>
+  <li>摇号成了仇家的破产管理人、给夫家当免费会计后拿出账目清算、头七之前替死者了愿、接手爷爷的当铺并看穿当品来历：各 2 份。</li>
+</ul>
+<p>对照组三次定的选题，每一个都有 skill 写出了同一类。同一个 skill 自己的三次反而很少撞（36 对里 1 对），和不同参赛者之间撞的比例（594 对里 13 对）差不多。所以撞在一起的，多半是模型本来就爱写的那几类，装不装 skill 都在。</p>
+<p>再往细里数：</p>
+<ul>
+  <li><strong>“账”</strong>：36 张故事卡里 18 张提到讨账、查账或账本，12 个参赛者全写过。5 份书名以“冷静期”开头。</li>
+  <li><strong>人名</strong>：36 个主角里 11 个姓许、6 个姓沈；11 份的人名里有“砚”字，叫“周砚”的角色出现在 4 个参赛者的稿子里。</li>
+  <li><strong>人群和时代</strong>：25 份把女性读者写在最前面，多数写的是 25 到 45 岁；34 份是当代背景，古代的 2 份出自同一个 skill。这两个数是我们 12 月 18 日按故事卡数的。</li>
+  <li><strong>篇幅</strong>：多数定成“网文百万字、短剧八十集”。有两个 skill 先求小：bookflow-skill 三次都先写一两万字的短篇测题，ai-short-drama 三次都建议先拍 3 到 5 集试播。</li>
+  <li><strong>没有一个 skill 先停下来让人挑方向</strong>：36 次运行都在第一轮就把选题写成了文件。</li>
+</ul>
+<p>还有一件测试之后才发生的事。36 张故事卡里 15 张的题材一栏写着“逆袭”，3 张写着“重生”（我们 12 月 18 日数的）。2026 年 12 月 1 日，广电总局部署微短剧专项治理，其中一项是“大幅降低‘霸总’‘重生’‘逆袭’‘甜宠’‘穿越’等内容占比”。题材栏里有这个词不等于就是套路，但 AI 不知道这条新要求，它的默认口味正好落在被点名的标签上。</p>
+
+<h2>所以，让 AI 定选题该怎么用</h2>
+<ol>
+  <li><strong>别只要一个，要一批，自己挑。</strong>同一个 skill 的三次很少撞自己，多跑几次、换一个 skill 再跑，然后按“换个名字是不是同一个故事”归类，同一类只留一份。</li>
+  <li><strong>先说清不要什么。</strong>冷静期、查账、隐藏身份的律师、当铺鉴宝，是这一轮里不同参赛者反复撞上的几类，写的都是 10 月的 Claude Opus 5.5。你用的模型爱写什么，空着手让它定三次就知道了，把那几类写进“不要”。</li>
+  <li><strong>给它一样它自己不会选的东西。</strong>一个少见的职业、一个你熟的行当、一个具体的场合。排第一的 skill 靠的就是这个。</li>
+  <li><strong>设定要带规矩和代价，但别把主角捆死。</strong>前三名里有两个靠带代价的规矩拿了新意分；规矩太紧的那个，评审说爽点来得慢。</li>
+  <li><strong>查上屏。</strong>爽点落在谁脸上？关键的转折是当众发生，还是只在主角心里？后一种拍不出来。</li>
+  <li><strong>让它自己说什么时候写不下去。</strong>问一句“这个故事的引擎什么时候停”。答不上来的，多半撑不到它自己写的八十集。</li>
+  <li><strong>能联网就让它先查榜，再对一遍现在的规定。</strong>这一轮没测联网；AI 也不知道 12 月的新要求。</li>
+  <li><strong>人名自己起。</strong>许、沈、砚，不改就和别人的稿子撞。</li>
+</ol>
+<p>判断一个选题立不立得住，不靠 AI 也能做，见<a href="/guides/how-to-pick-short-drama-topic/">短剧选题怎么定</a>；装 skill 对写剧本有没有用，见<a href="/guides/does-a-skill-help/">把 skill 原文贴进聊天框有用吗</a>。我们自己做的<a href="https://write.shortdramaskills.com/?from=sds-guide-ai-topic-skills-tested">{{agent}}</a>不替你定选题：它从你写的一句话开始，出几份方案让你挑。</p>
+
+<h2>这次测试说明不了什么</h2>
+<ul>
+  <li><strong>只用了一个模型。</strong>结论只对 2026 年 10 月的 Claude Opus 5.5 成立。换一个模型，名次和撞的是哪几类都可能变，我们没重测。</li>
+  <li><strong>只比纸面上的选题。</strong>没有一份写成剧本、拍出来、上线。选题好不好，最后要看观众买不买账。</li>
+  <li><strong>评审是 AI，主评审和写选题的还是同一个模型。</strong>两位评审逐场的判断 396 场里 305 场一致（77%）；按“两种顺序都赢才算赢”算，198 对里 135 对一致，续航一项只有 45% 一致。评审理由里引的原话，Opus 有 81% 能在原稿里找到，GPT 95%。GPT 更常判长的那份赢（判出胜负的 395 场里 233 场），Opus 是一半一半。</li>
+  <li><strong>每个参赛者只有 3 次。</strong>3 次里有 1 次特别好或特别差，名次就会动。</li>
+  <li><strong>不联网。</strong>要先查榜的 skill 没用上自己的第一步；所有选题都只凭模型的印象，和当时榜上有什么没关系。</li>
+  <li><strong>题目里写了“爽文”，又没给题材。</strong>所有参赛者都被往爽文上带。换成给定题材、给定平台，结果不知道。</li>
+  <li><strong>固定回复让 skill 自己挑。</strong>测的是它自己挑题的眼光，不是你和它来回商量以后的结果。</li>
+  <li><strong>评分标准换过一次。</strong>现在的名次按“交给 AI 拍”的标准重判过：特效、异能、群戏、场景多都不扣分。按真人实拍的成本来评，名次可能不同。</li>
+  <li><strong>参赛的是 10 月 20 日那天的版本。</strong>这些 skill 后来更新过没有，我们没重测。</li>
+</ul>
+
+<h2>出处</h2>
+<ul>
+  <li>全部名次、分项判断、撞题分组、人名和花费：我们的<a href="/evals/round-2/">第二轮实测</a>，2026-10-20 写选题，2026-10-23 按现在的评分标准重判。36 份选题、每一场盲比的提示词和判决、<a href="/evals/round-2/checks/">评审体检</a>全公开，原始数据在 <a href="{{repo_url}}/tree/main/evals/runs/002-topic">GitHub</a>。</li>
+  <li>花费：按 API 价目折算，2026-12-11 更正过一次（原来把每一轮报的累计花费重复相加，写成了 67.98 美元）。</li>
+  <li>“19 份撞题”、写给谁看、时代背景、题材栏里的“逆袭”“重生”：我们 2026-12-18 按公开的分组和 36 张故事卡数的。故事卡是 AI 从选题里抽的。</li>
+  <li>广电总局微短剧专项治理推进会的八项举措：新华社 2026-12-01 电，<a href="https://m.gmw.cn/2026-12/02/content_39135624.htm">光明网</a> 2026-12-02 转载。</li>
+</ul>
