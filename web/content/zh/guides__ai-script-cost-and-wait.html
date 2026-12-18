@@ -1,0 +1,123 @@
+<!--
+title: 用 AI 写剧本花多少钱、等多久：四个模型每一步的账
+seo_title: 用 AI 写短剧剧本花多少钱、等多久：DeepSeek、Gemini、Claude 每一步的实测账单（2026 年 12 月）
+description: 同一个点子写方案、前 5 集大纲和第 1 集剧本，DeepSeek V4.1 Flash 约 1 美分、4 到 5 分钟，Claude Opus 5.5 约 1 美元、7 到 9 分钟，Gemini 4 Carbon 1.1 到 1.4 美元、14 到 18 分钟。附每一步的账、钱花在哪、怎么省。
+crumb: 写剧本的钱和时间
+kind: 实测
+updated: 2026-12-18
+write_title: 先写一份方案试试
+write_note: 写一句话就能开始，不用登录。{{agent}}是我们自己做的，默认用 DeepSeek V4.1 Flash；想换别的模型，页面上每个模型旁边都标着大约是它的几倍。
+-->
+<p class="lead"><strong>写一部短剧的方案、前 5 集大纲和第 1 集剧本，我们测下来：DeepSeek V4.1 Flash 约 1 美分、等 4 到 5 分钟；Claude Opus 5.5 约 1 美元、等 7 到 9 分钟；Gemini 4 Carbon 要 1.1 到 1.4 美元、等 14 到 18 分钟。</strong>同一步，贵的模型是便宜的几十倍到一百多倍，但最贵也就一两美元。等待的大头是模型在“思考”，这段时间屏幕上一个字都没有。下面是每一步的账、钱花在哪、怎么少花，以及这几次测试说明不了什么。</p>
+
+<h2>怎么测的</h2>
+<ul>
+  <li><strong>时间</strong>：主要的账来自 2026 年 12 月 10 日的四个模型对比，稿子好坏的结果见<a href="/guides/best-ai-model-for-short-drama-scripts/">哪个 AI 模型写短剧剧本最好</a>。这篇只算钱和时间。</li>
+  <li><strong>写什么</strong>：两个我们自己的点子（外卖员收到死人的遗言，60 集；刚进宫的宫女，80 集），各写三步：方案、前 5 集<a href="/glossary/#episode-outline">大纲</a>、第 1 集剧本。四个模型一共 24 次调用，每个格子只写 1 次，没有重试。</li>
+  <li><strong>怎么问</strong>：都带着同一个剧本 skill（<a href="/skills/jtydhr88/screenwriting-skills/">screenwriting-skills</a>）的原文。后一步会把前一步写的稿子一起发过去。</li>
+  <li><strong>钱</strong>：DeepSeek 和 Gemini 经 OpenRouter（一个转接多家模型的平台）调用，数取自它返回的实际扣费。Opus 那几步走的是订阅额度，没有单独扣钱，表里是按 OpenRouter 的价目折算的。</li>
+  <li><strong>时间</strong>：从发出请求到写完最后一个字。</li>
+</ul>
+<p>表里是模型本身的成本，不是哪个网站的收费。</p>
+
+<h2>每一步花多少钱</h2>
+<table>
+  <thead><tr><th>模型</th><th>方案</th><th>前 5 集大纲</th><th>第 1 集剧本</th><th>三步合计</th></tr></thead>
+  <tbody>
+    <tr><td>DeepSeek V4.1 Flash</td><td>$0.006、$0.006</td><td>$0.004、$0.003</td><td>$0.003、$0.003</td><td>$0.013、$0.011</td></tr>
+    <tr><td>DeepSeek V4 Pro（没开思考）</td><td>$0.043、$0.018</td><td>$0.012、$0.013</td><td>$0.010、$0.012</td><td>$0.066、$0.043</td></tr>
+    <tr><td>Claude Opus 5.5（折算）</td><td>$0.67、$0.44</td><td>没记全、$0.34</td><td>$0.17、$0.14</td><td>没记全、$0.93</td></tr>
+    <tr><td>Gemini 4 Carbon</td><td>$0.48、$0.60</td><td>$0.42、$0.42</td><td>$0.21、$0.34</td><td>$1.11、$1.35</td></tr>
+  </tbody>
+</table>
+<p>每格两个数，前一个是外卖员，后一个是宫女。Opus 第一个点子的大纲写过了第 5 集，被程序切断，那一次的用量没记全；照第二个点子同一步的数补上，三步合计大约 1.2 美元。</p>
+<p>同一步来比，Opus 是 Flash 的 55 到 133 倍，Carbon 是 Flash 的 71 到 162 倍。</p>
+
+<h2>每一步等多久</h2>
+<table>
+  <thead><tr><th>模型</th><th>方案</th><th>前 5 集大纲</th><th>第 1 集剧本</th><th>三步合计</th></tr></thead>
+  <tbody>
+    <tr><td>DeepSeek V4 Pro（没开思考）</td><td>54 秒、80 秒</td><td>41 秒、47 秒</td><td>36 秒、53 秒</td><td>2.2 分钟、3.0 分钟</td></tr>
+    <tr><td>DeepSeek V4.1 Flash</td><td>102 秒、159 秒</td><td>42 秒、61 秒</td><td>70 秒、62 秒</td><td>3.6 分钟、4.7 分钟</td></tr>
+    <tr><td>Claude Opus 5.5</td><td>272 秒、227 秒</td><td>216 秒、164 秒</td><td>70 秒、53 秒</td><td>9.3 分钟、7.4 分钟</td></tr>
+    <tr><td>Gemini 4 Carbon</td><td>488 秒、448 秒</td><td>358 秒、226 秒</td><td>232 秒、138 秒</td><td>18.0 分钟、13.5 分钟</td></tr>
+  </tbody>
+</table>
+<p>等的多半是第一个字。写方案时，Opus 分别过了 223 秒和 165 秒才出第一个字，Carbon 是 331 秒和 312 秒，Flash 是 67 秒和 125 秒。Pro 一到四秒就出字，因为它那次没有思考，读者也把它排在最后，所以别拿它的速度当优点。</p>
+
+<h2>钱花在哪</h2>
+<p>模型按 token 收钱。token 是模型数字数的单位，读进去的和写出来的分开算，写出来的贵得多。2026 年 12 月 17 日我们又查了一遍 OpenRouter，这四个模型在我们用的供应商那里，价目和测试时一样：</p>
+<table>
+  <thead><tr><th>模型</th><th>读入，每百万 token</th><th>读入（命中缓存）</th><th>写出，每百万 token</th></tr></thead>
+  <tbody>
+    <tr><td>DeepSeek V4.1 Flash（DeepInfra）</td><td>$0.098</td><td>$0.003</td><td>$0.294</td></tr>
+    <tr><td>DeepSeek V4 Pro（DeepInfra）</td><td>$1.30</td><td>$0.10</td><td>$2.60</td></tr>
+    <tr><td>Gemini 4 Carbon（Google）</td><td>$4</td><td>$0.20</td><td>$20</td></tr>
+    <tr><td>Claude Opus 5.5（Anthropic）</td><td>$4</td><td>$0.20</td><td>$20</td></tr>
+  </tbody>
+</table>
+<p>落到写剧本上，钱主要去了两个地方。</p>
+<h3>1. 你看不见的思考</h3>
+<p>模型动笔前先在心里想一遍，想的这些也按“写出”收钱。写方案时，Flash 写出的 token 里有 64% 和 72% 是思考，Carbon 两次都是 66%。也就是说，单看“写出”这部分，六到七成的钱买的是没显示出来的草稿。连读进去的材料一起算，思考占写方案这一步花费的三成多到六成多。</p>
+<h3>2. 每一步都重发一遍的材料</h3>
+<p>模型不记得上一步，每次都要把 skill 原文和前面的稿子重新发过去。这个 skill 加上问话，一次就是 2.7 万 token 左右（Opus 的数法不同，约 4.3 万）。</p>
+<p>好在开头一样的内容，供应商可能还存着，再读就便宜很多，这叫缓存。DeepSeek V4 Pro 写方案那两次正好是个例子：第一个点子没读到缓存，花了 $0.043；第二个点子有 2.7 万 token 读自缓存，花了 $0.018。写出来的长度差不多，钱少了一半多。</p>
+
+<h2>思考开到最高档，钱和时间怎么变</h2>
+<p>2026 年 12 月 11 日，我们用外卖员那个点子，只写方案这一步，不带 skill，把几个模型的思考档位调高再测。每种只写 1 次，只有 Kimi 的最高档写了 2 次：</p>
+<table>
+  <thead><tr><th>模型</th><th>思考档位</th><th>花费</th><th>等待</th></tr></thead>
+  <tbody>
+    <tr><td>DeepSeek V4.1 Flash</td><td>默认 → 最高</td><td>$0.003 → $0.007</td><td>81 秒 → 218 秒</td></tr>
+    <tr><td>DeepSeek V4 Pro</td><td>不思考 → 最高</td><td>$0.007 → $0.029</td><td>85 秒 → 279 秒</td></tr>
+    <tr><td>GLM 5.4</td><td>高 → 最高</td><td>$0.007 → $0.084</td><td>28 秒 → 292 秒</td></tr>
+    <tr><td>Qwen 4 Max</td><td>默认 → 最高</td><td>$0.055 → $0.050</td><td>194 秒 → 182 秒</td></tr>
+    <tr><td>Kimi K3.1 Pro</td><td>高 → 最高</td><td>$0.11 → $0.16、$0.19</td><td>8.1 分钟 → 15.7 分钟、18.2 分钟</td></tr>
+    <tr><td>Claude Opus 5.5</td><td>高 → 最高</td><td>$0.21 → 花到 $0.60 时停掉</td><td>136 秒 → 18.5 分钟还没出一个字</td></tr>
+  </tbody>
+</table>
+<p>GPT-6.2 Astra 开最高档，14.8 分钟没出一个字，我们也停了。</p>
+<p>便宜模型开高，多数 AI 读者更喜欢：同一天我们用 6 个点子（含外卖员这个）比了 Flash 的两种档位，36 票里有 30 票选思考开到最高的那份。三家读者不一致，Claude 和 Gemini 都是 12 比 0，GPT 是 6 比 6。代价是平均每份从 88 秒变成 236 秒，从约 $0.0026 变成约 $0.0066，读者还几乎每份都说它堆得太满。贵的 Opus 和 Astra 开到最高，这次只等来一片空白。</p>
+
+<h2>写完一整部要多少</h2>
+<p>贵模型写完整部，我们没有跑过，不给数。便宜模型跑过两部，是 2026 年 11 月用 DeepSeek V4.1 Flash 和旧版写作流程写的，从方案一直写到最后一集：</p>
+<ul>
+  <li><strong>30 集</strong>：全本 $0.038，其中第 6 集大纲往后的部分写了 6.6 分钟。</li>
+  <li><strong>60 集</strong>：全本 $0.067，同样的部分写了 24.4 分钟。</li>
+</ul>
+<p>两部用的 skill 不一样，一个每集约 330 字，一个约 610 字，所以集数翻一倍，钱不是正好翻一倍。每集写多少字合适，见<a href="/guides/vertical-drama-script-format/">竖屏短剧剧本怎么写</a>。</p>
+
+<h2>直接用 DeepSeek 官方接口呢</h2>
+<p>DeepSeek 官网 2026 年 12 月 17 日的价目：deepseek-flash 空闲时段每百万 token 读入 1 元、命中缓存 0.02 元、写出 4 元；高峰时段翻倍。高峰是北京时间周一到周五的 9:00 到 12:00 和 14:00 到 18:00，法定节假日不算。</p>
+<p>照外卖员那个点子三步的用量折算，一点缓存都没命中的话，空闲时段约 0.17 元，高峰约 0.34 元。这是算出来的，没有真跑，而且官网现在提供的 Flash 是 12 月 14 日的新版本，我们测的是 10 月 17 日的版本，用量可能不同。</p>
+<p>作个对比：我们 11 月 20 日查的火山方舟价目，Seedance 2.5 出一段 5 秒的 480p 视频是 3.36 元。写剧本的钱，和后面<a href="/guides/what-is-ai-short-drama/">出视频的钱</a>不在一个量级。</p>
+
+<h2>怎么少花钱、少干等</h2>
+<ol>
+  <li><strong>先用便宜模型多写几份方案。</strong>Flash 写一份不到 1 美分，写十份挑一份，也比贵模型写一份便宜。</li>
+  <li><strong>贵模型留给方案和大纲。</strong>那次盲读里，Opus 赢在这两步，第 1 集剧本反而是 Flash 票多。</li>
+  <li><strong>几步连着做，别隔太久。</strong>缓存会过期。我们 12 月 4 日用 Gemini 4 Neon 试过：隔两分钟再发同一份材料，大部分读自缓存；隔了几个小时，一点都没读到。</li>
+  <li><strong>贵模型的思考别直接拉到最高。</strong>先用“高”这一档，写得完再往上试，并给自己定一个停下的时间。</li>
+  <li><strong>没出字不等于卡死。</strong>写方案时先等三五分钟再决定要不要重来。中途停掉，想过的部分可能照样收钱，我们停掉的那次 Opus 就收了 $0.60。</li>
+</ol>
+
+<h2>这次测试说明不了什么</h2>
+<ul>
+  <li>每个格子只有 1 次。同一个模型、同一步，两个点子之间就能差出一倍，所以表里的数看量级，别看小数点。</li>
+  <li>点子只有两个，都是我们自己的范例，只写到第 1 集。分镜和视频提示词没有算进来。</li>
+  <li>几个模型的思考深浅不一样，用的是测试当天我们网站的设置，不是各自最省或最好的状态。12 月 11 日起，我们网站把 Flash 的思考开到了最高，现在在网站上写方案，要等的时间和花的钱更接近“思考开到最高档”那张表。</li>
+  <li>Opus 的钱是折算的，走的线路也和另外三个不同，等待时间只能大致比。</li>
+  <li>带 skill 和不带 skill，读进去的材料差很多，所以 12 月 10 日和 12 月 11 日的两张表不能直接对着比。</li>
+  <li>等待时间受供应商当天忙不忙影响。Kimi K3.1 Pro 同样是“高”档，12 月 4 日写一张短的方案卡不到 3 分钟，12 月 11 日写方案用了 8 分钟，两次的问法也不同。</li>
+  <li>在豆包、DeepSeek、Kimi 的网页上直接聊天，怎么收费、要等多久，这次没有测。</li>
+</ul>
+
+<h2>出处</h2>
+<ul>
+  <li>四个模型每一步的钱和时间：我们 2026-12-10 的实测，24 次调用的原始记录。</li>
+  <li>思考档位：我们 2026-12-11 的实测，单步 1 次，Kimi 的最高档 2 次；Flash 两种档位的对比是 6 个点子、12 份方案、36 票，读者是三家的 AI 模型。</li>
+  <li>30 集和 60 集全本：我们 2026 年 11 月的实测，各 1 部。缓存隔多久失效：我们 2026-12-04 的实测，每种情况 1 次。</li>
+  <li>OpenRouter 价目：2026-12-17 查的接口页，<a href="https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints">V4.1 Flash</a>、<a href="https://openrouter.ai/api/v1/models/deepseek/deepseek-v4-pro-0813/endpoints">V4 Pro</a>、<a href="https://openrouter.ai/api/v1/models/google/gemini-4-carbon/endpoints">Gemini 4 Carbon</a>、<a href="https://openrouter.ai/api/v1/models/anthropic/claude-opus-5.5/endpoints">Claude Opus 5.5</a>。同一个模型在不同供应商那里价钱不同，表里只列我们主要用的那家；Flash 第一个点子的第 1 集是 Cohere 接的，价钱更低一些。</li>
+  <li>DeepSeek 官方价目和高峰时段：<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing">DeepSeek API 文档</a>，2026-12-17 查的。</li>
+  <li>Seedance 2.5 的价目：火山方舟官方模型列表，我们 2026-11-20 查的。</li>
+</ul>
