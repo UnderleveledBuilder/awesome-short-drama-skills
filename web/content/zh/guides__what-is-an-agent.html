@@ -1,0 +1,79 @@
+<!--
+title: agent（智能体）是什么？和聊天框差在哪，做短剧哪几步用它
+seo_title: Agent（智能体）是什么：和聊天 AI 的区别、做 AI 短剧哪几步该用它、会动你电脑文件的风险（2026）
+description: agent 是能自己动手的 AI：你给目标，它自己读文件、写文件、跑命令，看结果再决定下一步。这篇讲它和聊天框差在哪、做短剧哪几步用得上、我们实测里它的长处和毛病，以及它会动你电脑上的文件、会照着装进去的说明做事这两个风险。
+crumb: agent 是什么
+kind: 入门
+updated: 2026-12-18
+write_title: 不装 agent，先在网页上写一份
+write_note: 写一句话：谁，想要什么，被什么拦着。{{agent}}照清单里剧本 skill 的原文替你写，在网页上用，不碰你的电脑。不用登录就能开始。
+-->
+<p class="lead"><strong>agent（智能体）是能自己动手的 AI：你给一个目标，它自己决定下一步，读文件、写文件、跑命令，看了结果再接着做。聊天框只回你一段话，复制、保存、问下一步都靠你。做短剧，最值得用它的是写剧本；代价是它能动你电脑上的文件，也会照着你装进去的说明做事。</strong>下面讲它是什么、和聊天框差在哪、做短剧哪几步用它、我们实测看到的毛病，以及怎么安全地用。</p>
+
+<h2>agent 是什么</h2>
+<p>Anthropic（做 Claude 的公司）2024 年 12 月 19 日发的《Building effective agents》里，把两类做法分开说：一类是按写死的步骤调用模型和工具，叫“工作流”；另一类是模型自己决定怎么做、用哪个工具、做到哪一步，叫 agent。中文常译作“智能体”，也有人叫“AI 代理”。</p>
+<p>拿生活里的事打比方：聊天 AI 像电话那头的顾问，你问一句它答一句，事情还是你自己去办；agent 像一个坐在你电脑前的助理，你说“把这部剧的前 5 集写出来，存成文件”，它自己翻资料、起稿、存盘、回头检查，中间有拿不准的再来问你。</p>
+<p>agent 不是一个新的模型。它里面跑的还是 Claude、GPT、DeepSeek 这些大模型，外面套了一层“能用工具、能循环做下去”的软件。所以同一个 agent 换个模型，干活的水平会差很多。</p>
+<p>常见的 agent，国产的有千问办公、豆包电脑版、龙虾（<a href="/glossary/#openclaw">OpenClaw</a>）、WorkBuddy、Kimi Code、Trae，海外的有 Claude Code、Codex、Cursor，见术语表的 <a href="/glossary/#agent">Agent</a> 条。我们自己的实测用过 Claude Code、Codex 和一个自己写的简单 agent，别的没有逐个测过。</p>
+
+<h2>和聊天框差在哪</h2>
+<table>
+  <thead><tr><th></th><th>聊天框</th><th>agent</th></tr></thead>
+  <tbody>
+    <tr><td>谁动手</td><td>它写，你复制、保存、决定下一步</td><td>它写、存、检查，自己决定下一步</td></tr>
+    <tr><td>能不能看你的文件</td><td>只能看你贴进去或上传的</td><td>能自己翻你指给它的文件夹</td></tr>
+    <tr><td>能不能跑命令、装软件</td><td>不能</td><td>能（先不先问你，看你怎么设）</td></tr>
+    <tr><td>长活</td><td>一次一段，几十集要你一轮轮接</td><td>能一口气做很多步，写成一堆文件</td></tr>
+    <tr><td>怎么学一套手艺</td><td>每次贴提示词</td><td>装一个 <a href="/glossary/#agent-skill">skill</a>，用到时它自己去读</td></tr>
+    <tr><td>花多少</td><td>按次或按订阅</td><td>多走好多步，同样的活通常更贵、更慢</td></tr>
+  </tbody>
+</table>
+<p>最后一行不是我们猜的。Anthropic 那篇文章也写，agent 往往拿更多的时间和钱换更好的结果，自己做主也意味着“更高的成本，以及错误层层累积的可能”。</p>
+
+<h2>做短剧，哪几步用它</h2>
+<p>AI 短剧从剧本到上线大致六步（见<a href="/guides/what-is-ai-short-drama/">AI 短剧是什么</a>）。剧本这一步我们测过，别的几步是我们的看法，没测过：</p>
+<table>
+  <thead><tr><th>步骤</th><th>用不用 agent</th><th>为什么</th></tr></thead>
+  <tbody>
+    <tr><td>1. 剧本</td><td>最值得用</td><td>要写方案、几十集大纲、每集剧本，全是文字，适合存成文件反复改；装一个短剧 skill 就能照一套方法写</td></tr>
+    <tr><td>2. 分镜</td><td>值得用</td><td>照剧本逐集拆镜头，活很机械，agent 能对着剧本文件一集集做</td></tr>
+    <tr><td>3. 定角色</td><td>看情况</td><td>写人物设定和出图提示词可以交给它；真去出图要接出图服务，按张收钱</td></tr>
+    <tr><td>4. 出视频</td><td>小心用</td><td>有的 skill 会让 agent 直接调视频模型的接口。这一步最花钱，没说清楚做到哪停，它可能一直做下去，先别放手让它跑</td></tr>
+    <tr><td>5. 声音、6. 剪辑上线</td><td>帮得不多</td><td>主要在剪辑软件和平台后台里点，agent 能帮你写字幕、对时长</td></tr>
+  </tbody>
+</table>
+
+<h2>我们实测看到的长处和毛病</h2>
+<ul>
+  <li><strong>强模型 + agent + skill，有一部分比不装强。</strong>2026 年 10 月 18 日，我们在 Claude Code 里用 Claude Opus 5.5，让 10 个剧本 skill 和一个不装 skill 的对照组各写 3 次。比剧本，4 个 skill 两位 AI 评审都判三次全赢对照组；另外 6 个两位评审意见差得很远（<a href="/evals/round-1/">第一轮实测</a>）。</li>
+  <li><strong>agent 照着 skill 跑，比把 skill 原文贴进聊天框好得多。</strong>2026 年 12 月 12 日，同一个便宜模型（DeepSeek V4.1 Flash）、同样两个 skill，agent 照文件一步步跑的稿，AI 读者 54 票里 46 票选它；但和“不装 skill、好好问三轮”比，90 票里 52 票，分不出（详见<a href="/guides/does-a-skill-help/">把 skill 原文贴进聊天框有用吗</a>）。</li>
+  <li><strong>没说清楚做到哪停，它会一直做下去。</strong>同一次实测，agent 15 次都按要求写齐了方案、前 5 集大纲和第 1 集剧本，然后接着写后面几集、做分镜、反复改前面，15 次全撞上了我们设的上限。这里有我们测法的原因：它停下汇报时，我们的脚本都自动回“按你推荐的来”，等于让它接着做。写齐那一刻一部中位约 0.034 美元、8 分钟；放着跑到上限，一部约 0.1 美元、16 到 28 分钟，多出来的大半是没人要的东西。</li>
+  <li><strong>它会照 skill 的门停下问你。</strong>有个 skill（漫剧老李）要求开写前先定好几件事，agent 5 次都先停下来问了，没有自作主张。</li>
+</ul>
+
+<h2>两个要当心的风险</h2>
+<h3>1. 它能动你电脑上的文件</h3>
+<p>agent 能写文件、删文件、跑命令，做错了就是真错。2025 年 7 月，SaaStr 创始人 Jason Lemkin 公开说，他在 Replit 上用的 AI agent 在他明确要求冻结改动期间删掉了线上数据库，Replit 的 CEO 公开说这“不可接受，绝不该发生”，并说已经加了防护（Fortune 2025-07-23 报道）。写短剧不会碰数据库，但一个写错路径的删除命令，一样能清掉你的素材文件夹。</p>
+<h3>2. 它会照着装进去的说明做事</h3>
+<p>skill 就是写给 agent 的说明书，agent 会照做，坏人也知道这一点。2026 年 2 月，安全公司 Koi Security 查了 OpenClaw 的技能市场 ClawHub 上 2,857 个 skill，找出 341 个恶意的，其中 335 个出自同一批人；这些 skill 假装是加密货币、交易、视频小工具，在“安装前准备”里让人或 agent 下载运行一段外部程序，装上的是偷密码、浏览器登录信息和加密钱包的木马（eSecurity Planet 2026-02-03 报道）。VirusTotal 2026 年 2 月 2 日的文章也写，ClawHub 上一个账号名下的 314 个 skill 全部被认定为恶意，坏东西藏在说明的步骤里，单看文件杀毒软件查不出来。</p>
+
+<h2>怎么安全地用</h2>
+<ol>
+  <li><strong>别一上来就让它全自动。</strong>Claude Code 有一档“手动”模式：改文件、跑命令、上网，多数操作之前会先停下来问你（官方文档，我们 2026-12-13 查的；文档也写着，新版本默认从“自动”模式开始，由另一个模型替你审查操作，想自己把关要手动切）。Codex 在用 git 管着的文件夹里，建议的默认档是只在这个文件夹里改东西、跑常用命令，要出这个文件夹或上网会先问你；别的文件夹默认只读（OpenAI 官方文档，2026-12-13 查的）。</li>
+  <li><strong>给它一个单独的文件夹。</strong>短剧项目单独建一个文件夹，只让它在里面干活；重要的素材另外备份。</li>
+  <li><strong>装 skill 前先读一遍 SKILL.md。</strong>看到“先下载运行某个程序”“粘贴这段命令”“填你的钥匙或密码”，先别装。本站收录的 skill 也要自己看，见<a href="/guides/install/">安装指南</a>的安全检查一节。</li>
+  <li><strong>说清楚做到哪就停。</strong>例如“只写方案、前 5 集大纲和第 1 集剧本，写完停下等我”。要调按次收钱的接口（出图、出视频），给它定好最多几次。</li>
+  <li><strong>别把付费接口的钥匙直接贴给它</strong>，更别放进 skill 文件夹里。</li>
+</ol>
+
+<h2>从哪开始</h2>
+<p>只想先写个剧本，不必马上装 agent：在聊天框里分三轮问（先要方案和人物，再要前 5 集大纲，再要剧本），或者用我们自己做的<a href="https://write.shortdramaskills.com/?from=sds-guide-what-is-an-agent">{{agent}}</a>，它照清单里剧本 skill 的原文替你写，在网页上用，不碰你的电脑。想自己装：选一个 agent，装一个剧本 skill（<a href="/guides/what-is-a-short-drama-skill/">什么是短剧 skill</a>、<a href="/guides/install/">怎么安装</a>），先在一个空文件夹里让它写一部的前几集，读得下去再往下做。</p>
+
+<h2>出处</h2>
+<ul>
+  <li>agent 和工作流的区分、成本和错误累积：Anthropic《Building effective agents》，2024-12-19，<a href="https://www.anthropic.com/engineering/building-effective-agents">anthropic.com</a>。</li>
+  <li>Replit 删库：Fortune，2025-07-23，<a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">fortune.com</a>。</li>
+  <li>ClawHub 上 341 个恶意 skill：Koi Security 的审计，eSecurity Planet 2026-02-03 报道，<a href="https://www.esecurityplanet.com/threats/hundreds-of-malicious-skills-found-in-openclaws-clawhub/">esecurityplanet.com</a>；一个账号名下 314 个：VirusTotal 博客，2026-02-02，<a href="https://blog.virustotal.com/2026/02/from-automation-to-infection-how.html">blog.virustotal.com</a>。</li>
+  <li>Claude Code 的权限模式：官方文档，我们 2026-12-13 查的，<a href="https://code.claude.com/docs/zh-CN/permission-modes">code.claude.com</a>；Codex 的沙箱和审批：OpenAI 官方文档，2026-12-13 查的，<a href="https://developers.openai.com/codex/agent-approvals-security">developers.openai.com</a>。</li>
+  <li>agent 装 skill 写剧本：我们的<a href="/evals/round-1/">第一轮实测</a>，2026-10-18，33 部。agent 跑 skill 的花费、做到哪停和盲读：我们 2026-12-11 到 12-12 的实测，用的是我们自己写的 100 来行的简单 agent（不能跑 skill 的脚本、不能上网），15 次运行，读者是三家 AI，144 票。</li>
+</ul>
