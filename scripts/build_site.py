@@ -82,6 +82,8 @@ TUTORIALS = [
     "ai-script-cost-and-wait",
     "ai-topic-skills-tested",
     "how-to-pick-short-drama-topic",
+    "60-episode-outline-tested",
+    "short-drama-hooks",
 ]
 
 # 写剧本的网站 write.shortdramaskills.com（dramawriter，本站维护者做的）。站内去那里的入口都带 from=，

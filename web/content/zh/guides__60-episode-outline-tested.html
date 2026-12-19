@@ -1,0 +1,126 @@
+<!--
+title: 60 集短剧大纲怎么铺？20 个 skill 和不装的写同一个故事，盲比结果
+seo_title: 60集短剧大纲怎么写：20 个 skill 加不装 skill 给同一张选题卡写全剧骨架，AI 评审两两盲比的名次和四个通病（2026 年 10 月实测）
+description: 同一张选题卡，20 个短剧和网文 skill 加不装 skill 的对照组各写 3 次 60 集全剧骨架，两位 AI 评审两两盲比：都排进前五的有 4 个，都排在不装后面的有 6 个，其余 10 个两位评审说法不一。附前四名怎么铺 60 集、大家都踩的四个坑、怎么测的和局限。
+crumb: 60 集骨架谁写得好
+kind: 实测
+updated: 2026-12-19
+write_title: 拿你的一句话，看几份方案怎么铺
+write_note: 写一句话：谁，想要什么，被什么拦着。{{agent}}每轮从本站收录的剧本 skill 里抽两个，加官方写法各写一份方案，你盲着挑。不用登录就能开始。
+-->
+<p class="lead"><strong>同一张选题卡，20 个 skill 和不装 skill 的 AI 各写 3 次 60 集短剧大纲最上面那层（全剧骨架），两位 AI 评审盲比：都排进前五的有 4 个，它们拆得更细，三到五集一个回合，或者把卡点钉到具体集数；都排在不装后面的有 6 个，多是只写到“段”的总纲；其余 10 个，两位评审说法不一。</strong>写骨架的是 Claude Opus 5.5，主评审也是它；比的只是纸面上的骨架，没有一份往下写成剧本、拍出来给观众看过。下面是怎么测的、名次、前四名怎么铺、大家都踩的坑、你可以怎么用，以及这次测试说明不了什么。</p>
+
+<h2>怎么测的</h2>
+<ul>
+  <li><strong>时间</strong>：骨架是 2026 年 10 月 31 日写的。</li>
+  <li><strong>题目</strong>：一张选题卡《验尸官的婚礼》，女频悬疑复仇。一句话卖点是：“被退婚的女法医去参加前未婚夫的婚礼，一眼认出新郎是替身：真新郎三年前就躺在她的解剖台上。”卡上还写了七个人物、故事靠什么往前推、结局。要交的是全剧骨架，也就是<a href="/glossary/#episode-outline">分集大纲</a>上面那一层：“整部剧怎么走，用来管住后面的分集大纲和剧本”。要拍成 60 集竖屏<a href="/glossary/#micro-drama">短剧</a>，每集 1 到 2 分钟，全部由 AI 拍；只交骨架，3000 字以内。</li>
+  <li><strong>谁参赛</strong>：前两轮实测过的 20 个 <a href="/glossary/#agent-skill">skill</a> 全部参加，加 1 个不装 skill 的对照组，共 21 个参赛者。</li>
+  <li><strong>同一个环境</strong>：都用 Claude Code、Claude Opus 5.5、高档思考。开场指令是同一句话（装了 skill 的，开头多一个入口名），固定回复一字不差，变量只有装了哪个 skill。每个参赛者写 3 次，63 份全部保留，不挑。不能联网。</li>
+  <li><strong>怎么比</strong>：骨架去掉仓库名、skill 名和作者名，随机编号。21 个参赛者两两比，每对比 3 次（第 n 次对第 n 次），共 630 对稿子；每对把先后顺序对调再判一次，共 1,260 场。两种顺序都赢才算赢，一胜一负算平；赢记 1 分，平记 0.5 分，每个参赛者比 60 次，满分 60。</li>
+  <li><strong>评审只拿到一个目标</strong>：选出“照着它写下去、拍出来以后，观众更可能一集接一集追到最后的那一份”，“怎么判由你决定”。不列评分项，不考虑拍摄成本和难度。</li>
+  <li><strong>谁来评</strong>：主评审是 Claude Opus 5.5，和写骨架的是同一个模型；又请 GPT（gpt-6-astra）用一字不差的提示词把 1,260 场重判了一遍。</li>
+  <li><strong>超字数的</strong>：63 份里有 10 份超过 3000 字，截到 3000 字再评。</li>
+  <li><strong>花费</strong>：63 次运行按 API 价目折算共 68.72 美元，每次 0.60 到 2.35 美元、3 到 8 分钟；Opus 评审另花 212.08 美元。</li>
+</ul>
+
+<h2>结果：4 个两位评审都认，6 个都排在不装后面</h2>
+<p>这一轮两位评审的分歧比第二轮大，所以表按“两位评审一不一致”分成三组，组内按两位的积分之和排。括号里是积分，满分 60。最后一栏是直接对上不装 skill 的那 3 次，写成“赢-平-输”，斜线前是 Opus 判的，后是 GPT 判的。</p>
+<table>
+  <thead><tr><th>参赛者</th><th>Opus 名次（积分）</th><th>GPT 名次（积分）</th><th>对不装的 3 次</th></tr></thead>
+  <tbody>
+    <tr><th colspan="4">两位评审都排进前五（4 个）</th></tr>
+    <tr><td><a href="https://github.com/Tomsawyerhu/Chinese-WebNovel-Skill">Chinese-WebNovel-Skill</a></td><td>第 3（45）</td><td>第 1（57）</td><td>3-0-0 / 3-0-0</td></tr>
+    <tr><td><a href="/skills/zhu5859243-free/hongguo-shortdrama-screenwriting/">hongguo-shortdrama-screenwriting</a></td><td>第 1（51）</td><td>第 4（46）</td><td>3-0-0 / 2-0-1</td></tr>
+    <tr><td><a href="/skills/adoria111/emma-screenwriting-skills/">emma-screenwriting-skills</a></td><td>第 2（46.5）</td><td>第 2（47.5）</td><td>2-1-0 / 2-1-0</td></tr>
+    <tr><td><a href="/skills/lixiaoxiao9888-create/short-drama-factory/">short-drama-factory</a></td><td>并列第 4（42.5）</td><td>第 5（43）</td><td>2-0-1 / 1-1-1</td></tr>
+    <tr><th colspan="4">两位评审说法不一（10 个），和对照组</th></tr>
+    <tr><td><a href="/skills/hao0321/ai-short-drama/">ai-short-drama</a></td><td>并列第 13（26.5）</td><td>第 3（47）</td><td>0-2-1 / 2-0-1</td></tr>
+    <tr><td><a href="/skills/jtydhr88/screenwriting-skills/">screenwriting-skills</a></td><td>并列第 4（42.5）</td><td>并列第 11（29）</td><td>2-1-0 / 0-1-2</td></tr>
+    <tr><td><a href="https://github.com/xindoo/sumeru">sumeru</a></td><td>并列第 7（37）</td><td>第 6（34）</td><td>2-1-0 / 2-1-0</td></tr>
+    <tr><td><a href="https://github.com/tance-mang/chinese-webnovel-skills">chinese-webnovel-skills</a></td><td>第 9（36.5）</td><td>第 10（29.5）</td><td>2-0-1 / 1-1-1</td></tr>
+    <tr><td><a href="/skills/0xsline/short-drama/">0xsline/short-drama</a></td><td>第 6（38.5）</td><td>第 13（27）</td><td>2-1-0 / 1-2-0</td></tr>
+    <tr><td><a href="https://github.com/qingyabailu-git/webfiction-write">webfiction-write</a></td><td>第 10（34）</td><td>第 9（30）</td><td>1-1-1 / 0-3-0</td></tr>
+    <tr><td><a href="/skills/shanyin-ai/shanyin-screenwriting-master/">shanyin-screenwriting-master</a></td><td>并列第 7（37）</td><td>第 15（23）</td><td>2-0-1 / 1-0-2</td></tr>
+    <tr><td><a href="https://github.com/zenstory-ai/oh-story-claudecode">oh-story-claudecode</a></td><td>第 11（32）</td><td>第 16（22.5）</td><td>0-3-0 / 1-0-2</td></tr>
+    <tr><td><a href="/skills/zenstory-ai/drama-skills/">drama-skills</a></td><td>第 12（28）</td><td>第 14（25.5）</td><td>1-2-0 / 1-1-1</td></tr>
+    <tr><td><a href="/skills/lixiaoxiao9888-create/manju-laoli-skill/">manju-laoli-skill</a></td><td>并列第 18（14）</td><td>第 7（31）</td><td>0-1-2 / 1-1-1</td></tr>
+    <tr><td><strong>对照组（不装 skill）</strong></td><td>并列第 13（26.5）</td><td>第 8（30.5）</td><td></td></tr>
+    <tr><th colspan="4">两位评审都排在不装后面（6 个）</th></tr>
+    <tr><td><a href="https://github.com/lingfengQAQ/webnovel-writer">webnovel-writer</a></td><td>第 16（21.5）</td><td>并列第 11（29）</td><td>0-2-1 / 0-2-1</td></tr>
+    <tr><td><a href="https://github.com/LanyXiaosheng/bookflow-skill">bookflow-skill</a></td><td>第 17（17）</td><td>第 17（21）</td><td>0-3-0 / 1-1-1</td></tr>
+    <tr><td><a href="https://github.com/dama-cyber/Distilled-Novel-Toolbox">Distilled-Novel-Toolbox</a></td><td>第 15（23）</td><td>第 21（10.5）</td><td>0-2-1 / 0-0-3</td></tr>
+    <tr><td><a href="/skills/eternityspring/shuohao-skills/">shuohao-skills</a></td><td>第 21（6.5）</td><td>第 18（20）</td><td>0-1-2 / 1-1-1</td></tr>
+    <tr><td><a href="https://github.com/xiaofeng-928/chinese-longnovel-skill">chinese-longnovel-skill</a></td><td>并列第 18（14）</td><td>第 20（12）</td><td>0-1-2 / 1-0-2</td></tr>
+    <tr><td><a href="/skills/catyiqian/qianqianwriting/">qianqianwriting</a></td><td>第 20（10.5）</td><td>第 19（15）</td><td>0-1-2 / 0-1-2</td></tr>
+  </tbody>
+</table>
+<p>“装 skill 有没有用”，这一轮要看问哪位评审。按 Opus 的积分，20 个 skill 里 12 个排在不装前面、1 个并列、7 个在后面；按 GPT 的，7 个在前面、13 个在后面。直接对上不装的那 3 次，两位评审都判三次全赢的只有 Chinese-WebNovel-Skill 一个。sumeru 两位评审也都排在不装前面，但它有一次超了字数，去掉那一次，GPT 就把它排到不装后面了，所以没放进第一组。</p>
+
+<h2>两位评审都认的四个，怎么铺 60 集</h2>
+<ul>
+  <li><strong>hongguo-shortdrama-screenwriting</strong>：60 集分三个单元，每三到五集一个回合，每个回合填三格：亮什么证据、对手怎么反制、停在哪。第 2 次骨架的第一个回合是第 1 到 3 集：证据是“交换戒指时新郎摘下手套，左手虎口光洁”，停在“旧初检记录：虎口旧疤 3 厘米，右手握着金属碎片”。它还定了“每集有一次反制，手段不重样”。短处：后段关键证据来得巧，比如修好的旧手机里正好有录音。</li>
+  <li><strong>Chinese-WebNovel-Skill</strong>：先把三年前的真相写死，再按幕排。第 1 次的骨架把卡点钉在第 10、22、36、50 集，规矩是“必须换局，不能只留悬念”。比如第 22 集，女主唯一的内应翻出当年的鉴定书，看见签字的人是她，转身走了。它还列了一张表，每条信息观众第几集知道、角色第几集知道。短处：有一次把录音藏到第 51 集才放出来，评审说像临近结尾才给答案。</li>
+  <li><strong>emma-screenwriting-skills</strong>：先定一套每集都要守的“发动机”：女主拿出证据，对方毁证或抹黑，她靠专业赢下这一局，同时付出代价。再锁住谁在第几集知道什么。第 2 次的骨架写：替身的事观众和女主第 1 集一起知道，死者是谁第 20 集一起知道，凶手是谁观众比女主早 3 集知道。短处：中段推进慢。</li>
+  <li><strong>short-drama-factory</strong>：三个单元、18 个回合，约三集一个回合，每个回合写明亮什么证据、对手怎么反扑、怎么收。短处：主评审说它有一次“用了 1–21 集只回答一个问题”，就是新郎是不是假的，而这件事观众第 1 集就知道了。</li>
+</ul>
+<p>两位评审的第一名不一样：Opus 是 hongguo，GPT 是 Chinese-WebNovel-Skill。这四个去掉超字数稿子参与的场次重算，仍在两位评审各自的前五。</p>
+
+<h2>排在不装后面的六个，输在哪</h2>
+<p>两位评审扣分多在两处：</p>
+<ul>
+  <li><strong>只写到段或幕，段里每集靠什么推进没写。</strong>qianqianwriting 第 1 次的骨架，第 11 到 25 集这 15 集只写了四句话；chinese-longnovel-skill 有一段 14 集只配了三样证据。</li>
+  <li><strong>主角连着输太久，或者关键证据前面没埋。</strong>Distilled-Novel-Toolbox 有一次第 31 到 45 集是低谷，主评审说“15集只输不赢”；shuohao-skills 有一次第 42 集直接放出“三年前逼签的录音”，GPT 说没交代为什么前面不用。</li>
+</ul>
+<p>这不等于它们没用。它们多是总纲式的写法，长处在别处：bookflow-skill 先补设定里的漏洞，chinese-longnovel-skill 把揭示顺序锁死，shuohao-skills 把<a href="/glossary/#shuangdian">爽点</a>钉到具体集数。后面还有人或 AI 逐集补细的流程，用得上它们。这一轮的评审偏爱拿来就能往下拆的稿子。</p>
+
+<h2>不装 skill，AI 自己怎么铺</h2>
+<p>对照组三次都先把前史写死（它叫“底层真相”或“底层设定”），再分 4 到 6 幕按区间概述。第 1 次还给自己定了每集三件套：一件能拍特写的证据，对手反扑一次，结尾留<a href="/glossary/#hook">钩子</a>。两位评审都认它逻辑扎实，比如第 1 次补上了“那时沈家说沈峥在国外，还在给她发消息”，所以女主没把尸体和未婚夫连起来。短处是按区间一笔带过：同一份骨架里，第 2 到 6 集只有一行。</p>
+<p>它最快也最便宜：三次各 4 分钟，折算 0.61 到 0.72 美元。</p>
+
+<h2>装不装 skill 都踩的四个坑</h2>
+<ol>
+  <li><strong>拿十几集去证明观众已经知道的事。</strong>卡上写明女主一眼认出新郎是替身，不少骨架接着用十几二十集去证明这一点，对照组也是。写微短剧剧本的教程里也有同样的提醒：StudioBinder 2026 年 11 月的文章说，很多竖屏剧花三十集问同一个问题。</li>
+  <li><strong>选题卡的洞没人补。</strong>卡上说她三年前解剖过一具无名男尸，那就是她未婚夫，却没说她当时为什么没认出来。补上的加分，没补的扣分。</li>
+  <li><strong>关键证据来得太巧，而且巧到一块儿去了。</strong>21 个参赛者里过半被两位评审扣过这一条。我们按原稿搜了一遍：63 份里至少 15 份（来自 11 个参赛者）让死者把证据留在女主戴的那块旧表里，其中 11 份写的是表里藏着一张存储卡。卡上只说她戴着一块男式旧机械表，结局把表放在墓前。对照组的三份没有这样写。</li>
+  <li><strong>中点反转人人一样。</strong>几乎所有骨架都在第 30 集前后写了同一种反转：她刚赢一局，自己签的那份假报告就被翻出来反咬她。卡上本来就埋了这一笔，对照组也这么写，这不是 skill 带来的差别。另外，63 份里有 28 份用了“倒计时”这个词，评审常提到的是股份交割日。</li>
+</ol>
+
+<h2>两位评审的口味差在哪</h2>
+<p>分歧最大的三个：ai-short-drama（Opus 并列第 13，GPT 第 3）、screenwriting-skills（并列第 4 对并列第 11）、manju-laoli-skill（并列第 18 对第 7）。从理由看，Opus 常把规则表、伏笔表和压到最后才亮的底牌算作长处，集一级的戏没写出来就判输；GPT 更常说这些是还没落地的承诺，它更看重答案兑现得早不早，翻盘是不是女主自己挣来的。哪一位更接近观众，这一轮回答不了。</p>
+
+<h2>所以，60 集短剧大纲怎么铺</h2>
+<p>下面几条是我们从两位评审都同意的地方读出来的，没有单独测过照做以后剧会不会更好看。</p>
+<ol>
+  <li><strong>先把底牌写死。</strong>真相是什么、谁在第几集知道。前四名和对照组都这么做。</li>
+  <li><strong>拆到三五集一个回合。</strong>每个回合写清：亮出什么、对手怎么挡、主角付了什么、停在哪。只写“第 11 到 25 集：翻案”，往下写的人或 AI 只能自己编。</li>
+  <li><strong>卡点钉到集数，那一集要换局。</strong>局面变了，不只是留一个悬念。<a href="/glossary/#paywall-point">付费卡点</a>放第几集，先问你要投的平台。</li>
+  <li><strong>数一数同一个问题问了几集。</strong>观众第 1 集就知道的事，别再证明二十集。</li>
+  <li><strong>量一量低谷多长。</strong>两位评审都点名的是连着 15 集只输不赢。</li>
+  <li><strong>关键证据往前埋，让主角自己挣。</strong>再查一遍 AI 是不是又把东西藏进了表里、手机里。</li>
+  <li><strong>动笔前先找选题卡的洞。</strong>问一句“哪件事没交代原因”。</li>
+  <li><strong>多写几次再挑。</strong>实测页的点评里写，shanyin 的三次，第 1 次两位评审都给了高分，第 2 次都垫底。</li>
+</ol>
+<p>挑 skill 要看你卡在哪一步。<a href="/guides/ai-topic-skills-tested/">选题那一轮</a>排第 2 的 webnovel-writer，这一轮两位评审都排在不装后面；第一轮写剧本三次全赢对照组的四个 skill，这一轮只有 emma 两位评审都排进前五。我们自己做的<a href="https://write.shortdramaskills.com/?from=sds-guide-60-episode-outline-tested">{{agent}}</a>写长剧时用的是那四个里的另外三个（drama-skills、shanyin-screenwriting-master、screenwriting-skills）：这一轮比骨架，Opus 把它们都排在不装前面，GPT 把它们都排在不装后面。骨架定了以后每集怎么收，见<a href="/guides/short-drama-hooks/">短剧钩子怎么写</a>。</p>
+
+<h2>这次测试说明不了什么</h2>
+<ul>
+  <li><strong>只用了一个模型。</strong>结论只对 2026 年 10 月的 Claude Opus 5.5 成立，换模型没重测。</li>
+  <li><strong>只有一张选题卡。</strong>女频悬疑复仇，靠一样样证据往前推。换成没有证据链的题材，名次可能不同。这张卡讲法医和庭审，真要做，先看<a href="/guides/how-to-pick-short-drama-topic/">选题那篇</a>里备案的一节。</li>
+  <li><strong>只比纸面上的骨架。</strong>没有一份往下写成剧本，更没拍。拆得细在评审眼里是长处，照着写出来是不是更好看，没测。</li>
+  <li><strong>评审是 AI，而且这一轮分歧大。</strong>逐场的判断 1,260 场里 841 场一致（67%）；按“两种顺序都赢才算赢”算，630 对里只有 332 对一致（52.7%），第二轮是 68%。两份名次的相关系数 0.66（1 是完全一致）。同一对稿子对调顺序再判，Opus 有 28.4% 两次都判后看的那份赢，GPT 有 13.7% 两次都判先看的那份赢。</li>
+  <li><strong>评审偏爱长的。</strong>两份都没超字数时，长的那份 Opus 判赢 59.2%，GPT 判赢 54.2%。超字数被截的 10 份，Opus 判的单场胜率是 68.5%，没超的是 46.5%。chinese-webnovel-skills、emma、manju-laoli-skill、sumeru 四个的名次，有一部分靠超字数的那几次撑着。</li>
+  <li><strong>每个参赛者只有 3 次。</strong>按主评审算的赢的比例，第 1 名的 95% 区间是 61% 到 83%，并列第 4 的 short-drama-factory 是 41% 到 65%，挨着的名次分不出高下。</li>
+  <li><strong>只测了骨架这一步，入口是我们选的。</strong>有的 skill 默认写完骨架接着出细纲，被固定回复拦住了；有 7 个 skill 这一轮用的入口和前两轮不同。</li>
+  <li><strong>参赛的是 10 月 31 日那天的版本，</strong>后来更新过没有，我们没重测。</li>
+</ul>
+
+<h2>出处</h2>
+<ul>
+  <li>名次、积分、对阵、花费和每一场判决：我们的<a href="/evals/round-3/">第三轮实测</a>，2026-10-31。63 份骨架、评审提示词、两位评审的判决和<a href="/evals/round-3/checks/">评审体检</a>全公开，原始数据在 <a href="{{repo_url}}/tree/main/evals/runs/003-skeleton">GitHub</a>。</li>
+  <li>两位评审都看好的、都指出的问题，和三次之间的起伏：同一轮的<a href="{{repo_url}}/blob/main/evals/runs/003-skeleton/review.md">点评摘要</a>，2026-10-31。文中的引语 2026-12-19 在原稿和判决记录里逐条找过。</li>
+  <li>花费：按 API 价目折算，2026-12-11 更正过一次（原来把累计花费重复相加，写成了 238.77 美元）。</li>
+  <li>“12 个在前、1 个并列、7 个在后”和“7 个在前、13 个在后”：我们 2026-12-19 按公开的积分表数的。对不装的 3 次：同一天按公开的盲比列表逐场数的。</li>
+  <li>表里藏证据的 15 份、“倒计时”28 份：我们 2026-12-19 在 63 份原稿里按字面搜的，换了说法的搜不到，所以写“至少”。</li>
+  <li>很多竖屏剧花三十集问同一个问题：StudioBinder，Sara Sioufi，2026-11-10，<a href="https://www.studiobinder.com/blog/micro-drama-script/">原文</a>是英文，这一句是我们转述的。2026-12-19 打开核对。</li>
+  <li>选题那一轮和写剧本那一轮的名次：我们的<a href="/evals/round-2/">第二轮</a>（2026-10-20）和<a href="/evals/round-1/">第一轮</a>（2026-10-18）实测。</li>
+</ul>
