@@ -1300,6 +1300,16 @@ models  = ["kling"]
 agents  = ["claude-code", "codex", "gemini-cli"]
 checked = 2026-11-18
 
+[[skills]]
+repo    = "dawnwood-ai/dramapack"
+desc    = "短剧交付包与成片质检：-14 LUFS 母带、安全区烧字幕、无字幕母版、3:4 封面、黑帧/字幕对齐/版权检查，打 TikTok Drama Center 包"
+desc_en = "Short-drama delivery and QC: -14 LUFS masters, subtitles burned inside the safe area, textless masters, 3:4 covers, black-frame, subtitle-sync and music/font rights checks, and submission packs such as TikTok Drama Center. CLI + MCP server."
+group   = "visual"
+stages  = ["revision", "production"]
+format  = "skill"
+lang    = "en"
+agents  = ["claude-code"]
+
 # ───────────────────────── 上游：IP 评估与故事拆解 ─────────────────────────
 
 [[skills]]
