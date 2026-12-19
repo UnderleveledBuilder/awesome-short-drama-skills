@@ -167,6 +167,19 @@
       "stars": 13,
       "status": "ok"
     },
+    "EvenChan/liltv-skills": {
+      "archived": false,
+      "description": "LilTV 短剧创作 skills：/liltv:create 全流程命令 + 武打设计/运镜设计/宣发物料三条领域配方（SKILL.md，背后是 LilTV MCP 真管线）",
+      "first_seen": "2026-12-19",
+      "forks": 0,
+      "full_name": "EvenChan/liltv-skills",
+      "license": null,
+      "pushed_at": "2026-12-19",
+      "skill_count": 3,
+      "skill_count_truncated": false,
+      "stars": 0,
+      "status": "ok"
+    },
     "Forget-C/Jellyfish": {
       "archived": false,
       "description": "开源 AI短剧生成与短剧制作工作台，支持剧本拆解、短剧分镜、角色一致性管理和视频生成。Open-source AI short drama studio for storyboarding and video generation.",
