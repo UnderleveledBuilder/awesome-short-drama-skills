@@ -1300,6 +1300,45 @@ models  = ["kling"]
 agents  = ["claude-code", "codex", "gemini-cli"]
 checked = 2026-11-18
 
+[[skills]]
+repo    = "287523023qq-hue/camera-prompt-quickcheck"
+desc    = "AI 视频运镜提示词离线预检器：按 6 条规则排查推拉与变焦混用、多轴冲突、缺少主体锁定和落点，零 API 依赖"
+desc_en = "Deterministic zero-API Python linter (C01-C06) for AI video camera prompts: catches missing camera moves, dolly-vs-zoom confusion, multi-axis conflicts, missing subject locks and unresolved end frames before rendering."
+group   = "visual"
+stages  = ["prompt"]
+format  = "skill"
+lang    = "en"
+agents  = ["claude-code", "codex", "cursor"]
+models  = ["kling", "sora", "veo", "seedance"]
+note    = "通用 AI 视频运镜预检，不专做短剧；同仓库还带 Chrome/Edge 扩展与油猴脚本，可在可灵、即梦等网页端检查"
+note_en = "General AI video prompt linter, not specific to short drama; also includes a Chrome/Edge extension and userscript for Kling, Jimeng and other web UIs."
+
+[[skills]]
+repo    = "287523023qq-hue/cinematic-shot-prompting"
+desc    = "把剧情意图或参考图编译为 7 槽位镜头运动合同：拆分机制、路径速度、主体锁定、环境响应与首尾帧规划，排查飘移跳变"
+desc_en = "Compiles storyboards or reference frames into camera-motion contracts: primary move disambiguation, path and speed curves, subject lock, environment response, start/end keyframe planning, and drift/morph repair."
+group   = "visual"
+stages  = ["prompt"]
+format  = "skill"
+lang    = "zh"
+agents  = ["claude-code", "codex", "cursor"]
+models  = ["kling", "sora", "veo"]
+note    = "通用视频运镜提示词，不专做短剧；完整 SKILL.md 与参考库开源在本仓库，README 含英文说明与 Agensi 商店链接"
+note_en = "General camera-motion skill, not specific to short drama; the full SKILL.md and references are open in this repo, and the README also links to an Agensi listing."
+
+[[skills]]
+repo    = "287523023qq-hue/nano-banana-visuals"
+desc    = "把脚本或点子编成 Nano Banana / Gemini 视觉提示词包：9:16 短视频封面、5 帧分镜、图生视频首帧、三视图与表情动作表"
+desc_en = "Compiles scripts and IP ideas into Nano Banana / Gemini image prompt packs for short video: 9:16 covers, 5-keyframe storyboards, image-to-video first frames, three-view character turnarounds, expression/pose sheets and transparent cutouts."
+group   = "visual"
+stages  = ["character", "storyboard", "prompt"]
+format  = "skill"
+lang    = "multi"
+agents  = ["claude-code", "codex"]
+models  = ["nanobanana", "kling", "sora", "veo"]
+note    = "侧重短视频视觉物料与图生视频首帧，不专做连续短剧；SKILL.md 内技能名为 nano-banana-video-visuals，README 另附 Agensi 商店链接"
+note_en = "Focuses on short-video visual assets and image-to-video first frames rather than full drama series; SKILL.md is named nano-banana-video-visuals, and the README also links to an Agensi listing."
+
 # ───────────────────────── 上游：IP 评估与故事拆解 ─────────────────────────
 
 [[skills]]
