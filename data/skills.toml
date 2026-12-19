@@ -1300,6 +1300,19 @@ models  = ["kling"]
 agents  = ["claude-code", "codex", "gemini-cli"]
 checked = 2026-11-18
 
+[[skills]]
+repo    = "abirhasan7636/movoa-video-skill"
+name    = "movoa-video-skill (movoa-video)"
+desc    = "接入 Movoa Remote MCP 生成带原生音轨的 AI 视频与图生视频（MiniMax H3 / Seedance 2.5 / Veo 3.1）"
+desc_en = "Unlimited AI video generator with sound via Movoa hosted Remote MCP: generate text-to-video and photo-to-video clips with native audio across MiniMax H3, Seedance 2.5, and Veo 3.1 Fast."
+group   = "visual"
+stages  = ["prompt", "production"]
+format  = "skill"
+lang    = "en"
+agents  = ["claude-code", "codex", "cursor"]
+models  = ["seedance", "veo"]
+install = "npx skills add abirhasan7636/movoa-video-skill --skill movoa-video"
+
 # ───────────────────────── 上游：IP 评估与故事拆解 ─────────────────────────
 
 [[skills]]
