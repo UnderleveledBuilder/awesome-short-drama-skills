@@ -40,6 +40,8 @@ class LearningTests(unittest.TestCase):
             door = instance.video_door("en", key)
             self.assertIn(target, door)
             self.assertIn(f"from=sds-video-{key}", door)
+            self.assertIn(f"/en/guides/?from=sds-video-{key}&lang=en#draft", unescape(door))
+        self.assertIn("/en/guides/?from=sds-home-material&lang=en#draft", unescape(instance.material_door("en")))
 
     def test_sample_is_labeled_as_an_excerpt(self):
         instance = site.Site.__new__(site.Site)

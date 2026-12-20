@@ -414,7 +414,7 @@ def writing_desk(site, lang, slug, draft=False):
           <a class="btn primary" href="{idea_url}">带点子去{agent} →</a>
         </div>
         <div data-mode="draft">
-          <label for="draft">粘贴原稿，保留场次、动作和台词的换行。短稿缺少剧本标记时，转入前会在正文上方另加一行可删的 △，方便识别原稿。</label>
+          <label for="draft">粘贴原稿，保留场次、动作和台词的换行。短稿缺少剧本标记时，我们会在转交的副本开头加一行 △。请保留这行，删掉可能会被当成一句话点子。</label>
           <textarea id="draft" rows="5"></textarea>
           <p>带剧本去拆分镜。{e(SCENE_FREE[lang])}。只写文字，视频另做。</p>
           <a class="btn primary" href="{draft_url}">带稿去{agent} →</a>

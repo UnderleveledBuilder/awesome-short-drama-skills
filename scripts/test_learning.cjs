@@ -56,6 +56,17 @@ test("each locale finds the storyboard route, excerpt and model-specific tools",
     await p.locator(".door .primary").click();
     assert.equal(new URL(p.url()).hash, "#model-skills");
     assert.ok(await p.locator("#model-skills .entry-name").first().isVisible());
+    await p.locator(".door .door-alt").first().click();
+    assert.equal(new URL(p.url()).pathname, new URL(prefix(lang) + "/guides/").pathname);
+    assert.equal(new URL(p.url()).hash, "#draft");
+    await p.locator("#draft").fill("Cafe · Day\nShe looks up.");
+    await p.evaluate(() => { window.open = (url) => { window.sent = String(url); }; });
+    await p.locator('[data-mode="draft"] a').dispatchEvent("click", {ctrlKey: true});
+    const sent = new URL(await p.evaluate(() => window.sent));
+    assert.equal(sent.searchParams.get("from"), "sds-video-kling");
+    assert.equal(sent.searchParams.get("lang"), lang);
+    assert.equal(decodeURIComponent(sent.hash), "#idea=△\nCafe · Day\nShe looks up.");
+    await p.locator("#draft").fill("");
   }
   await p.goto(home + "/en/guides/");
   await p.locator(".learn-filter input").fill("manual install");

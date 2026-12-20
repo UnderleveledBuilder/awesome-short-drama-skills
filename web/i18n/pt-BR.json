@@ -5450,7 +5450,6 @@
   "比较两次站位": "Compare as duas posições em cena",
   "拆舞会预告": "Analise o teaser do baile",
   "先试拍四秒": "Comece filmando quatro segundos",
-  "先挑一件你做不好的事。打开对应课程，按下面标明的播放器和时间看。先在变化发生前暂停，猜自己会怎么拍，再让视频往下走。时间从各自播放器的开头算，页面上方的节选和底部的完整视频计时不同。": "Escolha algo que você ainda não faz bem. Abra a aula correspondente e siga as indicações de player e tempo abaixo. Pause antes da mudança, imagine como você filmaria a cena e dê play de novo. O tempo é contado a partir do início de cada player. O trecho no topo da página e o vídeo completo no fim têm marcações de tempo diferentes.",
   "开头没人想看下去": "A abertura não dá vontade de continuar assistindo",
   "第 1 课 · 看开场 A 和开场 B 两段短视频": "Aula 1 · Veja os dois vídeos curtos, Abertura A e Abertura B",
   "分别停在 00:15。A 花了好几秒让我们看废墟，提箱子的人刚走过来。B 里一个人已经跑到岗亭，把卡递了进去，读卡器由绿转红。继续看到 00:21，守卫说她进不了码头。两段都在交代世界出了什么事，第二段还让我们知道，这条规矩此刻挡住了谁。": "Pause os dois em 00:15. A passa vários segundos mostrando as ruínas, e a pessoa com a mala acaba de se aproximar. Em B, uma pessoa já correu até a guarita, passou o cartão pela abertura e a luz do leitor mudou de verde para vermelho. Continue até 00:21, quando o guarda diz que ela não pode entrar no cais. Os dois trechos mostram o que aconteceu com aquele mundo. O segundo também mostra quem essa regra está barrando naquele momento.",
@@ -5527,5 +5526,6 @@
   "切换语言会清空练习框。要保留文字，请先取消并复制。仍要切换吗？": "Ao trocar de idioma, você perde o texto do exercício. Para guardá-lo, cancele e copie o texto primeiro. Quer trocar mesmo assim?",
   "查看适配的 Skill": "Ver Skills compatíveis",
   "磨戏场能把剧本拆成分镜，暂不支持这个模型的提示词。": "Com o DramaDojo, você pode criar um storyboard a partir do roteiro. Ainda não há suporte para prompts desse modelo.",
-  "粘贴原稿，保留场次、动作和台词的换行。短稿缺少剧本标记时，转入前会在正文上方另加一行可删的 △，方便识别原稿。": "Cole o original mantendo as quebras de linha das cenas, ações e falas. Se um texto curto não tiver marcações de roteiro, adicionaremos uma linha com △ acima dele na transferência para que seja reconhecido como roteiro. Você pode apagar essa linha."
+  "粘贴原稿，保留场次、动作和台词的换行。短稿缺少剧本标记时，我们会在转交的副本开头加一行 △。请保留这行，删掉可能会被当成一句话点子。": "Cole o original mantendo as quebras de linha das cenas, ações e falas. Se um texto curto não tiver marcações de roteiro, adicionaremos uma linha com △ no início da cópia enviada. Mantenha essa linha para que seu roteiro não seja confundido com uma ideia.",
+  "课程用中文讲解，链接会在新标签页打开，方便你对照着看。先挑一件你做不好的事。打开对应课程，按下面标明的播放器和时间看。先在变化发生前暂停，猜自己会怎么拍，再让视频往下走。时间从各自播放器的开头算，页面上方的节选和底部的完整视频计时不同。": "As aulas são em chinês e abrem em uma nova aba para você acompanhar o texto. Escolha algo que você ainda não faz bem. Abra a aula correspondente e siga as indicações de player e tempo abaixo. Pause antes da mudança, imagine como você filmaria a cena e dê play de novo. O tempo é contado a partir do início de cada player. O trecho no topo da página e o vídeo completo no fim têm marcações de tempo diferentes."
 }

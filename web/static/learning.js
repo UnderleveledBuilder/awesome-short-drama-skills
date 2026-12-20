@@ -88,6 +88,10 @@
         return;
       }
       const url = new URL(link.href);
+      const source = new URLSearchParams(location.search).get("from");
+      if (box.id === "draft" && !root.dataset.lesson && /^(sds-home-material|sds-video-[a-z0-9-]{1,30})$/.test(source)) {
+        url.searchParams.set("from", source);
+      }
       const text = box.id === "draft" ? draftForWriter(box.value) : box.value.trim();
       url.hash = "idea=" + encodeURIComponent(text);
       if (event.ctrlKey || event.metaKey || event.shiftKey) window.open(url, "_blank", "noopener");

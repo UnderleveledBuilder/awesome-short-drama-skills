@@ -373,6 +373,10 @@ class Site:
     # ───────────────────────── 去写剧本的入口 ─────────────────────────
 
     def write_href(self, lang: str, src: str, path: str = "") -> str:
+        # Short material must pass through the local draft box before reaching the writer.
+        # Keep the original entry point, but never put any of the draft in the query.
+        if not path and (src.startswith("sds-video-") or src == "sds-home-material"):
+            return f"{url(lang, '/guides/')}?from={from_name(src)}&lang={lang}#draft"
         return f"{WRITE_URL}{path}?from={from_name(src)}" + f"&lang={lang}"
 
     def writer_links(self, lang: str, repo: str) -> str:
