@@ -451,8 +451,8 @@ checked = 2026-11-23
 
 [[skills]]
 repo    = "EvenChan/liltv-skills"
-desc    = "LilTV 短剧 skills：/liltv:create 全流程 + 武打设计/运镜设计/宣发物料三条配方，动词背后是真 MCP 生产管线"
-desc_en = "LilTV short-drama skills: /liltv:create end-to-end plus action-design, camera-design and promo-kit recipes, backed by a real MCP production pipeline"
+desc    = "LilTV 短剧 skills：/liltv:create 全流程 + 武打/运镜/宣发/站位/对话/连戏六条配方，动词背后是真 MCP 生产管线"
+desc_en = "LilTV short-drama skills: /liltv:create end-to-end plus six recipes (action, camera, promo, blocking, dialogue, continuity), backed by a real MCP production pipeline"
 group   = "pipeline"
 stages  = ["storyboard", "production"]
 format  = "skill"
@@ -460,7 +460,7 @@ lang    = "zh"
 agents  = ["claude-code", "codex", "workbuddy"]
 note    = "需要接一个 LilTV 部署（MCP 端点 + mcp scope key），没有部署时动词落空、只剩方法说明"
 note_en = "Requires a LilTV deployment (MCP endpoint plus an mcp-scope key); without one the verbs are inert and only the method text remains."
-checked = 2026-12-19
+checked = 2026-12-20
 
 # ───────────────────────── 编剧 ─────────────────────────
 

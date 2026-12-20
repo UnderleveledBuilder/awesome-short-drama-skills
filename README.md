@@ -205,7 +205,7 @@
 
 - **[alphadrama-short-drama-skill](https://github.com/Alwzc/alphadrama-short-drama-skill)** · ★ 1<br>竖屏短剧全流程：网文或剧本改成 60 秒一集的节拍和台词，三视图锁角色，拆 12–18 镜 9:16 分镜，按镜头类型分给不同视频模型写提示词<br><sub>阶段：改编 · 人物 · 剧本 · 分镜 · 提示词 · 出片</sub><br><sub>更新于 2026-12-12 · 多语言 · MIT</sub><br><sub>🎬 Seedance / 即梦 · MiniMax H3 · 可灵 Kling · 通义万相 Wan</sub><br><sub>💡 最后一步给 FFmpeg 拼竖屏的命令，也引到作者自己的 AlphaDrama Studio 网站一键出片</sub>
 
-- **[liltv-skills](https://github.com/EvenChan/liltv-skills)** · ★ 0<br>LilTV 短剧 skills：/liltv:create 全流程 + 武打设计/运镜设计/宣发物料三条配方，动词背后是真 MCP 生产管线<br><sub>阶段：分镜 · 出片</sub><br><sub>更新于 2026-12-19 · 中文 · 3 个 skill</sub><br><sub>💡 需要接一个 LilTV 部署（MCP 端点 + mcp scope key），没有部署时动词落空、只剩方法说明</sub>
+- **[liltv-skills](https://github.com/EvenChan/liltv-skills)** · ★ 0<br>LilTV 短剧 skills：/liltv:create 全流程 + 武打/运镜/宣发/站位/对话/连戏六条配方，动词背后是真 MCP 生产管线<br><sub>阶段：分镜 · 出片</sub><br><sub>更新于 2026-12-20 · 中文 · 6 个 skill</sub><br><sub>💡 需要接一个 LilTV 部署（MCP 端点 + mcp scope key），没有部署时动词落空、只剩方法说明</sub>
 
 
 <details><summary>安装命令</summary>

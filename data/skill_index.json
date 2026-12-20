@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-14",
+  "fetched_at": "2026-12-20",
   "repos": {
     "0xsline/short-drama": {
       "branch": "main",
@@ -343,6 +343,42 @@
         }
       ],
       "total": 1
+    },
+    "EvenChan/liltv-skills": {
+      "branch": "main",
+      "skills": [
+        {
+          "description": "武打/动作戏设计配方（短剧）。剧本含打戏、追逐、爆炸点时使用——把一场戏拆成动作拍点表，按拍点切分镜头，用 generate_shots/animate_shots 逐拍编排，重拍只动一镜。动作分解 → 镜头切分 → 编排 → 质检的完整工具编排。",
+          "name": "action-design",
+          "path": "skills/action-design/SKILL.md"
+        },
+        {
+          "description": "站位与走位设计配方（短剧）。多人同框「位置衔接不上/左右乱跳/凭空换位」时使用——场头定陈设与依托物，逐镜把人物位置/朝向/姿态写进 shot 受控字段，走位靠 keyframes 拍点与跨镜 continuity 承载。来源实践：Toonflow 一人七事实与就位锁句、ZenStory 场级站位块（blocking-position-study §2）。",
+          "name": "blocking-design",
+          "path": "skills/blocking-design/SKILL.md"
+        },
+        {
+          "description": "运镜设计配方（短剧）。需要定义全片视觉基调、给镜头写运镜语言、或修复「镜头语言不统一/机位穿帮」时使用——项目规格一处定义逐镜注入，机位/运动条款映射进 shot 受控字段，视角锚治侧背机位漂移。镜头语言 → 参数映射 → 预演验证。",
+          "name": "camera-design",
+          "path": "skills/camera-design/SKILL.md"
+        },
+        {
+          "description": "连戏抢救配方（短剧）。成片/分镜出片后「位置衔接不上、道具穿帮、末帧接不上首帧」时的审计-修复闭环——三档审计（冲突/待明确/建议）→ patch 受控字段 → 只重拍出问题的镜 → 新旧对比定稿。来源实践：v16 症状、Toonflow 定稿对账、Jellyfish 生成前三档检查（blocking-position-study §2）。",
+          "name": "continuity-repair",
+          "path": "skills/continuity-repair/SKILL.md"
+        },
+        {
+          "description": "正反打对话调度配方（短剧）。对话戏「跳轴/视线对不上/过肩没挂肩」时使用——一场一机位侧，正反打对成对写（角度互补+视线互补），竖屏对峙走居中直视例外。来源实践：ZenStory 场面调度手册（轴线/视线互补/竖屏纵深）、blocking-position-study §2.2。",
+          "name": "dialogue-covers",
+          "path": "skills/dialogue-covers/SKILL.md"
+        },
+        {
+          "description": "宣发物料配方（短剧）。成片完成后要产出多平台宣发素材时使用——封面截帧、平台画幅裁切、宣发主视觉、过程档案导出、演员/资产回流系列库供下一集复用。成片 → 切片/文案 → 资产回流的完整工具编排。",
+          "name": "promo-kit",
+          "path": "skills/promo-kit/SKILL.md"
+        }
+      ],
+      "total": 6
     },
     "Hao0321/ai-short-drama": {
       "branch": "main",
