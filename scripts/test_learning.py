@@ -43,6 +43,20 @@ class LearningTests(unittest.TestCase):
             self.assertIn(f"/en/guides/?from=sds-video-{key}&lang=en#draft", unescape(door))
         self.assertIn("/en/guides/?from=sds-home-material&lang=en#draft", unescape(instance.material_door("en")))
 
+    def test_handwritten_lesson_accepts_every_subset_of_practice_fields(self):
+        for mask in range(8):
+            with self.subTest(mask=mask):
+                guide = {"description": "Fallback"}
+                for i, key in enumerate(("example", "exercise", "check")):
+                    if mask & (1 << i):
+                        guide[key] = f"<{key}>"
+                snippet = learning.exercise(guide)
+                self.assertEqual('data-edit="example"' in snippet, "example" in guide)
+                self.assertEqual('id="example"' in snippet, "example" in guide)
+                for key in ("example", "exercise", "check"):
+                    self.assertEqual(f"&lt;{key}&gt;" in snippet, key in guide)
+                self.assertEqual("Fallback" in snippet, mask == 0)
+
     def test_sample_is_labeled_as_an_excerpt(self):
         instance = site.Site.__new__(site.Site)
         resources = learning.resources(instance, "zh")

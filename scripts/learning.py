@@ -475,19 +475,20 @@ def excerpts(body, slug):
 
 
 def exercise(guide):
-    if not guide.get("exercise"):
-        return f'<p>{e(guide["description"])}</p>'
-    return f"""
-      <div class="learn-example">
-        <div class="learn-row"><h3>示例</h3><div class="learn-actions">
-          {copy_button("example", "复制示例")}{edit_button("example")}
-        </div></div>
-        <p id="example">{e(guide["example"])}</p>
-      </div>
-      <h3>换你来写</h3>
-      <p>{e(guide["exercise"])}</p>
-      <h3>写完查一遍</h3>
-      <p>{e(guide["check"])}</p>"""
+    # Hand-authored articles may provide any subset. Never render dangling copy actions.
+    parts = []
+    if guide.get("example"):
+        parts.append(f"""
+          <div class="learn-example">
+            <div class="learn-row"><h3>示例</h3><div class="learn-actions">
+              {copy_button("example", "复制示例")}{edit_button("example")}
+            </div></div>
+            <p id="example">{e(guide["example"])}</p>
+          </div>""")
+    for key, label in (("exercise", "换你来写"), ("check", "写完查一遍")):
+        if guide.get(key):
+            parts.append(f'<h3>{label}</h3><p>{e(guide[key])}</p>')
+    return "\n".join(parts) if parts else f'<p>{e(guide["description"])}</p>'
 
 
 def lesson(site, lang, slug, fields, body):
