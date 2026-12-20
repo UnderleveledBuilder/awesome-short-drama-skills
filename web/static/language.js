@@ -3,7 +3,8 @@ const menu = document.querySelector(".lang-switch");
 if (menu) {
   const sync = () => {
     for (const link of menu.querySelectorAll("a[hreflang]")) {
-      link.search = location.search;
+      const language = link.hreflang === "zh-CN" ? "zh" : link.hreflang;
+      link.search = location.search.replace(/([?&]lang=)[^&]*/, (_, name) => name + language);
       link.hash = location.hash;
     }
   };

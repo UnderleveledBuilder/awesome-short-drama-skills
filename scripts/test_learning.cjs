@@ -59,6 +59,9 @@ test("each locale finds the storyboard route, excerpt and model-specific tools",
     await p.locator(".door .door-alt").first().click();
     assert.equal(new URL(p.url()).pathname, new URL(prefix(lang) + "/guides/").pathname);
     assert.equal(new URL(p.url()).hash, "#draft");
+    assert.equal(new URL(p.url()).searchParams.get("lang"), lang);
+    const links = await p.locator('.lang-switch a').evaluateAll(aa => aa.map(a => [a.hreflang, a.href]));
+    for (const [key, href] of links) assert.equal(new URL(href).searchParams.get("lang"), key === "zh-CN" ? "zh" : key);
     await p.locator("#draft").fill("Cafe · Day\nShe looks up.");
     await p.evaluate(() => { window.open = (url) => { window.sent = String(url); }; });
     await p.locator('[data-mode="draft"] a').dispatchEvent("click", {ctrlKey: true});

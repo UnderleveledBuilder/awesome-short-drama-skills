@@ -121,7 +121,9 @@ def localized_url(href, lang, base, writer=None):
         if prefix and path.startswith(prefix + "/"):
             path = path[len(prefix):]
             break
-    return urlunsplit(url._replace(path=LANGS[lang]["prefix"] + path))
+    # The draft handoff also carries its language for older entry links.
+    query = "&".join(f"lang={lang}" if item.startswith("lang=") else item for item in url.query.split("&"))
+    return urlunsplit(url._replace(path=LANGS[lang]["prefix"] + path, query=query))
 
 
 def structured(value, translate, lang, base, field=None):

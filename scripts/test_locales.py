@@ -74,6 +74,8 @@ class TranslationTests(unittest.TestCase):
         self.assertEqual(local("/en/guides/?q=1#part-2"), "/pt-br/guides/?q=1#part-2")
         self.assertEqual(local("/evals/round-1/"), "/pt-br/evals/round-1/")
         self.assertEqual(local("/pt-br/"), "/pt-br/")
+        self.assertEqual(local("/guides/?from=sds-video-kling&lang=zh#draft"),
+                         "/pt-br/guides/?from=sds-video-kling&lang=pt-BR#draft")
         self.assertEqual(local(site.WRITE_URL + "sample?lang=zh&skill=Org/Repo&from=sds-nav#idea=a%20b"),
                          site.WRITE_URL + "sample?skill=Org/Repo&from=sds-nav&lang=pt-BR#idea=a%20b")
 
