@@ -254,7 +254,7 @@ def tool_picker(site, lang):
           </details>
           <details>
             <summary>已经有剧本，要拆分镜</summary>
-            <p>先看<a href="{sample}">分镜范例</a>，再<a href="#draft">贴一场戏</a>。要在自己的智能体里做，可以试 <a href="/skills/eternityspring/shuohao-skills/">novel-storyboard</a>。分镜只规划镜头，拍摄时还要<a href="/guides/seedance-multi-shot-tested/#part-4">检查道具和站位</a>。</p>
+            <p>先看<a href="{sample}">分镜节选</a>，再<a href="#draft">贴一场戏</a>。要在自己的智能体里做，可以试 <a href="/skills/eternityspring/shuohao-skills/">novel-storyboard</a>。分镜只规划镜头，拍摄时还要<a href="/guides/seedance-multi-shot-tested/#part-4">检查道具和站位</a>。</p>
           </details>
           <details>
             <summary>预算有限，想核对结果再选</summary>
@@ -281,7 +281,7 @@ def resources(site, lang, extra=""):
           <li><a href="/packs/">推荐组合</a></li>
           <li><a href="/glossary/">短剧术语表</a></li>
         </ul>
-        <a class="btn" href="{sample}">看一份完整分镜 ↗</a>
+        <a class="btn" href="{sample}">看分镜节选 ↗</a>
         {extra}
       </aside>"""
 
@@ -322,9 +322,25 @@ def catalog(guides, routes):
           <select name="kind" aria-label="教程类型"><option value="">所有类型</option>{kinds}</select>
           <button type="reset">重置</button>
         </form>
-        <p class="learn-empty" hidden>没找到匹配的教程。换个关键词，或重置筛选。</p>
+        <p class="learn-empty" hidden>没找到匹配的教程。换个关键词，或重置筛选。<br>
+          <a href="/model/">按视频模型找 Skill</a> · <a href="/stage/">按制作阶段找 Skill</a></p>
         {"".join(sections)}
       </div>"""
+
+
+def index_headings(body, sources, lang, translate):
+    """Use the actual lesson source, including articles edited separately in English."""
+    def row(match):
+        pages = sources.get(guide_url(match[1]), {})
+        lesson = pages.get(lang) or pages.get("zh")
+        if not lesson:
+            return match[0]
+        prose = lesson["body"].partition('<div class="prose">')[2].partition('<section id="practice">')[0]
+        headings = re.findall(r"<h[23]\b[^>]*>(.*?)</h[23]>", prose, re.S)
+        terms = " ".join(translate(unescape(re.sub("<[^>]+>", "", title))) for title in headings)
+        return f'{match[0]} data-sections="{e(terms)}"'
+
+    return re.sub(r'<li data-guide="([^"]+)"', row, body)
 
 
 def guides_index(site, lang):
@@ -384,7 +400,8 @@ def writing_desk(site, lang, slug, draft=False):
     # while distinguishing the two new actions from those original links.
     idea_url = e(site.write_href(lang, f"sds-guide-idea-{slug}"))
     draft_url = e(site.write_href(lang, f"sds-guide-draft-{slug}"))
-    return f"""<section class="learn-desk write-box" id="write">
+    return f"""<section class="learn-desk write-box" id="write"
+        data-i18n-leave="切换语言会清空练习框。要保留文字，请先取消并复制。仍要切换吗？">
         <h2>写下你的版本</h2>
         <div class="learn-mode" hidden>
           <label><input type="radio" name="mode" value="idea" {"" if draft else "checked"}> 一句话点子</label>
@@ -397,7 +414,7 @@ def writing_desk(site, lang, slug, draft=False):
           <a class="btn primary" href="{idea_url}">带点子去{agent} →</a>
         </div>
         <div data-mode="draft">
-          <label for="draft">粘贴原稿，保留场次、动作和台词的换行。短稿请写成多行剧本，避免被当成点子。</label>
+          <label for="draft">粘贴原稿，保留场次、动作和台词的换行。短稿缺少剧本标记时，转入前会在正文上方另加一行可删的 △，方便识别原稿。</label>
           <textarea id="draft" rows="5"></textarea>
           <p>带剧本去拆分镜。{e(SCENE_FREE[lang])}。只写文字，视频另做。</p>
           <a class="btn primary" href="{draft_url}">带稿去{agent} →</a>

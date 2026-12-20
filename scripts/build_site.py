@@ -79,7 +79,7 @@ FROM_OK = re.compile(r"[a-z0-9-]{1,40}")
 
 # 门（T196，12-11）：流量大的页第一屏按来意放一扇门，去写剧站都带 from=，每扇门一个 from= 名（见 doors 的说明）。
 # 看漫剧、视频模型、全流程、分镜的人：「已有剧本或小说？贴进来，出分镜和 <视频模型> 提示词」。
-# 写剧站能出提示词的视频模型只有这几种（它的 app/contract/video-targets.ts）；页上别的模型或没写模型的，说 Seedance。
+# 写剧站能出提示词的视频模型只有这几种（它的 app/contract/video-targets.ts）。其他模型的列表页优先指向适配的 Skill。
 VIDEO_TARGETS = {"seedance": "Seedance", "minimax": "MiniMax H3"}
 VIDEO_GROUPS = {"pipeline", "visual"}  # 全流程、分镜和视觉：这两类的列表页和 skill 页放上面那扇门
 VIDEO_STAGES = ("storyboard", "prompt", "production")  # 分镜、提示词、出片：这几个阶段的列表页和做这些的 skill 页也放
@@ -444,18 +444,23 @@ class Site:
             s["group"] in VIDEO_GROUPS or set(s["stages"]) & set(VIDEO_STAGES) or s.get("models"))
 
     def video_door(self, lang: str, key: str = "seedance", other: str = "") -> str:
-        """已有剧本或小说的人：贴进来，出分镜和这一页的视频模型的提示词。
-        other：这一页的模型写剧站还出不了（可灵等），照实说一句，门上说 Seedance。"""
+        """未接入的模型先看适配项目。保留写作和分镜入口，按当前模型归因。"""
+        if other:
+            src = from_name(f"sds-video-{key}")
+            note = L(lang, f"{AGENT['zh']}能把剧本拆成分镜，暂不支持这个模型的提示词。",
+                     f"{AGENT['en']} can storyboard a script, but it doesn't yet write prompts for this model.")
+            return (f'<aside class="door" data-write-entry="{src}"><p class="door-title">{e(other)}</p>'
+                    f'<p class="door-note">{e(note)}</p><div class="door-row">'
+                    f'<a class="btn primary" href="#model-skills">{L(lang, "查看适配的 Skill", "Browse compatible skills")}</a>'
+                    f'<a class="door-alt" href="{e(self.write_href(lang, src))}">{L(lang, "贴剧本，出分镜", "Storyboard a script")}</a>'
+                    f'<a class="door-alt" href="{e(self.write_href(lang, f"sds-idea-{key}"))}">{L(lang, "写一句话", "Write a sentence")}</a>'
+                    f'</div><p class="door-fine"><span>{SCENE_FREE[lang]}</span> {OURS[lang]}</p></aside>')
         m = VIDEO_TARGETS[key]
-        fine = (L(lang, f"{other} 的提示词格式还没接上，现在能出 Seedance 2.5、Seedance 2.0 和 MiniMax H3。",
-                  f"{other} prompts are not supported yet; it writes for Seedance 2.5, Seedance 2.0 and MiniMax H3.")
-                + " " + OURS[lang]) if other else None
         return self.door(
             lang, f"sds-video-{key}",
             L(lang, f"已有剧本或小说？贴进来，出分镜和 {m} 提示词", f"Have a script or a novel? Paste it in for a storyboard and {m} prompts"),
             SCENE_FREE[lang], L(lang, "贴剧本，出分镜", "Paste a script"),
-            alt=(f"sds-idea-{key}", L(lang, "没剧本：一句话从头写到提示词 →", "No script yet? Go from one sentence to video prompts →")),
-            fine=fine)
+            alt=(f"sds-idea-{key}", L(lang, "没剧本：一句话从头写到提示词 →", "No script yet? Go from one sentence to video prompts →")))
 
     def live_skills(self, lang: str) -> str:
         """现在能在线跑的 skill（写剧站接上的、在本清单里的），带项目页链接。"""
@@ -531,9 +536,12 @@ class Site:
                 translate = functools.partial(self.catalog.translate, lang=lang, path=path)
                 title = translate(page["title"])
                 self.titles[path][lang] = title
+                body = parsed[source].render(translate, lang, BASE, WRITE_URL)
+                if path == "/guides/":
+                    body = learning.index_headings(body, self.sources, lang, translate)
                 self.shell(lang, path, title=title, description=translate(page["description"]),
                            crumbs=[(translate(name), link) for name, link in page["crumbs"]],
-                           body=parsed[source].render(translate, lang, BASE, WRITE_URL),
+                           body=body,
                            jsonld=structured(page["jsonld"], translate, lang, BASE),
                            og_type=page["og_type"], wide=page["wide"])
 
@@ -915,8 +923,8 @@ class Site:
                  f"目前收录 {len(items)} 个在仓库说明里写明适配 {label} 的短剧 skill，覆盖分镜、视频提示词和出片。星数最高的是 {top}。数据更新于 {d.updated}。",
                  f"{len(items)} short drama skills say in their README that they target {label}, covering storyboards, video prompts and production. Most starred: {top}. Data updated {d.updated}.")
         body = (self.h1(lang, L(lang, f'{label} 短剧 Skill', f'{label} skills for AI short drama')) + f'<p class="lead">{e(lead)}</p>'
-                + self.video_door(lang, self.video_key([key]), "" if key in VIDEO_TARGETS else label)
-                + self.entries(items, lang))
+                + self.video_door(lang, key, "" if key in VIDEO_TARGETS else label)
+                + f'<div id="model-skills">{self.entries(items, lang)}</div>')
         title = L(lang, f"{label} 短剧 Skill：{len(items)} 个适配 {label} 的分镜和提示词 skill",
                   f"{label} skills for AI short drama: {len(items)} storyboard and prompt skills")
         desc = L(lang, f"{len(items)} 个适配 {label} 的 AI 短剧 / 漫剧 skill，包括 {top}，按星数排序。",
@@ -1116,7 +1124,7 @@ class Site:
             intro = L(lang, f"{AGENT['zh']}的分镜一步，用的就是这个仓库里的 novel-storyboard。",
                       f"The {AGENT['en']}'s storyboard step uses novel-storyboard from this repo.")
             door = (f'<p class="write-line">{e(intro)}'
-                    f' <a href="{e(sample)}">{L(lang, "看一份范例分镜", "See a sample storyboard")}</a>'
+                    f' <a href="{e(sample)}">{L(lang, "看分镜节选 ↗", "View a storyboard excerpt ↗")}</a>'
                     f'{L(lang, "：剧本是另一个 skill 写的，分镜这一步用的就是它。", ": another skill wrote the script; the storyboard step is this one.")}</p>'
                     + self.video_door(lang, self.video_key(s.get("models", []))))
         elif s["repo"] in WANT:

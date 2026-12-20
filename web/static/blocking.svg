@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+  <title id="title">Rainy rehearsal room · overhead camera plan</title>
+  <desc id="desc">A sits on the left, B on the right. The cold window is on the left and a warm lamp is behind B. All cameras face the table from below. Yellow circles indicate eye level. Cameras 1 and 4 frame both musicians, with 4 closer. Camera 3 looks left towards A. Blue circles indicate downward angles. Camera 2 covers the phone and camera 5 the umbrella handle.</desc>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#355062" stroke-width="1.5"/>
+    </pattern>
+    <radialGradient id="glow">
+      <stop stop-color="#ffdc8b" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#f5a25d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="day">
+      <stop stop-color="#98ddf4" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#98ddf4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="desk">
+      <stop stop-color="#556c7b"/>
+      <stop offset=".5" stop-color="#6d625c"/>
+      <stop offset="1" stop-color="#a66947"/>
+    </linearGradient>
+    <g id="eye">
+      <path d="M-22-32 0-64 22-32" fill="#ffd84a" stroke="#0e1f2b" stroke-width="4"/>
+      <circle r="40" fill="#ffd84a" stroke="#0e1f2b" stroke-width="6"/>
+    </g>
+    <g id="down">
+      <path d="M-22-32 0-64 22-32" fill="#a3e5ff" stroke="#0e1f2b" stroke-width="4"/>
+      <circle r="40" fill="#a3e5ff" stroke="#0e1f2b" stroke-width="6"/>
+    </g>
+    <g id="chair">
+      <rect x="-80" y="-65" width="160" height="143" rx="40" fill="#0a1720" stroke="#6c8291" stroke-width="4"/>
+      <path d="M-75-28q75-39 150 0" fill="none" stroke="#465e70" stroke-width="14"/>
+    </g>
+    <path id="axis" d="M480 631V229"/>
+    <path id="single" d="M646 550 320 228"/>
+    <path id="inserts" d="M225 558 275 393M782 558 704 396"/>
+  </defs>
+  <!-- Unbroken rear wall, cold window at left, warm practical at right. -->
+  <rect width="960" height="720" rx="22" fill="#0e1f2b"/>
+  <rect x="27" y="28" width="906" height="665" fill="url(#grid)"/>
+  <path d="M28 77V28H932V437M28 405v32" fill="none" stroke="#7290a2" stroke-width="12"/>
+  <path fill="url(#day)" d="M40 86 403 34V510L40 390Z"/>
+  <rect x="12" y="80" width="48" height="318" rx="4" fill="#7dbeda" stroke="#d6f3ff" stroke-width="5"/>
+  <path d="m46 95-21 37m21-7-17 34m17 43-21 37m21-7-17 34m17 42-21 37m21-7-17 34" fill="none" stroke="#e3f8ff" stroke-width="4"/>
+  <path d="M12 186h48m-48 106h48" stroke="#0e1f2b" stroke-width="8"/>
+  <circle cx="850" cy="107" r="196" fill="url(#glow)"/>
+  <path d="m843 66 2-19h8l3 16" fill="#263947"/>
+  <circle cx="850" cy="107" r="44" fill="#e89b52" stroke="#ffce76" stroke-width="5"/>
+  <circle cx="850" cy="107" r="24" fill="#fff1bf"/>
+  <path d="m806 80-12-9m6 41-17 2m24 25-12 11m47 13-2 14m50-37 13 9m-7-68 12-9" fill="none" stroke="#ffdc8b" stroke-width="5"/>
+  <!-- Two musicians seen from above. -->
+  <use href="#chair" x="258" y="188"/>
+  <use href="#chair" x="702" y="188"/>
+  <path d="m189 209-9-42 21-31 51-6 52 37 31 113-29 14-39-64-13 47-49 4Z" fill="#436782" stroke="#0e1f2b" stroke-width="6"/>
+  <path d="m188 174 13-29 23 1-20 11 2 40 29 42-24 31-4-41Z" fill="#92c6d8"/>
+  <path d="m750 133 25 26-16 54-4 59-55 7-11-50-35 65-33-18 30-113 49-22Z" fill="#955c41" stroke="#0e1f2b" stroke-width="6"/>
+  <path d="m729 141 24 3 14 19-9 47-17-15 9-29Z" fill="#f6b467"/>
+  <path d="M228 165q-47-25-60 12l-29 24q43 2 49-16l23-4Z" fill="#0e1f2b"/>
+  <path d="m183 160-18 26-17 9 20-3Z" fill="#94c9de"/>
+  <path d="M214 154l-9 21" stroke="#ffd84a" stroke-width="10"/>
+  <path d="M256 143q48-5 54 32l17 13-16 10q-4 33-52 39Z" fill="#f0bd91"/>
+  <path d="M297 151q-77-53-88 29 3 54 63 51l19-22-11-6 25-25-11-10 18-2Z" fill="#0e1f2b"/>
+  <path d="m218 187 4-31 20-13 36-4-39 15 23-4-29 22Z" fill="#80b0c6"/>
+  <circle cx="280" cy="225" r="8" stroke="#ffdc8a" stroke-width="5" fill="none"/>
+  <path d="M711 144q-56-6-60 33l-19 10 18 8q2 43 55 38Z" fill="#cc906a"/>
+  <path d="M682 138q67-18 72 45l-8 40-11-6-28 23-32-14 10-8-27-21 17-1-23-38 17 3-5-15Z" fill="#0e1f2b"/>
+  <path d="m717 140 21 6 17 28-9 21-5-29Z" fill="#ffbf72"/>
+  <path d="M641 158v24l7 5-7 6v26m0-5 44 7" fill="none" stroke="#0e1f2b" stroke-width="6"/>
+  <path d="M344 188H615" fill="none" stroke="#d9eef6" stroke-width="5" stroke-dasharray="13 10"/>
+  <!-- Phone and folded umbrella with its curved handle on the right. -->
+  <rect x="139" y="270" width="682" height="181" rx="10" fill="#0a1720"/>
+  <rect x="145" y="270" width="670" height="169" rx="7" fill="url(#desk)" stroke="#b9a690" stroke-width="4"/>
+  <path d="M148 316h664M148 393h664M156 424h75m78-122h110m251 123h106" stroke="#283743" stroke-width="3" opacity=".45"/>
+  <g transform="translate(287 337) rotate(-11)">
+    <rect x="-64" y="-36" width="128" height="72" rx="12" fill="#0e1f2b" stroke="#b0d5e4" stroke-width="5"/>
+    <path d="M-48 22 3-25h24l-51 47Z" fill="#365365"/>
+    <circle cx="50" cy="0" r="5" fill="#a3d5e8"/>
+    <path d="M-54-7V7" stroke="#b0d5e4" stroke-width="4"/>
+  </g>
+  <path d="M510 339h26l24-21 76 5 19 15v23l-59 8-45-3-15-14h-26Z" fill="#0e1f2b"/>
+  <path d="m538 342 25-18 56 5-51 2 18 6zm6 7 68 9-49 1Z" fill="#82b7cc"/>
+  <path d="M601 322v45" stroke="#365771" stroke-width="14"/>
+  <path d="M650 343h46q29 0 29 22c0 22-34 26-40 8" fill="none" stroke="#0e1f2b" stroke-width="23" stroke-linecap="round"/>
+  <path d="M650 343h46q29 0 29 22c0 22-34 26-40 8" fill="none" stroke="#ffad55" stroke-width="13" stroke-linecap="round"/>
+  <!-- The centre line joins the two eye-level setups. -->
+  <g fill="none" stroke="#0e1f2b" stroke-width="13">
+    <use href="#axis"/><use href="#inserts"/>
+  </g>
+  <g fill="none" stroke-width="6">
+    <use href="#axis" stroke="#ffd84a"/>
+    <use href="#inserts" stroke="#a3e5ff"/>
+  </g>
+  <path d="M363 243v-18h234v18" stroke="#ffd84a" fill="none" stroke-width="6"/>
+  <path d="m480 226-18 31h36Z" fill="#ffd84a"/>
+  <path fill="#a3e5ff" stroke="#0e1f2b" stroke-width="3" d="m279 381-26 27 32 10Zm421 7-3 38 31-15Z"/>
+  <use href="#single" fill="none" stroke="#0e1f2b" stroke-width="14"/>
+  <use href="#single" fill="none" stroke="#ffd84a" stroke-width="6"/>
+  <path d="m309 217 15 39 24-25Z" fill="#ffd84a" stroke="#0e1f2b" stroke-width="3"/>
+  <use href="#eye" transform="translate(480 651)"/>
+  <use href="#eye" transform="translate(480 510)"/>
+  <use href="#eye" transform="translate(646 550) rotate(-45)"/>
+  <use href="#down" transform="translate(225 558) rotate(17)"/>
+  <use href="#down" transform="translate(782 558) rotate(-25)"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700" text-anchor="middle" fill="#0e1f2b">
+    <text x="480" y="667">1</text><text x="225" y="574">2</text>
+    <text x="646" y="566">3</text><text x="480" y="526">4</text><text x="782" y="574">5</text>
+    <g fill="#ffffff" font-size="54"><text x="258" y="99">A</text><text x="702" y="99">B</text></g>
+  </g>
+</svg>

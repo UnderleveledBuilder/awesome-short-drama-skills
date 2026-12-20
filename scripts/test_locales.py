@@ -145,6 +145,15 @@ class FilmLessons(unittest.TestCase):
             self.assertTrue(image.startswith(b"\x89PNG"))
             self.assertEqual([int.from_bytes(image[i:i + 4], "big") for i in (16, 20)], [1600, 900])
         self.assertEqual(text.count("<!-- shot-lab -->"), 1)
+        ids = re.findall(r'\bid="([^"]+)"', text + lesson.shot_lab())
+        self.assertEqual(len(ids), len(set(ids)))
+        for anchor in ("watch", "snow", "reframe", "ball", "first-take", "reaction"):
+            self.assertIn(anchor, ids)
+        self.assertIn('href="/static/blocking.svg" download', text)
+        self.assertTrue((site.WEB / "static" / "blocking.svg").is_file())
+        demonstrations = text.split('id="watch"', 1)[1].split('id="snow"', 1)[0]
+        self.assertGreaterEqual(len(set(re.findall(r'learn[?]lesson=([a-f0-9-]+)', demonstrations))), 5)
+        self.assertIn("00:15", demonstrations)
         parts = lesson.excerpts(text, slug)
         combined = re.findall(r'data-copy="(excerpt-\d+) (excerpt-\d+)"', parts)
         self.assertEqual(len(combined), len(lesson.SHOTS))

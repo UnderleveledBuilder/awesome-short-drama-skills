@@ -11,14 +11,56 @@
   const modes = all('[name="mode"]');
   const warning = one(".learn-too-long");
   const activeBox = () => id(modes.find((r) => r.checked).value);
+  const hasDraft = () => modes.some((r) => id(r.value).value);
   function protectDraft(event) {
     event.preventDefault();
     event.returnValue = true;
   }
   function syncProtection() {
     // Switching modes can leave a draft in the hidden box.
-    if (modes.some((r) => id(r.value).value)) window.addEventListener("beforeunload", protectDraft);
+    if (hasDraft()) window.addEventListener("beforeunload", protectDraft);
     else window.removeEventListener("beforeunload", protectDraft);
+  }
+  function leave(url) {
+    // Explicit transfer or confirmed language switch: avoid a second, generic prompt.
+    // Re-arm on pageshow (back/forward) or if this navigation is interrupted.
+    window.removeEventListener("beforeunload", protectDraft);
+    setTimeout(syncProtection, 0);
+    location.assign(url);
+  }
+  document.querySelector(".lang-switch")?.addEventListener("click", (event) => {
+    const link = event.target.closest("a[hreflang]");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !hasDraft()) return;
+    event.preventDefault();
+    link.closest("details").open = false;
+    if (link.hasAttribute("aria-current")) return;
+    if (window.confirm(desk.dataset.i18nLeave)) leave(link.href);
+    else {
+      if (!activeBox().value) modes.find((r) => id(r.value).value).checked = true;
+      updateDesk();
+      activeBox().focus();
+    }
+  });
+  // Keep the receiving app's contract/material.ts (looksWritten) in sync. Short
+  // drafts in any language can opt in to the existing action-line convention.
+  function draftForWriter(text) {
+    const t = text.trim();
+    if (!t || t.length > 300) return text;
+    const lines = t.split("\n").filter((line) => line.trim());
+    if (/^\s*△/m.test(t)) {
+      // A single action line needs two non-empty lines on the receiving end.
+      return lines.length === 1 && t.length > 1 ? text.replace(/^(\s*△)/, "$1\n") : text;
+    }
+    if (lines.length >= 2) {
+      if (/【场景|^\s*(?:第\s*[0-9一二三四五六七八九十百]+\s*场|场\s*[0-9一二三四五六七八九十]+[：:]|\d+\s*-\s*\d+\s*[日夜晨昏]|INT\.|EXT\.|内景|外景)/m.test(t)) return text;
+      if (/^\s*(?:镜头\s*\d+|分镜\s*\d+|Shot\s+\d+)/im.test(t)) return text;
+      if ((t.match(/^\s*#*\s*(?:第\s*[0-9一二三四五六七八九十百]+\s*集|Episode\s+\d+)/gim) ?? []).length >= 2) return text;
+      const spoken = lines.filter((line) =>
+        /^\s*[\p{Script=Han}A-Za-z·]{1,8}(?:[（(][^）)]{0,12}[）)])?\s*[：:]\s*\S/u.test(line) &&
+        !/^\s*(?:要求|备注|注意|标题|片名|人物|时长|集数|场景|类型|题材|风格)\s*[：:]/.test(line));
+      if (spoken.length >= 2) return text;
+    }
+    return "△\n" + text;
   }
   function updateDesk() {
     syncProtection();
@@ -27,7 +69,9 @@
     const text = box.value.trim();
     // The destination takes #idea= for both a sentence and material. Attach it only
     // to an explicit navigation, never to the current URL or the page's DOM.
-    warning.hidden = text.length <= 30000;
+    // The receiver slices the decoded fragment at 30,000 UTF-16 code units.
+    // Include original whitespace and any added line in the count for a draft.
+    warning.hidden = (box.id === "draft" ? draftForWriter(box.value) : text).length <= 30000;
     box.setAttribute("aria-invalid", String(!warning.hidden));
     one('[data-copy="work"]').disabled = !text;
   }
@@ -44,15 +88,10 @@
         return;
       }
       const url = new URL(link.href);
-      url.hash = "idea=" + encodeURIComponent(box.value.trim());
+      const text = box.id === "draft" ? draftForWriter(box.value) : box.value.trim();
+      url.hash = "idea=" + encodeURIComponent(text);
       if (event.ctrlKey || event.metaKey || event.shiftKey) window.open(url, "_blank", "noopener");
-      else {
-        // The reader requested this transfer. Re-arm on pageshow (back/forward)
-        // and on the next task if this navigation is interrupted.
-        window.removeEventListener("beforeunload", protectDraft);
-        setTimeout(syncProtection, 0);
-        location.assign(url);
-      }
+      else leave(url);
     });
   }
   function pointToDraft(event) {
@@ -195,9 +234,22 @@
   const controls = one(".learn-filter");
   const query = controls.querySelector("input");
   const { stage, kind } = controls.elements;
-  const normalize = (s) => s.normalize("NFKC").toLocaleLowerCase();
+  const normalize = (s) => s.normalize("NFKC").toLowerCase();
+  // Search terms, not display labels. A term typed in another language also works.
+  const aliases = {
+    storyboard: "storyboard storyboards storyboarding shot list shotlist decupagem roteiro visual " +
+      "分镜 分鏡 分镜脚本 分鏡腳本 故事板 絵コンテ ストーリーボード 스토리보드 스토리 보드 콘티",
+  };
+  const goals = new Map(Array.from(stage.options, (option) => {
+    const key = option.value;
+    const prompt = key && id(key)?.querySelector("summary b")?.textContent;
+    return [key, [option.text, prompt, aliases[key]].join(" ")];
+  }));
   const items = library.map((row) => ({
-    row, text: normalize(row.querySelector("a").textContent + " " + row.dataset.guide.replaceAll("-", " ")),
+    row, text: normalize([
+      row.querySelector(".learn-item-title").textContent, row.querySelector(".learn-outcome").textContent,
+      row.dataset.guide.replaceAll("-", " "), goals.get(row.dataset.route), row.dataset.sections,
+    ].join(" ")),
     kind: row.closest("section").id,
   }));
   function filter() {
