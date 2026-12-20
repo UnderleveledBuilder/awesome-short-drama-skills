@@ -4,7 +4,7 @@ seo_title: Agent（智能体）是什么：和聊天 AI 的区别、做 AI 短�
 description: agent 是能自己动手的 AI：你给目标，它自己读文件、写文件、跑命令，看结果再决定下一步。这篇讲它和聊天框差在哪、做短剧哪几步用得上、我们实测里它的长处和毛病，以及它会动你电脑上的文件、会照着装进去的说明做事这两个风险。
 crumb: agent 是什么
 kind: 入门
-updated: 2026-12-18
+updated: 2026-12-20
 write_title: 不装 agent，先在网页上写一份
 write_note: 写一句话：谁，想要什么，被什么拦着。{{agent}}照清单里剧本 skill 的原文替你写，在网页上用，不碰你的电脑。不用登录就能开始。
 -->
@@ -14,7 +14,7 @@ write_note: 写一句话：谁，想要什么，被什么拦着。{{agent}}照�
 <p>Anthropic（做 Claude 的公司）2024 年 12 月 19 日发的《Building effective agents》里，把两类做法分开说：一类是按写死的步骤调用模型和工具，叫“工作流”；另一类是模型自己决定怎么做、用哪个工具、做到哪一步，叫 agent。中文常译作“智能体”，也有人叫“AI 代理”。</p>
 <p>拿生活里的事打比方：聊天 AI 像电话那头的顾问，你问一句它答一句，事情还是你自己去办；agent 像一个坐在你电脑前的助理，你说“把这部剧的前 5 集写出来，存成文件”，它自己翻资料、起稿、存盘、回头检查，中间有拿不准的再来问你。</p>
 <p>agent 不是一个新的模型。它里面跑的还是 Claude、GPT、DeepSeek 这些大模型，外面套了一层“能用工具、能循环做下去”的软件。所以同一个 agent 换个模型，干活的水平会差很多。</p>
-<p>常见的 agent，国产的有千问办公、豆包电脑版、龙虾（<a href="/glossary/#openclaw">OpenClaw</a>）、WorkBuddy、Kimi Code、Trae，海外的有 Claude Code、Codex、Cursor，见术语表的 <a href="/glossary/#agent">Agent</a> 条。我们自己的实测用过 Claude Code、Codex 和一个自己写的简单 agent，别的没有逐个测过。</p>
+<p>常见的智能体有千问办公、豆包电脑版、<a href="/glossary/#openclaw">OpenClaw</a>、WorkBuddy、Kimi Code、Trae、Claude Code、Codex 和 Cursor。详见术语表的 <a href="/glossary/#agent">Agent</a> 条。我们自己的实测用过 Claude Code、Codex 和一个自己写的简单 agent，别的没有逐个测过。</p>
 
 <h2>和聊天框差在哪</h2>
 <table>

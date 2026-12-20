@@ -4,14 +4,14 @@ seo_title: Skill 是什么：Agent Skills、SKILL.md、按需加载，和提示�
 description: skill（Agent Skills）是装进 agent 的一个文件夹，核心是一份 SKILL.md，写明一件事该按什么步骤做、交什么格式。这篇讲清它长什么样、agent 怎么按需读它、和提示词、插件差在哪、谁在用，以及装来路不明的 skill 有什么风险。以短剧举例。
 crumb: skill 是什么
 kind: 入门
-updated: 2026-12-18
+updated: 2026-12-20
 write_title: 不装 skill，在网页上试试
 write_note: {{agent}}在线替你跑本站收录的剧本 skill：每轮抽两个 skill 加官方写法各写一份方案，你盲着挑一份往下写。不用装软件，不用登录就能开始。
 -->
 <p class="lead"><strong>skill 是装进 agent 的一个文件夹，核心是一份叫 SKILL.md 的说明书，写明某件事分几步做、交什么格式、守什么标准，还可以附上模板和小程序。agent 平时只看每个 skill 的名字和简介，碰到对口的活才翻开全文。它和提示词的区别是：存成文件、用到才读、能带脚本、能反复用。</strong>下面讲它长什么样、怎么被读、和提示词插件差在哪、谁在用，以及装之前要查的几件事。例子用短剧，但讲的是通用的 skill。</p>
 
 <h2>先分清 agent 和 skill</h2>
-<p><a href="/glossary/#agent">agent</a>（智能体）是能自己动手干活的 AI：不只回你一段话，还能读写你电脑上的文件、运行命令、一步步把活做完。Claude Code、Codex、龙虾（<a href="/glossary/#openclaw">OpenClaw</a>）都是。</p>
+<p><a href="/glossary/#agent">agent</a>（智能体）可以在你授权的范围内读写文件、执行命令，分步骤完成任务。比如 Claude Code、Codex 和 <a href="/glossary/#openclaw">OpenClaw</a>。</p>
 <p><a href="/glossary/#agent-skill">skill</a> 是给 agent 用的一套手艺。打个比方：agent 是新来的助理，skill 是你放在他桌上的一摞操作手册，每本封面上写着“这本讲什么、什么时候用”。助理不会每天把所有手册读一遍，接到活先看封面，对上了才翻开那一本。</p>
 
 <h2>一个 skill 长什么样</h2>
