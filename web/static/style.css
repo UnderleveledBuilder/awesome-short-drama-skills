@@ -112,8 +112,8 @@
   }
 }
 
-/* 中文：自己的字号、行高和断行 */
-:root:lang(zh) {
+/* CJK 大标题需要更宽松的行高。中文自带字形只用于简体字。 */
+:root:is(:lang(zh), :lang(ja), :lang(ko)) {
   --lh-body: 1.75;
   --lh-tight: 1.5;
   --lh-display: 1.2;
@@ -123,7 +123,7 @@
   --fs-display-s: 28px;
 }
 @media (max-width: 720px) {
-  :root:lang(zh) {
+  :root:is(:lang(zh), :lang(ja), :lang(ko)) {
     --fs-display-l: 52px;
     --fs-display-m: 28px;
     --fs-display-s: 24px;
@@ -144,7 +144,10 @@ body {
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
-body:lang(zh) { line-break: strict; text-autospace: normal; }
+body:is(:lang(zh), :lang(ja), :lang(ko)) { line-break: strict; text-autospace: normal; }
+body:is(:lang(ja), :lang(ko)) { font-family: system-ui, sans-serif; }
+body:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+:root:is(:lang(de), :lang(pt)) { --lh-display: 1.04; }
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
 a:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: var(--r-control); }
@@ -178,19 +181,25 @@ main { max-width: var(--reading); padding-bottom: var(--s-16); overflow-wrap: br
 .site-nav a.nav-agent { padding: var(--s-1) var(--s-3); border: 0; border-radius: var(--r-control); background: var(--ink); color: var(--subtitle); font-weight: var(--medium); }
 .site-nav a.nav-agent:hover { background: var(--slate); color: var(--subtitle-hover); }
 .site-nav a.nav-agent:focus-visible { outline-color: var(--ink); }
-.lang-switch {
-  grid-area: lang; display: inline-flex; align-items: center; height: var(--control-s); padding: 0 var(--s-3);
-  border: 1px solid var(--line-strong); border-radius: var(--r-control); font-size: var(--fs-14); color: var(--ink); text-decoration: none;
-  transition: background-color var(--fast) var(--ease);
+.lang-switch { grid-area: lang; position: relative; font-size: var(--fs-14); }
+.lang-switch summary {
+  padding: var(--s-1) var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--r-control);
+  cursor: pointer; white-space: nowrap;
 }
-.lang-switch:hover { background: var(--hover); }
+.lang-switch summary:hover, .lang-switch a:hover { background: var(--hover); }
+.lang-switch > div {
+  position: absolute; z-index: 10; right: 0; top: calc(100% + var(--s-1)); background: var(--paper);
+  width: max-content; padding: var(--s-1); border: 1px solid var(--line-strong); border-radius: var(--r-control);
+}
+.lang-switch a { display: block; padding: var(--s-2) var(--s-4); color: var(--slate); text-decoration: none; }
+.lang-switch a[aria-current] { color: var(--ink); text-decoration: underline; }
 @media (max-width: 1080px) {
-  .site-header .wrap { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand lang" "nav nav"; padding-bottom: var(--s-2); }
+  .site-header .wrap { column-gap: var(--s-2); grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand lang" "nav nav"; padding-bottom: var(--s-2); }
   .site-nav { justify-content: flex-start; column-gap: var(--s-4); }
 }
 
 /* 面包屑 */
-.crumbs { margin: var(--s-6) 0 0; font-size: var(--fs-13); color: var(--fog); }
+.crumbs { overflow-wrap: anywhere; margin: var(--s-6) 0 0; font-size: var(--fs-13); color: var(--fog); }
 .crumbs a { color: var(--fog); }
 .crumbs span[aria-hidden] { margin: 0 var(--s-2); }
 
@@ -335,20 +344,33 @@ h1.display { font-size: var(--fs-display-m); font-stretch: var(--narrow); line-h
 
 /* ---------- 首页第一屏：左边这个站是什么、按阶段找；右边一句话的输入框 ---------- */
 .hero {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); grid-template-areas: "title box" "intro box" "stages box" ". box";
-  grid-template-rows: auto auto auto 1fr; column-gap: var(--s-16); padding: var(--s-12) 0 var(--s-8);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); grid-template-areas: "title box" "learn box" "intro box" "stages box" ". box";
+  grid-template-rows: auto auto auto auto 1fr; column-gap: var(--s-16); padding: var(--s-12) 0 var(--s-8);
 }
 .hero h1.display { grid-area: title; margin: 0; font-size: var(--fs-display-l); }
 .hero-intro { grid-area: intro; margin-top: var(--s-6); }
 .hero-intro .lead { font-size: var(--fs-16); max-width: 38em; }
+.learn-start { grid-area: learn; margin-top: var(--s-6); }
+.learn-start a {
+  display: block; padding: var(--s-3) var(--s-4); border: 1px solid var(--line);
+  border-radius: var(--r-surface); background: var(--paper); text-decoration: none;
+}
+.learn-start .learn-feature {
+  background: none; padding: var(--s-2) 0 0; border: none;
+  font-size: var(--fs-14); text-decoration: underline; text-underline-offset: .2em;
+}
+.learn-start a:hover { border-color: var(--line-strong); }
+.learn-start b { font-weight: var(--medium); font-size: var(--fs-18); }
+.learn-start span { display: block; color: var(--slate); font-size: var(--fs-14); }
+.hero:where(:lang(de), :lang(pt)) h1.display { hyphens: auto; font-size: min(var(--fs-display-l), 6vw); }
 .hero-stages { grid-area: stages; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-1); margin-top: var(--s-4); }
 .hero-stages .label { margin-right: var(--s-1); }
 .hero .write-box { grid-area: box; align-self: start; min-height: 432px; margin: 0; }
 .hero .write-box textarea { flex: 1; min-height: 140px; resize: none; font-size: var(--fs-display-s); font-stretch: var(--narrow); font-weight: var(--medium); line-height: 1.04; }
-.hero .write-box textarea:lang(zh) { font-size: var(--fs-28); font-stretch: 100%; font-weight: var(--regular); line-height: 1.4; }
+.hero .write-box textarea:is(:lang(zh), :lang(ja), :lang(ko)) { font-size: var(--fs-28); font-stretch: 100%; font-weight: var(--regular); line-height: 1.4; }
 .home-wrap main > .note { max-width: var(--reading); }
 @media (max-width: 960px) {
-  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "box" "stages" "intro"; grid-template-rows: none; padding-top: var(--s-8); }
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "learn" "box" "stages" "intro"; grid-template-rows: none; padding-top: var(--s-8); }
   .hero .write-box { margin-top: var(--s-6); min-height: 0; }
 }
 @media (max-width: 720px) {
@@ -357,6 +379,15 @@ h1.display { font-size: var(--fs-display-m); font-stretch: var(--narrow); line-h
   .hero h1.display { font-size: var(--fs-display-m); }
   .hero .write-box { margin-top: var(--s-4); }
   .hero .write-box textarea { flex: none; min-height: 88px; }
+  .hero .write-box textarea:not(:lang(zh)) { min-height: 120px; font-size: var(--fs-20); }
+  .brand { overflow-wrap: anywhere; }
+  .brand span, .learn-start span { display: none; }
+  .learn-start { margin-top: var(--s-2); display: flex; gap: 0 var(--s-4); align-items: center; flex-wrap: wrap; }
+  .learn-start .learn-feature { padding: var(--s-1) 0; }
+  .learn-start a { background: none; padding: var(--s-1) 0; border: none; }
+  .learn-start b { font-size: var(--fs-16); }
+  .hero:where(:lang(de), :lang(pt)) h1.display { hyphens: none; }
+  .badge, .chip { white-space: normal; height: auto; min-height: var(--tag); }
 }
 
 /* ---------- 英文首页：上半截是写剧本网站的落地页（样稿、收费、谁做的），下面接目录 ---------- */

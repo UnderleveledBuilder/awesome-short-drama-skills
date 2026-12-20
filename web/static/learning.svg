@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <clipPath id="hall"><path d="M0 0h421l-59 360H0Z"/></clipPath>
+    <clipPath id="detail"><path d="M430 0H640v360H371Z"/></clipPath>
+    <pattern id="hatch" width="5" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(31)">
+      <path d="M0 0V7" fill="none" stroke="#0e1f2b" stroke-width="1.8"/>
+    </pattern>
+    <pattern id="tile" width="50" height="30" patternUnits="userSpaceOnUse" patternTransform="skewY(-14)">
+      <path d="M0 30V0H50" fill="none" stroke="#0e1f2b" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <path fill="#f1f3f4" d="M0 0h640v360H0z"/>
+  <!-- The courier, seen from half a flight up. -->
+  <g clip-path="url(#hall)">
+    <path fill="#44525c" d="M0 0h429v360H0z"/>
+    <path fill="#8e9ba4" d="m0 0 262 0-46 261L0 309Z"/>
+    <path fill="#b4bec5" d="M0 200 262 78V0H0Z"/>
+    <path fill="url(#tile)" opacity=".35" d="M0 0h275v344H0z"/>
+    <g fill="#0e1f2b">
+      <path d="M0 0h417l-5 25-188 29-105-4L0 102Z"/>
+      <path d="M0 21 95 0H0Zm0 126 150-74 4 14L0 173Z"/>
+      <path d="M5 142h13v117H5zm38-11h11v122H43zm35-14h11v143H78zm37-27h8v136h-8z"/>
+      <path d="M0 252 170 153v132L0 327Zm256 0L249 30 418 3v357H252Z"/>
+    </g>
+    <path fill="#5f6c75" d="M289 59 387 40v199l-98 6z"/>
+    <path fill="#b4bec5" d="m296 62 85-16v113l-85 7z"/>
+    <path fill="#f1f3f4" d="m300 66 42-8v101l-42 3zm51-11 25-5v105l-25 3Z"/>
+    <path fill="#44525c" d="M288 110 396 92v8l-108 16zm37-62v130h4V48zm-37 85h8v100h-8zm15 95v-45l63-8v52z"/>
+    <path fill="#0e1f2b" d="m302 160 4-14 7-5 6 2 4-6 11-1v22Z"/>
+    <path fill="#8e9ba4" d="M0 310 425 224v136H0Z"/>
+    <path fill="#b4bec5" d="M319 247 378 233l-29 63L28 360Z"/>
+    <path fill="#44525c" d="M310 289 400 270v19l-90 16zm-5 37 85-16v32l-85 12z"/>
+    <path fill="#0e1f2b" d="M312 292 402 272v6l-90 17zm-11 39 97-17v4l-97 17z"/>
+    <path fill="url(#hatch)" d="M275 70h12v179h-12zM0 160l156-56v126L0 270Z"/>
+    <path fill="#ffd84a" d="M67 16 179 5l36 7L92 29z"/>
+    <path fill="#f1f3f4" d="M70 17 180 7l28 5-115 14Z"/>
+    <!-- Visor and cheek. -->
+    <path fill="#0e1f2b" d="M105 196q10-19 11-44l-12-64 63-42 83 30-1 46 15 45-13 5-3 10-8 3 1 10-11 16-39-6-37 32Z"/>
+    <path fill="#b4bec5" d="m218 103 27 8-2 18 5 16 12 19-15 5-1 8-14 4 8 6-4 12-8 6-29-11-12-15-13-38Z"/>
+    <path fill="#f1f3f4" d="m248 155 12 9-15 5-1 8-14 4 8 6-4 12-8 6-19-12 17 4 4-7-8-12 19-10-5-10-20-15 17 3Z"/>
+    <path fill="#0e1f2b" d="m221 131 21 5 1 5-18-3zm2 10 18 1-5 5-3 1-1-4zm2 28-7 7 2-6zm3 12 18-3-6 4-3 1zm-49-16 22 8 4 14 5 10-22-9Z"/>
+    <path fill="url(#hatch)" d="m183 154 36-14 6 18-13 26-11-5zm24 42 17 2 6 8z"/>
+    <path fill="#0e1f2b" d="M96 166Q67 72 133 43q71-27 114 26l12 22-13 14-28-2-24 20-9 40-30 18-33-4Z"/>
+    <path fill="#ffd84a" d="M100 152Q75 76 141 46q73-22 108 37L144 118l-8 38Z"/>
+    <path fill="#f1f3f4" d="M98 125Q95 57 165 46q40-7 70 22-31-19-65-14-60 9-72 71Z"/>
+    <path fill="#0e1f2b" d="M112 84q10-23 45-29l-22 8-14 15zm6 68 1-20 8-6-1 23zm51-86 33-5 12 3-18 3zM92 106l18-11 38-2-49 19zM134 130l8-27 59-19-52 26-10 23z"/>
+    <path fill="#5f6c75" d="m153 118 93-34 41 19-45 14-28-1-29 18z"/>
+    <path fill="#0e1f2b" d="m157 120 81-24 52 6-57 19-27-1-24 17z"/>
+    <path fill="#f1f3f4" d="m191 106 58-20 37 16-44-11Z"/>
+    <path fill="#44525c" d="M147 138q-1-27 21-28 22-1 22 21t-18 25q-23 3-25-18Z"/>
+    <circle cx="169" cy="132" r="13" fill="#0e1f2b"/><circle cx="169" cy="132" r="6" fill="#8e9ba4"/>
+    <path fill="#0e1f2b" d="m166 144 10-4 35 62-10 2Z"/>
+    <!-- Waterproof jacket, pack and hands. -->
+    <path fill="#0e1f2b" d="M0 191 78 181l9 14 17-27 75 7 14 16 14 34 23 23 14 39 42 3 34-24 27 29-16 65H0Z"/>
+    <path fill="#5f6c75" d="m0 198 68-9 8 15L0 237Zm0 61 74-32-17 68L0 334Z"/>
+    <path fill="#ffd84a" d="m0 248 73-35-3 7L0 258zm96-57 14-14 44 8 28-2 12 29-61-20 24 12-51 8zm-31 91 32-60 75-12 30 48 14 25-42-21-16-24-27-7-32 15-23 40Z"/>
+    <path fill="#44525c" d="M37 360 78 267l43-31 32 6 29 31 49 58 22 29Z"/>
+    <path fill="#8e9ba4" d="m77 360 22-73 21-23-22 40 10 27 34-36-27 53-2 12zm70-83 15-20 13 20 27 42-26-18-21-16Z"/>
+    <path fill="url(#hatch)" d="m37 360 45-95 85-72-26 29-49 99-5 39zM0 276l75-54-6 86L0 348z"/>
+    <path fill="#0e1f2b" d="m61 360 51-81-37 81zm45-3 28-55 11-7-25 56zm21 3 37-48 10 15 31 29 40-50 29 5-4 49z"/>
+    <path fill="#ffd84a" d="m93 292 19-15 11 13 46 9 22 24-66-17Zm95-34 12 6 40 51 26-44 19 3-42 75-22-13Z"/>
+    <path fill="#0e1f2b" d="m237 323 24-50-5-19 22-26 16 6-15 16 21 24-26 36-9 12z"/>
+    <path fill="#b4bec5" d="m259 266-1-12 21-23 8 4-15 19 12 12-13 12z"/>
+    <path fill="#0e1f2b" d="m270 281 37-77 27 6-32 82-19 9Z"/>
+    <path fill="#f1f3f4" d="m272 274 37-67 7 3-31 68Z"/>
+    <path fill="#ffd84a" d="m272 274 37-67 2 1-35 66Z"/>
+    <path fill="#0e1f2b" d="m276 300 8-34-1-20 7-9 12 23 23-14 13 2-3 12-7 7-1 12-6 13-18 26z"/>
+    <path fill="#b4bec5" d="m281 295 8-24-1-26 6 9 3 29 5-19 24-15 8 2-10 10-15 9 12-3 2 8-15 7 11 1-15 21-3 6Z"/>
+    <path fill="#f1f3f4" d="m288 247 6 7 3 26-4-15-4-2zm14 17 24-15 3 1-24 18z"/>
+    <path fill="#0e1f2b" d="m175 360 64-35 36-26 26 23 13 38Z"/>
+    <path fill="#44525c" d="m180 360 95-54 15 18-26 19 18-21-43 24 8 14z"/>
+    <path fill="#ffd84a" d="m246 326 11-6 26 40h-13Z"/>
+  </g>
+  <!-- A cut to the clue. -->
+  <g clip-path="url(#detail)">
+    <path fill="#44525c" d="M367 0h273v360H367z"/>
+    <path fill="#0e1f2b" d="m421 0 69 0-121 360h-36zm219 0h-24L491 360h149z"/>
+    <path fill="#8e9ba4" d="m411 332 178-332h27L475 360H392Z"/>
+    <path fill="url(#hatch)" d="M632 0h8v360H468Z"/>
+    <path fill="#0e1f2b" d="M403 58 475 2l77-22 125 10-10 89-66 14-17 15-26 0-15 13-31-3-22-18 6-36-22 7-19 29-27 3-8-9z"/>
+    <path fill="#b4bec5" d="m421 60 54-45 70-20 132-5-5 86-67 0-32 18-28 5-30-6 6-39-42 5-33 36-15 2-3-6 22-28Z"/>
+    <path fill="#f1f3f4" d="m424 59 61-49 68-14-64 24-38 34-15 6-8 18zm45-4 10-14 56-20-22 23-23 5z"/>
+    <path fill="#0e1f2b" d="m487 45 59-13 63-23-42 26-47 21-4 32 29 13-17 9-19-12 1-33-37 3Zm53 58 10-41 50-27-44 33-5 26 25-7-3-22 43-20-36 25 4 17-10 9Zm-95-3 9-26 28-19-18 24-5 15Z"/>
+    <path fill="url(#hatch)" d="m511 60 69-35 14-9 64 4v65l-76 13-25 3-44-1Z"/>
+    <path fill="#f1f3f4" d="m527 70 17-9-8 24 8 9-19-6zm34 4 8-7-1 15-12 5z"/>
+    <g fill="none" stroke-linecap="round">
+      <path stroke="#0e1f2b" stroke-width="9" d="M480 64q-1-5 14-6 18 69 41 137m-55-131q10 68 55 131"/>
+      <path stroke="#ffd84a" stroke-width="3" d="M480 64q-1-5 14-6 18 69 41 137m-55-131q10 68 55 131"/>
+      <path stroke="#0e1f2b" stroke-width="12" d="m523 166 7-3m-5 11 7-3"/>
+      <path stroke="#ffd84a" stroke-width="3" d="m523 166 7-3m-5 11 7-3"/>
+    </g>
+    <g transform="rotate(-19 537 213)">
+      <path fill="#0e1f2b" fill-rule="evenodd" d="M527 240a34 34 0 1 1 25-2l1 28h8v10h-7v12h12v29h-39zM524 208a14 14 0 1 0 28 0 14 14 0 1 0-28 0Z"/>
+      <path fill="#ffd84a" fill-rule="evenodd" d="M531 237a29 29 0 1 1 16-2v33h6v5h-6v18h13v7h-9v8h9v6h-29Zm-11-29a18 18 0 1 0 36 0 18 18 0 1 0-36 0Z"/>
+      <path fill="#f1f3f4" d="M533 310v-76q-31-7-18-39-6 26 20 35v80zm-5-122q30-8 33 22-8-25-33-22Z"/>
+      <path fill="#0e1f2b" d="M541 239h3v68h-3zm7-10 11-15-2 10z"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,436 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <!-- One rehearsal room. The cool window and the practical lamp never trade sides. -->
+    <pattern id="rain" width="97" height="133" patternUnits="userSpaceOnUse">
+      <path fill="none" stroke="#edf9ff" stroke-width="1" d="M7 2l-6 27m11-10-3 13M50 53l-8 34m-14 6-1 5m11 15-4 14M75 0l-2 10m19 47-6 36M62 79l-3 10M25 55l-2 12M65 37l-2 9"/>
+      <g fill="#edf9ff"><path d="M26 16q-6 10-3 12t3-12M68 94q-6 10-3 12t3-12M3 100q-5 7-2 9t2-9M80 31q-5 7-2 9t2-9"/><circle cx="39" cy="44" r="1.2"/><circle cx="84" cy="108" r="1.4"/></g>
+    </pattern>
+    <pattern id="slats" width="15" height="13" patternUnits="userSpaceOnUse">
+      <path fill="#0e1f2b" d="M0 0h5v13H0z"/>
+      <path fill="#ffd894" d="M5 0h1v13H5z"/>
+    </pattern>
+    <pattern id="hatching" width="5" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(31)">
+      <path stroke="#0e1f2b" stroke-width="1.4" d="M0 0v6"/>
+    </pattern>
+    <pattern id="grain" width="89" height="14" patternUnits="userSpaceOnUse">
+      <path fill="none" stroke="#0e1f2b" stroke-width="1.2" d="M1 2h72m-52 9h27M40 6h48m-87 0h5"/>
+    </pattern>
+    <g id="lamp">
+      <path fill="#0e1f2b" d="M35 66h7v74h-7zM3 150l17-12h37l18 12z"/>
+      <path fill="#ffd84a" d="M36 64h2v76h-2z"/>
+      <path fill="#e7994b" d="M12 5Q39 1 64 5L82 68H-6Z"/>
+      <path fill="#ffdc87" d="M13 6h40l7 61-66 1z"/>
+      <path fill="#fff3cc" d="M13 5h5L2 68h-8z"/>
+      <ellipse fill="#fff3cc" cx="38" cy="67" rx="44" ry="5"/>
+    </g>
+    <g id="room">
+      <path fill="#203343" d="M-600-300h2000V900H-600Z"/>
+      <path fill="#80aec1" d="M-85 0h435v308H-85Z"/>
+      <path fill="#4d758d" d="M-41 211v-96H20V81h11v36h36v33h20v-9h30v36h16v-55h29v-20h9v20h27v46h29v-24h29V87h49v-8h11v9h19v133Z"/>
+      <path fill="#284655" d="M0 206v-44h23v-20h29v20h7v69h26v-39h57v29h29v-31h44v40h32v-29h25v-15h15v15h39v-39h12v126H0Z"/>
+      <path fill="#ffd994" d="M43 130h10v6H43zm102 4h8v5h-8zm17 0h8v5h-8zm-17 18h8v5h-8zm138-43h13v6h-13zm18 0h13v6h-13zm-8 26h21v6h-21zm-32 27h6v5h-6zM25 184h13v4H25zm153 29h10v4h-10z"/>
+      <path fill="url(#rain)" opacity=".72" d="M-85 0h435v308H-85Z"/>
+      <path fill="#0e1f2b" d="M-30 42h370v12H-30zm0 183h370v10H-30zm104-45h8v55h-8zM48 0h13v287H48zm107 0h7v287h-7zm113 0h13v287h-13zm62 0h32v287h-32zM0 268h367v58H0Z"/>
+      <path fill="#aed8e6" d="M0 265h330v4H0zm263-210h4v170h-4zM60 54h3v169h-3zM0 39h330v3H0Z"/>
+      <path fill="#4c433e" d="M360 0h488v311H360Z"/>
+      <path fill="#915c3d" d="M553 285 698 55l180 35v223Z"/>
+      <path fill="#edaa56" d="m597 303 120-144 84 3v132Z"/>
+      <path fill="url(#slats)" opacity=".44" d="M360 0h488v308H360Z"/>
+      <path fill="#0e1f2b" d="M374-10h12v303h-12zm275 0h8v303h-8zM376 0h327v30H376zm-17 265h450v68H359Z"/>
+      <!-- Leaning instrument, speaker cabinet and framed record. -->
+      <path fill="#0e1f2b" d="M458 59h124v127H458z"/>
+      <path fill="#a07d58" d="M465 66h110v113H465z"/>
+      <circle fill="#192d39" cx="521" cy="119" r="43"/>
+      <circle fill="none" stroke="#47525a" stroke-width="3" cx="521" cy="119" r="31"/>
+      <circle fill="#edaa56" cx="521" cy="119" r="11"/>
+      <path fill="#0e1f2b" d="M520 117h3v4h-3zM379 153l-2-36 15-2 6 32-3 8 16 62q18-4 19 12l-1 14q20 19 18 34t-20 21h-57q-4-24 11-34l-2-13q-4-15 12-23l5-2-12-71Z"/>
+      <path fill="#b28157" d="m385 148 3-1 17 76-4 2zm36 79q10 2 4 18l5 9-10 2 2-13z"/>
+      <path fill="#0e1f2b" d="M433 211h98v72h-98zM683 253h135v31H683Z"/>
+      <path fill="#57646a" d="M441 218h82v12h-82z"/>
+      <path fill="url(#hatching)" d="M441 231h82v37h-82z"/>
+      <use href="#lamp" x="687" y="105"/>
+      <!-- A hi-hat and snare, left of the drummer. -->
+      <path fill="#0e1f2b" d="M40 161h6v155h-6zM0 181l41-10 74 13-2 6H0zm-12 71 117-13-2 74-112 16z"/>
+      <path fill="#a2bdc5" d="m0 178 38-8 37 5-34-1-41 8zm0 15 108-4-70 7H0zm45 6h2v57h-2zM0 250l97-10-1 6-96 9z"/>
+      <path fill="#7592a4" d="m5 258 3 55 4-2-4-53zm56-7 5 56 4-3-4-53zM0 316l88-11-4 6-84 10z"/>
+    </g>
+
+    <!-- The drummer's profile and tied hair. Different eyes and mouths make the reaction legible. -->
+    <g id="head">
+      <path fill="#0e1f2b" d="M20 52Q2 7-28 31-51 46-41 68t-1 55q23-13 23-40l2 13Q-3 82-8 61t23-5Z"/>
+      <path fill="#8cc9de" d="M8 43Q-17 5-40 49-33 21-11 26-1 30 8 43m-49 78q12-18 1-55-2-16 9-22-7 12-4 24 14 38-6 53Z"/>
+      <path fill="#0e1f2b" d="M24 96Q-6 67 8 33 20 3 66 1q49-2 52 48l-1 19 15 21-12 5-2 13-3 4q3 13-9 15l-27-4v31l-49-13 12-38Z"/>
+      <path fill="#e8ad81" d="M42 87 78 103l1 32-27 12-27-23z"/>
+      <path fill="#875844" d="m42 88 35 13-2 33-25-17-16 8z"/>
+      <path fill="#f0bd91" d="M47 81q-3-25 19-46l39-6 9 18-1 23 14 18-10 4-1 7-6 7 4 2q3 15-8 15l-22-5-31-18Z"/>
+      <path fill="#ffdfb2" d="m103 33 8 21-4 15-17 8 11 6-4 17 11 12 3 4-1-7 5-3 1-10-2-5 13-3-14-18 1-23-5-15Z"/>
+      <path fill="#bc7961" d="M55 57q6 35 30 54l11 10-18-5-24-15zM108 88l6 3 9-3-6 6z"/>
+      <path fill="#0e1f2b" d="M41 93Q5 79 13 37L42 8 83 4l27 12 9 33-12-12 3 13-13-17 3 23-12-19q-1 18-14 22l2-16-14 27-3 17-12-7z"/>
+      <path fill="#344f63" d="M12 61Q6 18 48 10l20-4-30 15 5-1Q20 40 20 61l-5-10zm13-13q17-30 49-35L44 31l6 1-20 16 18-6-16 20Z"/>
+      <path fill="#a2d5e8" d="M10 72q-5-47 40-63Q9 15 6 45Zm2-39q18-36 67-30L43 8ZM31 113l12-15-10 23Z"/>
+      <path fill="#d99977" d="M52 82q-4-17-13-10-7 6 7 21l9 3z"/>
+      <path fill="#83523d" d="m42 80 4-4 5 9-5-4 3 9Z"/>
+      <path fill="none" stroke="#ffdc8a" stroke-width="2.5" d="M48 93q-6 13 4 16t2-13"/>
+      <path fill="#ffd84a" d="m-2 39 14 2-2 8-14-1z"/>
+      <path fill="url(#hatching)" opacity=".28" d="M56 83 81 108l-6 7-20-14Zm16 46 5-12-23-13z"/>
+    </g>
+    <g id="guarded">
+      <path fill="#0e1f2b" d="m85 58 11-6 15 4-9 1-5-1zm5 8 12-3 10 4-9-1-3 5-4-1 1-4zM98 102l20-2-3 3-8-1z"/>
+      <circle fill="#fbedd2" cx="101" cy="66" r="1.1"/>
+    </g>
+    <g id="relief">
+      <path fill="#0e1f2b" d="m84 57 12-6 15 3-10 1-6-1zm5 10 13-5 10 3-8 1-2 4-5-1 1-4zm4 28q11 8 23 5l-3 3q-15-1-20-8Z"/>
+      <circle fill="#fff3ce" cx="101.5" cy="65" r="1.3"/>
+    </g>
+    <g id="down">
+      <path fill="#0e1f2b" d="m84 56 9-4 17 6-12-1zm6 12q10 3 22 0l-5 4-10-1zm6 36 15-4 6 2Z"/>
+    </g>
+    <g id="jacket">
+      <path fill="#0e1f2b" d="m42 112-14-3-8 19-35 22q-18 10-15 57l-10 55 132-2 13-57-13-53-17-11-5 13Z"/>
+      <path fill="#34546a" d="m30 117 43 41 14-11-2 43-17-30-36-18L1 165l17-29Zm-53 56q28-38 49-14l17 43-4 32-60 6 13-34-14 15z"/>
+      <path fill="#82b7cc" d="m25 114 2-3 17 19-17-6-4 9-34 25-14 29q-5-30 23-42l18-10zm-44 60 27-19 8 3-15 4-17 24z"/>
+      <path fill="#537e91" d="m30 169 11 32-25-19-14 4 15-18 4 13zm39 8 10 43-4-25-7-10z"/>
+      <path fill="#ffdc8a" d="M86 148 99 172l-5 3-6-11-8 5Zm-4 44 4-1 2 4-4 1Z"/>
+    </g>
+    <!-- The other musician, facing left. -->
+    <g id="partner">
+      <path fill="#0e1f2b" d="M32 21Q41 0 77 4q14-7 39 9l14-3-7 8q30 17 15 64l-11 25 5 13 42 29 25 83H52l-3-64 13-31-4-9-27-2-6-8-1-11-5-3 2-10-12-4 11-19 4-18-12-3 10-4-7-10Z"/>
+      <path fill="#9b6954" d="m79 105 41-24 3 39-46 30-15-21Z"/>
+      <path fill="#efb67b" d="m113 94 9-4 3 33-31 11 19-19Z"/>
+      <path fill="#be8260" d="m28 51-3 20-12 18 12 3-2 10 5 8q-1 12 7 13l29-2 33-27 4-28L66 31Z"/>
+      <path fill="#e9bd91" d="M64 38 33 49l-5 20-15 20 12 3 1 6 12-8-6-12 32 3-4 19 17-36Z"/>
+      <path fill="#825143" d="m38 113 22-7 11-17 8-6-8 22-24 13H33Zm38-48 9 5-8 10Z"/>
+      <path fill="#0e1f2b" d="M24 55 21 30l20-4 20-15 52 5 13 13 3 34-21 30-9-23-14 7-9-26-8 10-9-23-3 12-11-9zm1 7 16-5 17 3-19 1-12 4zm0 8 11-3 12 3-9 1-2 4-5-1v-3zm14 20-7 3-7-2 6 5zm-14 13 17 3-12-5-6-1Z"/>
+      <path fill="#f3bb70" d="m124 34 9 27-5 27 11-19q8-29-16-44l5 10zm-6-19-25-8q12-4 25 8zM132 89l-6 15 1-8Z"/>
+      <path fill="#c58158" d="M87 81q9-23 15-10 5 14-12 21Z"/>
+      <path fill="#704938" d="m95 75 3 1-7 10z"/>
+      <path fill="none" stroke="#0e1f2b" stroke-width="3" d="M20 65h35q4 18-10 19T23 81L20 65m35 2 38 4"/>
+      <path fill="#b0d1da" d="m26 68 6-1-5 9zm9 0h3l-8 13z"/>
+      <path fill="url(#hatching)" d="m29 112 20 3 29-24-4 13-12 15-29 5z"/>
+      <path fill="#543d38" d="m66 143 50-26 19 9 39 26 7 49-36 22-66-25-18 3z"/>
+      <path fill="#986045" d="m80 136 51-23 5 11-38 24-10 17-13-19-8 9zm34 39 42-29 18 24-29-10zm4 21 49-22-12 22-27 3z"/>
+      <path fill="#f6ae63" d="m130 113 7 11 35 19 13 29-21-24-27-11-18 7 15-17z"/>
+    </g>
+    <g id="table">
+      <path fill="#87614c" d="M134 307h530l202 155H-54Z"/>
+      <path fill="#485662" d="M135 307h340L218 455H-41Z"/>
+      <path fill="#c58350" d="m536 307 72 1 158 151-209-2z"/>
+      <path fill="url(#grain)" opacity=".48" d="M134 307h530l202 155H-54Z"/>
+      <path fill="#0e1f2b" d="M102 327h590l2 2H100Zm-48 44h705v3H49ZM3 420h849v2H0Z"/>
+      <path fill="#a2bdc5" d="m123 312 177-2-181 6zm-45 39 143-4-153 12z"/>
+      <path fill="#f3b56d" d="m445 328 181 1 9 1-211-1zm-37 65 200 3-94 2z"/>
+    </g>
+    <g id="phone">
+      <path fill="#0c1b28" d="m0 31 31-28 72-2 1 8-27 32H3z"/>
+      <path fill="#b7c3c5" d="m0 31 30-30 72-1-27 34-72 1z"/>
+      <path fill="#213342" d="M4 31 31 3l67-1-24 30Z"/>
+      <path fill="#5393ae" d="m9 28 24-22h49L45 29z"/>
+    </g>
+    <g id="umbrella">
+      <path fill="#0e1f2b" d="M0 19h23L42 6 102 8l20-6 68 8 8 5h42v9l-44-1-7 8-48 5-8-4-57 5-52-8-2-4H0Z"/>
+      <path fill="#20475a" d="m23 20 22-10 42 3-44 5 59 2 14 8-67-3-13 2zM119 9l52 2 19 7-54-3 29 6-29 4z"/>
+      <path fill="#83bacc" d="m33 19 15-10 12 1-16 4 31-2-31 5zm80-12 41 2 18 3-45-2zm-37 25 46-7-12 5z"/>
+      <path fill="#0e1f2b" d="m123 2 10 2 4 31-14-1z"/>
+      <path fill="#ec9b4f" d="M195 14h41q26-1 26 16 0 12-18 13-12 1-16-9l9-4q2 6 9 5 11-3 4-10l-54-2Z"/>
+      <path fill="#ffdc8a" d="m195 15 44-1q22 0 22 15-2-10-27-11l-39 1zm36 20 6-3q-1 5 9 6l-6 1Z"/>
+    </g>
+    <g id="arms-rest">
+      <path fill="#0e1f2b" d="m499 333 35-31 53-15 20-43 54-7q42 46 15 81l-83 24-52-2Z"/>
+      <path fill="#835143" d="m575 295 24-10 28-39 31-3 16 25-30-4 18 7-45 18 30-4-27 20-30 1z"/>
+      <path fill="#fdb666" d="m664 234 14 13 10 24-11-6zm-8 72 19-17-7 18-31 14z"/>
+      <path fill="#e4ac7c" d="m510 320 19-20 36-7 21 6-7 17-25-5-17 5-7 14-9 1 4-10-8 8-8-1 2-4-9 1z"/>
+      <path fill="#9d614b" d="m514 316 16-12 35-6 15 8-2 10-28-4-18 6 8-12z"/>
+      <path fill="#0e1f2b" d="m91 338 36-80 51-9 51 56 37 8-4 33-113 6Z"/>
+      <path fill="#426379" d="m120 299 17-40 39-7 26 37-26-17 19 23-34-15 29 20-41 3 47 9-29 9-57 3Z"/>
+      <path fill="#9cc9da" d="m109 308 15-37 8-4-7 26-13 27 36 8-43-1zm68-18 46 19-31-6z"/>
+    </g>
+    <g id="arms">
+      <use href="#arms-rest"/>
+      <path fill="#edb982" d="M197 321l34-14 43 3 15 6 17 4-4 5-22-1 7 4-8 3-25-5-34 6Z"/>
+      <path fill="#f6d9b1" d="m253 311 22 1 26 9-14-2-38-5-25 7Z"/>
+      <path fill="#8d5847" d="m211 327 39-5 17 1 14 5-26-2-34 7z"/>
+    </g>
+    <g id="sticks">
+      <path fill="#0e1f2b" d="m120 394 139-48 4 4-134 50Zm13 10 139-53 5 4-139 54Z"/>
+      <path fill="#e3b786" d="m119 392 143-49 3 3-142 50Zm12 12 143-55 3 4-141 55Z"/>
+    </g>
+    <g id="left-hand">
+      <path fill="#0e1f2b" d="M0 60 44 41l47-24 71-17 7 5-2 9 22-3 10 4 1 9-13 6 11 4-1 9-30 11 12 6-2 9-69 20-56-6-41 12Z"/>
+      <path fill="#b47658" d="m4 61 83-39 74-19 4 5-34 16 56-10 9 4-3 5-56 19 48-10 9 6-39 16 18 8-3 4-66 19-48-6-45 11Z"/>
+      <path fill="#edb484" d="m4 61 85-40 69-17-9 7-48 16 26 1 55-13 12 3-62 19-40 4 62 1 35-8-45 20-67 13-61 12Z"/>
+      <path fill="#fff0c9" d="m26 53 64-33 74-17-61 18-29 11 11-1Zm85-24 71-15 7 3-48 8z"/>
+      <path fill="#86513f" d="m85 45 25-12 24-3-30 10zm21 22 26-14 15-2z"/>
+      <path fill="#0e1f2b" d="m111 29 53-20-4 4-27 13zm-2 14 71-16-8 5-46 10zm13 16 44-10-6 4-32 8z"/>
+    </g>
+    <g id="right-hand">
+      <path fill="#0e1f2b" d="m12 63 30-38L89 4l48-3 49 15 39-1 1 56-67-6-51 13-18 17-21 4-6-10 16-16-18 3-36 19L0 97l-2-12 11-9-7-4Z"/>
+      <path fill="#9e624c" d="m8 71 37-43L93 7l40-2 45 14 50-1-1 47-73-2-45 10-21 18-18 4-2-6 30-31-40 14-37 19-19 2 2-8 26-24Z"/>
+      <path fill="#df9c67" d="m20 61 24-34L91 8l37-5 44 15 40 2-9 19-26-7-39 6-42 15L77 71l4 6 27-19-28 31-11 3-1-6 19-27-29 8-27 19-16 4 10-14L48 51l19-10-17 1Z"/>
+      <path fill="#ffcf80" d="M29 52 46 25 94 6l37-3 48 13 25-1 2 6-46-3-31-8-25-1-54 20z"/>
+      <path fill="#0e1f2b" d="m7 85 25-29 29-20 24-3-26 9-22 16zm28-2 35-30 21-3-4 6-17 2zm38 0 20-27 39-14-28 13z"/>
+    </g>
+    <!-- Annotation layers have a dark keyline to remain readable on either side of the frame. -->
+    <g id="light">
+      <path fill="#b4efff" stroke="#0e1f2b" stroke-width="2.5" d="M0 6h108V-6l29 16-29 17V14H0Z"/>
+    </g>
+    <g id="gold">
+      <path fill="#ffd84a" stroke="#0e1f2b" stroke-width="2.5" d="M0 6h108V-6l29 16-29 17V14H0Z"/>
+    </g>
+    <g id="move">
+      <path fill="#f1f3f4" stroke="#0e1f2b" stroke-width="2.5" d="M0 6h108V-6l29 16-29 17V14H0Z"/>
+    </g>
+  </defs>
+
+  <g id="wide-speaking">
+    <path fill="#e9bd91" d="m538 158 21 3-4 9-19-2z"/>
+    <path fill="#0e1f2b" d="m535 164 9 2 14-2-14 5-6-1z"/>
+    <path fill="#0e1f2b" d="M530 194q16-2 21 5l-17 3Z"/>
+    <path fill="#d18a6e" d="m534 197 10 2-9 1Z"/>
+  </g>
+  <g id="wide-setup">
+    <use href="#room"/>
+    <use href="#jacket" x="126" y="93"/>
+    <use href="#partner" x="508" y="92"/>
+    <use href="#table"/>
+    <use href="#phone" x="274" y="308"/>
+    <use href="#arms"/>
+    <use href="#sticks"/>
+    <use href="#umbrella" transform="translate(279 356) scale(.98)"/>
+  </g>
+  <g id="wide">
+    <use href="#wide-setup"/>
+    <use href="#head" x="126" y="93"/>
+    <use href="#guarded" x="126" y="93"/>
+  </g>
+  <g id="wide-alert">
+    <use href="#wide-setup"/>
+    <g transform="rotate(10 192 184)">
+      <use href="#head" x="126" y="93"/>
+      <use href="#down" x="126" y="93"/>
+    </g>
+    <path fill="#c4efff" d="M283 336l10-11 9 1 5-7-8-3 7-4h65l-23 25z"/>
+    <path fill="#fff" d="M309 316h42l-18 16h-41z"/>
+  </g>
+  <g id="notes-wide">
+    <use href="#light" transform="translate(45 52) rotate(28) scale(.87)"/>
+    <use href="#gold" transform="translate(760 190) rotate(170) scale(.81)"/>
+    <path stroke="#0e1f2b" stroke-width="5" d="M250 159H515"/>
+    <path stroke="#fff" stroke-width="3" stroke-dasharray="11 8" d="M250 159H515"/>
+    <path fill="#fff" stroke="#0e1f2b" stroke-width="2" d="m247 159 19-10v20zm272 0-19-10v20z"/>
+  </g>
+
+  <g id="message">
+    <path fill="#835843" d="M0 0h800v450H0z"/>
+    <path fill="#475e71" d="M0 0h489L301 450H0Z"/>
+    <path fill="#e9a45c" d="M520 0h96l89 450H570Z"/>
+    <path fill="#0e1f2b" d="M0 102 800 61v7L0 108zm0 180 800 2v8L0 287z"/>
+    <path fill="url(#grain)" opacity=".65" d="M0 0h800v450H0z"/>
+    <use href="#sticks" transform="translate(-392 -562) rotate(-10) scale(2.6)"/>
+    <use href="#umbrella" transform="translate(650 210) rotate(46) scale(2.1)"/>
+    <g transform="rotate(-13 419 188)">
+      <rect x="154" y="52" width="520" height="276" rx="35" fill="#0e1f2b"/>
+      <rect x="154" y="37" width="520" height="276" rx="35" fill="#b7c3c5"/>
+      <rect x="160" y="41" width="511" height="266" rx="33" fill="#0e1f2b"/>
+      <rect x="171" y="51" width="489" height="244" rx="26" fill="#a3d5e8"/>
+      <path fill="#e4f5f6" d="m184 76 136-25h138L275 295h-76L171 268V107Z"/>
+      <rect x="179" y="152" width="9" height="47" rx="4" fill="#0e1f2b"/>
+      <rect x="256" y="104" width="320" height="138" rx="19" fill="#f1f3f4"/>
+      <path fill="#0e1f2b" d="M299 137h78v51h-34l-16 17v-17h-28zM400 151h129v7H400zm0 17h80v6h-80z"/>
+      <path fill="#ffd84a" d="M312 149h51v7h-51zm0 13h34v6h-34z"/>
+    </g>
+    <use href="#left-hand" transform="translate(-140 50) rotate(19) scale(1.53)"/>
+  </g>
+  <g id="notes-message">
+    <use href="#move" transform="translate(195 47) rotate(31) scale(1.05)"/>
+    <use href="#gold" transform="translate(712 58) rotate(155) scale(.9)"/>
+  </g>
+
+  <g id="breath-setup">
+    <use href="#room" transform="translate(-177 -105) scale(1.65)"/>
+    <path fill="#0e1f2b" opacity=".38" d="M0 0h800v450H0z"/>
+    <path fill="#0e1f2b" d="M729 450q-66-90-10-163l33-38 23-17-8-36 16-13-8-76 32-43v390Z"/>
+    <path fill="#ad7148" d="m693 380 34-76 46-47-45 64Z"/>
+  </g>
+  <g id="breath">
+    <use href="#breath-setup"/>
+    <g transform="translate(177 7) scale(2.96)">
+      <use href="#jacket"/>
+      <use href="#head"/>
+      <use href="#relief"/>
+    </g>
+  </g>
+  <g id="breath-in">
+    <use href="#breath-setup"/>
+    <g transform="translate(177 7) scale(2.96)">
+      <use href="#jacket" y="-5"/>
+      <g transform="rotate(6 80 95)">
+      <use href="#head"/>
+      <use href="#down"/>
+      </g>
+    </g>
+  </g>
+  <!-- Eyes shift before the head. Both takes reuse the exact same shoulder drop. -->
+  <g id="breath-bowed">
+    <use href="#breath-setup"/>
+    <g transform="translate(177 7) scale(2.96)">
+      <use href="#jacket"/>
+      <use href="#head" transform="rotate(6 80 95)"/>
+    </g>
+  </g>
+  <g id="breath-loose">
+    <use href="#breath-bowed"/>
+    <use href="#down" transform="translate(177 7) scale(2.96) rotate(6 80 95)"/>
+  </g>
+  <g id="breath-smile">
+    <use href="#breath-bowed"/>
+    <path fill="#0e1f2b" transform="translate(177 7) scale(2.96) rotate(6 80 95)"
+          d="m84 56 9-4 17 6-12-1zm6 12q10 3 22 0l-5 4-10-1zm3 27q11 8 23 5l-3 3q-15-1-20-8Z"/>
+  </g>
+  <g id="breath-glance">
+    <use href="#breath-bowed"/>
+    <use href="#relief" transform="translate(177 7) scale(2.96) rotate(6 80 95)"/>
+  </g>
+  <g id="breath-neutral">
+    <use href="#breath-bowed"/>
+    <use href="#guarded" transform="translate(177 7) scale(2.96) rotate(6 80 95)"/>
+  </g>
+  <g id="breath-out">
+    <use href="#breath-setup"/>
+    <g transform="translate(177 7) scale(2.96)">
+      <use href="#jacket"/>
+      <use href="#head"/>
+      <use href="#guarded"/>
+    </g>
+  </g>
+  <g id="notes-breath">
+    <use href="#light" transform="translate(16 43) rotate(26) scale(1.35)"/>
+    <use href="#gold" transform="translate(712 114) rotate(153) scale(1.06)"/>
+    <path fill="none" stroke="#0e1f2b" stroke-width="6" d="m651 335 22-53-2-68m-171-14h248"/>
+    <path fill="none" stroke="#f1f3f4" stroke-width="4" stroke-dasharray="12 8" d="m651 335 22-53-2-68m-171-14h248"/>
+    <path fill="#f1f3f4" stroke="#0e1f2b" stroke-width="2" d="m751 200-25-12v24zm-81 11-11 25 23-1Z"/>
+    <use href="#move" transform="translate(94 330) rotate(90) scale(.69)"/>
+  </g>
+
+  <g id="cover-setup">
+    <g transform="translate(-95 -93) scale(1.24)">
+      <use href="#room"/>
+      <use href="#jacket" x="126" y="93"/>
+      <g transform="rotate(14 192 184)">
+        <use href="#head" x="126" y="93"/>
+        <use href="#down" x="126" y="93"/>
+      </g>
+      <use href="#partner" x="508" y="92"/>
+      <use href="#table"/>
+      <use href="#arms-rest"/>
+      <use href="#sticks"/>
+      <use href="#umbrella" transform="translate(279 356) scale(.98)"/>
+    </g>
+  </g>
+  <g id="cover-up">
+    <use href="#cover-setup"/>
+    <g transform="translate(-95 -93) scale(1.24)">
+      <use href="#phone" x="274" y="308"/>
+      <use href="#left-hand" transform="translate(183 300) rotate(-4) scale(.70)"/>
+      <path fill="#0e1f2b" d="m125 306 54-1 24 8 10 31-79 5Z"/>
+      <path fill="#416479" d="m125 311 54-1 18 6 10 25-53 1Z"/>
+    </g>
+  </g>
+  <g id="cover-flip">
+    <use href="#cover-setup"/>
+    <g transform="translate(-95 -93) scale(1.24)">
+      <path fill="#0e1f2b" d="m286 336-5-50 85-8 5 50Z"/>
+      <path fill="#82b7cc" d="m287 334-2-45 75-7 6 43Z"/>
+      <use href="#left-hand" transform="translate(184 305) rotate(-14) scale(.77)"/>
+      <path fill="#0e1f2b" d="m125 306 54-1 29 5 18 32-78 9Z"/>
+      <path fill="#416479" d="m125 311 54-1 22 5 16 24-67 4Z"/>
+    </g>
+  </g>
+  <g id="cover-down">
+    <use href="#cover-setup"/>
+    <g transform="translate(-95 -93) scale(1.24)">
+      <path fill="#0e1f2b" d="m267 339 22-41 95 5-20 46-98-5Z"/>
+      <path fill="#657983" d="m271 337 18-39 94 3-19 42z"/>
+      <path fill="#163040" d="m274 336 17-35 87 2-16 37Z"/>
+      <ellipse cx="356" cy="313" rx="13" ry="7" fill="#10212c" stroke="#b4bec5" stroke-width="1.5"/>
+    </g>
+  </g>
+  <g id="cover">
+    <use href="#cover-down"/>
+    <g transform="translate(-95 -93) scale(1.24)">
+      <use href="#left-hand" transform="translate(200 296) rotate(9) scale(.72)"/>
+      <path fill="#365771" d="M132 301 203 318l20 33-86 8-42-16Z"/>
+    </g>
+  </g>
+  <g id="cover-push">
+    <use href="#cover-down"/>
+    <g transform="translate(-95 -93) scale(1.24)">
+      <use href="#left-hand" transform="translate(205 313) rotate(12) scale(.76)"/>
+      <path fill="#0e1f2b" d="M120 299l102 27 29 45-17 7-115-25Z"/>
+      <path fill="#365771" d="M120 301l99 28 26 40-56-9-83-13Z"/>
+      <path fill="#82b7cc" d="M170 315l49 14 23 37-26-31-17 11 7-16Z"/>
+    </g>
+  </g>
+  <g id="notes-cover">
+    <path fill="none" stroke="#0e1f2b" stroke-width="5" d="m210 147 102 140M558 103 216 119"/>
+    <path fill="none" stroke="#fff" stroke-dasharray="10 8" stroke-width="3" d="m210 147 102 140M558 103 216 119"/>
+    <use href="#move" transform="translate(305 329) rotate(8)"/>
+    <use href="#light" transform="translate(18 35) rotate(33) scale(.62)"/>
+    <use href="#gold" transform="translate(754 70) rotate(158) scale(.6)"/>
+  </g>
+  <g id="handle-setup">
+    <path fill="#81553f" d="M0 0h800v450H0z"/>
+    <path fill="#405669" d="M0 0h424L67 450H0Z"/>
+    <path fill="#d69356" d="M525 0h120l102 450H606Z"/>
+    <path fill="#0e1f2b" d="M0 74 800 71v8H0zm0 182 800-2v7H0zm0 167 800-3v9H0Z"/>
+    <path fill="url(#grain)" opacity=".7" d="M0 0h800v450H0z"/>
+    <path fill="#0e1f2b" d="m0 0 257 0-47 74L0 63Z"/>
+    <path fill="#456173" d="M0 0h243l-37 59L0 48Z"/>
+    <ellipse cx="179" cy="25" rx="28" ry="17" fill="#10212c" stroke="#a2bcc1" stroke-width="3"/>
+  </g>
+  <g id="rolled-cuff">
+    <path fill="#0e1f2b" d="M0 111l53 21 17 39-15 83L0 238Z"/>
+    <path fill="#365771" d="M0 119l49 17 15 36-13 75L0 229Z"/>
+    <path fill="#6e9bae" d="M0 119l49 17 15 36-25-24L0 185Zm0 110 39 2 12 16Z"/>
+    <path fill="#a3d5e8" d="m0 119 47 15 15 27-19-19-43-9Z"/>
+  </g>
+  <g id="waiting-hand">
+    <use href="#right-hand" transform="translate(573 61) rotate(-6) scale(1.8)"/>
+    <path fill="#0e1f2b" d="m712 0 88 18v192l-28-22 2-27-15-64Z"/>
+    <path fill="#8e5437" d="M721 0h79v182l-17-23-17-65Z"/>
+    <path fill="#edac71" d="M721 0h11l33 94Z"/>
+  </g>
+  <g id="handle">
+    <use href="#handle-setup"/>
+    <use href="#umbrella" transform="translate(-34 186) scale(2.25)"/>
+    <use href="#left-hand" transform="translate(-43 57) rotate(18) scale(1.64)"/>
+    <use href="#rolled-cuff"/>
+    <use href="#waiting-hand"/>
+  </g>
+  <g id="handle-start">
+    <use href="#handle-setup"/>
+    <use href="#umbrella" transform="translate(-133 186) scale(2.25)"/>
+    <use href="#left-hand" transform="translate(-142 57) rotate(18) scale(1.64)"/>
+    <use href="#waiting-hand"/>
+  </g>
+  <g id="handle-taken">
+    <use href="#handle-setup"/>
+    <path fill="#0e1f2b" d="m543 164 53-27 90-12 130-60v184l-59-7-71 40-108 1-33-64z"/>
+    <path fill="#a56447" d="m539 181 67-42 79-10 125-42-15 136-102 42-122-16Z"/>
+    <use href="#umbrella" transform="translate(47 186) scale(2.25)"/>
+    <use href="#left-hand" transform="translate(-117 69) rotate(-2) scale(1.64)"/>
+    <use href="#rolled-cuff" x="-36" y="-41"/>
+    <path fill="#0e1f2b" d="m529 173 22-23 49-14 60-6 52 30-31 78-30 13-27-6-1 9-28 3-9-8-6 11-20-1-10-9-5 11-24-2-9-18 17-36z"/>
+    <path fill="#c48157" d="m541 171 30-27 54-4 47-7 38 22-25 78-39 10-19-9-8 15-24 3-12-12-7 15-19-2-11-15-6 16-20 2-6-16z"/>
+    <path fill="#edac71" d="m543 169 26-22 56-7 41-7 28 20-13 60-30 14-14-14-9 20-28 7 1-48-19 42-24 8 6-63-28 61-18 2Z"/>
+    <path fill="#0e1f2b" d="m546 238 25-59 21-17-14 20-23 63ZM585 238l16-56 23-25-17 29-14 58Zm44-6 14-50 17-15-12 20-14 50z"/>
+    <path fill="#ffd48c" d="m543 169 29-26 103-15 47 10 31-14-11 19-29 2-51-11-86 16Z"/>
+    <path fill="#0e1f2b" d="m728 78 72-22v202l-66 22 8-52-21-61Z"/>
+    <path fill="#8e5437" d="m738 92 62-32v130l-34 44-13-68z"/>
+  </g>
+  <g id="notes-handle">
+    <use href="#light" transform="translate(50 27) rotate(33)"/>
+    <use href="#move" transform="translate(262 134) scale(1.45)"/>
+    <use href="#gold" transform="translate(747 25) rotate(146) scale(.81)"/>
+    <path fill="none" stroke="#f1f3f4" stroke-width="3" stroke-dasharray="9 7" d="M484 158q91-66 140 5t-1 126q-70 58-143-7t4-124Z"/>
+  </g>
+</svg>

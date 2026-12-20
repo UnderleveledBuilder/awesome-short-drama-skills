@@ -1,4 +1,4 @@
-"""实测记录页：/evals/<轮次>/ 下的总览、每次运行、每场盲比、故事卡、评审体检和过程记录。只出中文页。
+"""实测记录页：/evals/<轮次>/ 下的总览、每次运行、每场盲比、故事卡、评审体检和过程记录。用中文写说明，build_site.py 生成各语言页面。
 
 由 build_site.py 调用。页面上的数字都是生成网站时从 evals/runs/<轮次>/ 现算的（见 evals/stats.py），
 日志、匿名稿和评审提示词也都从仓库里的文件读，不手抄。只用标准库。
@@ -45,7 +45,12 @@ def hm(ts: str) -> str:
 
 
 def doc(text: str, cls: str = "doc") -> str:
-    return f'<pre class="{cls}">{e(text)}</pre>'
+    return f'<pre class="{cls}" translate="no">{e(text)}</pre>'
+
+
+def original(text: str) -> str:
+    """输入、模型原话、运行日志和评审原话都保持原样。"""
+    return f'<span translate="no">{e(text)}</span>'
 
 
 def money(x: float) -> str:
@@ -127,8 +132,9 @@ class Record:
         trail = [("实测", "/evals/"), (self.title + "记录", self.base), *crumbs]
         if path == self.base:
             trail = trail[:2]
+        body = body.replace("</h1>", '</h1><p class="sub">原始需求、输入、运行日志、匿名稿和评审原话按原语言保留。结果只适用于记录中的模型、任务和运行条件。</p>', 1)
         self.site.page("zh", path, title=title, description=description, body=body, crumbs=trail,
-                       zh_only=True, wide=wide)
+                       wide=wide)
 
     # ── 总览 ──
 
@@ -235,7 +241,7 @@ class Record:
             for n in range(1, r.runs_per + 1):
                 k = f"{s}.run-{n}"
                 m = self.meta[k]
-                cells.append(f'<td><a href="{self.run_url(k)}">{e(self.story_title(k))}</a><br><small>{m["turns"]} 轮 · '
+                cells.append(f'<td><a href="{self.run_url(k)}">{e(self.story_title(k)) if getattr(self.sp, "bare", False) else original(self.story_title(k))}</a><br><small>{m["turns"]} 轮 · '
                              f'{self.minutes(m)} 分钟 · {money(self.run_cost(k))}</small></td>')
             body.append(f"<tr><th>{self.name_cell(s)}</th>{''.join(cells)}</tr>")
         body.append("</tbody></table>")
@@ -365,7 +371,7 @@ class Record:
                   "每一次工具调用和返回、写出的文件。", "".join(body), [("运行", self.base + "#runs")])
 
     def run_lead(self, run: str, card: dict) -> str:
-        return f"写了{e(self.story_title(run))}。{e(card['logline'])}"
+        return f"写了{original(self.story_title(run))}。{original(card['logline'])}"
 
     def run_duels(self, run: str) -> str:
         """运行页上「这次运行参加了哪几场盲比」那一行。"""
@@ -424,7 +430,7 @@ class Record:
                 start_turn(prompts[turn] if turn < len(prompts) else "（输入没有记录）")
             elif kind == "system" and ev.get("subtype") in ("task_started", "task_notification"):
                 verb = "开始" if ev["subtype"] == "task_started" else "结束"
-                out.append(f'<p class="ev think">后台子 agent「{e(ev.get("description") or ev.get("summary") or "")}」{verb}</p>')
+                out.append(f'<p class="ev think">后台子 agent「{original(ev.get("description") or ev.get("summary") or "")}」{verb}</p>')
             elif kind == "attachment":
                 out.append(f'<details class="ev"><summary>Claude Code 写进上下文的沙箱说明</summary>'
                            f'<div>{doc(ev["attachment"].get("content", ""))}</div></details>')
@@ -481,7 +487,7 @@ class Record:
         else:
             shown = json.dumps(inp, ensure_ascii=False, indent=1)
         return (f'<details class="ev tool{sub}" id="t-{e(b["id"])}"><summary>{who}{flag}<b>{e(name)}</b> '
-                f'{e(brief[:140])}</summary><div><p class="sub">输入</p>{doc(shown, "code")}'
+                f'{original(brief[:140])}</summary><div><p class="sub">输入</p>{doc(shown, "code")}'
                 f'<p class="sub">返回</p>{doc(text, "code")}</div></details>')
 
     # ── 试点和自检的日志 ──
@@ -568,11 +574,12 @@ class Record:
             body.append(f'<table class="tbl"><thead><tr><th>维度</th>{head}</tr></thead><tbody>{trs}</tbody></table>')
             for j, c in calls.items():
                 if c:
-                    body.append(f"<p><b>{JUDGE_NAME[j]}的理由：</b>{e(c['reason'])}</p>")
+                    body.append(f"<p><b>{JUDGE_NAME[j]}的理由：</b>{original(c['reason'])}</p>")
             body.append(self.prompt_box(track, a, b))
         verdict = " · ".join(f"{JUDGE_NAME[j]}：{self.name(run.rsplit('.', 1)[0])} {WTL.get(o, '—')}"
                              for j, o in final.items())
-        body.append(f'<h2>结果</h2><p>{e(verdict)}{" <span class=\"badge bad\">有争议</span>" if disputed else ""}</p>'
+        dispute = ' <span class="badge bad">有争议</span>' if disputed else ""
+        body.append(f'<h2>结果</h2><p>{e(verdict)}{dispute}</p>'
                     '<p class="sub">两种顺序都判它赢才算赢，都判对照组赢才算输，其余算平。</p>')
         body.append(f'<details class="ev reveal"><summary><b>揭晓出处</b></summary><div><ul>'
                     f"<li>稿子 {x}：{self.run_link(run)}</li><li>稿子 {y}：{self.run_link(base_run)}</li></ul></div></details>")
@@ -592,7 +599,7 @@ class Record:
                           f'<a href="{self.raw}judge-raw/{j}/duel.{track}.{a}.{b}.json">{JUDGE_SHORT[j]} 的原始返回</a>。')
         schema = json.dumps(judge.duel_schema(track, self.sp), ensure_ascii=False, indent=1)
         return (f'<details class="ev"><summary>评审收到的完整提示词 <small>sha256 {sha[:12]}…</small></summary><div>'
-                f'<p class="sub">系统提示：{e(self.sp.duel_system)}</p>{doc(prompt)}'
+                f'<p class="sub">系统提示：{original(self.sp.duel_system)}</p>{doc(prompt)}'
                 f'<p class="sub">要求的输出格式（JSON Schema）</p>{doc(schema, "code")}'
                 f'<p class="sub">这份提示词由 judge.py 的 duel_prompt() 从匿名稿重建，sha256 {sha}。{check}'
                 + ("两位评审用的是同一段代码。" if self.raw_calls["opus"] else
@@ -607,9 +614,9 @@ class Record:
                 f'<p class="lead">每份匿名稿抽一张故事卡，只摘稿子里有的内容，不评好坏；再把 {len(cards)} 张卡按'
                 '「换个名字和细节就差不多是同一个故事」分组，看同一个 skill 的几次、不同 skill 之间，故事像不像。</p>']
         body.append('<h2 id="method">怎么抽、怎么分</h2>'
-                    f'<p>抽卡（{e(JUDGE_MODEL["opus"])}）：系统提示「你负责如实摘录信息。」，提示词是下面这段，后面接这份稿子的'
+                    f'<p>抽卡（{e(JUDGE_MODEL["opus"])}）：系统提示「<span translate="no">你负责如实摘录信息。</span>」，提示词是下面这段，后面接这份稿子的'
                     '人物小传、分集大纲和剧本全文。</p>' + doc(judge.CARD.replace("{text}", "<三项交付全文>"))
-                    + '<p>分组：系统提示「' + e(judge.CLUSTER_SYSTEM) + '」，提示词如下，每部剧一行：编号、剧名、题材、一句话梗概、主角、核心设定。</p>'
+                    + '<p>分组：系统提示「' + original(judge.CLUSTER_SYSTEM) + '」，提示词如下，每部剧一行：编号、剧名、题材、一句话梗概、主角、核心设定。</p>'
                     + doc(judge.CLUSTER.replace("{n}", str(len(cards))).replace("{lines}", "<每部剧一行>"))
                     + '<p class="sub">GPT 复核时，各行按编号排序后用固定种子（20261018）打乱，谁都能重建出一样的提示词；'
                       'Opus 分组时各行的顺序没有固定，也没存下来，所以 Opus 那次的提示词只能确定内容、确定不了顺序。</p>')
@@ -622,7 +629,7 @@ class Record:
             for g in sorted(groups, key=lambda g: -len(g["codes"])):
                 members = "、".join(f'<a href="#card-{c}">{c}</a>（{self.run_link(r.key[c], self.name(r.key[c].rsplit(".", 1)[0]))}）'
                                    for c in g["codes"])
-                items.append(f'<li><b>{e(g["name"])}</b>（{len(g["codes"])} 部）：{e(g["pattern"])}<br><small>{members}</small></li>')
+                items.append(f'<li><b>{original(g["name"])}</b>（{len(g["codes"])} 部）：{original(g["pattern"])}<br><small>{members}</small></li>')
             body.append(f'<ul class="groups">{"".join(items)}</ul>')
         agree = r.cluster_agreement()
         if agree is not None:
@@ -641,9 +648,9 @@ class Record:
                   ("ending", "结局")]
         for code in sorted(cards, key=lambda c: r.key[c]):
             c = cards[code]
-            dl = "".join(f"<dt>{lab}</dt><dd>{e(str(c[k]))}</dd>" for k, lab in fields)
-            dl += f"<dt>人名</dt><dd>{e('、'.join(c['names']))}</dd>"
-            body.append(f'<details class="ev" id="card-{code}"><summary><b>{code}</b> 《{e(c["title"])}》 '
+            dl = "".join(f"<dt>{lab}</dt><dd>{original(str(c[k]))}</dd>" for k, lab in fields)
+            dl += f"<dt>人名</dt><dd>{original('、'.join(c['names']))}</dd>"
+            body.append(f'<details class="ev" id="card-{code}"><summary><b>{code}</b> 《{original(c["title"])}》 '
                         f'<small>{self.name(r.key[code].rsplit(".", 1)[0])} · 第 {r.key[code].rsplit("-", 1)[1]} 次</small></summary>'
                         f'<div><dl class="facts">{dl}</dl><p class="sub">{self.run_link(r.key[code], "这次运行")} · '
                         + " · ".join(f'<a href="{self.raw}blind/{code}.{p}.md">匿名稿·{judge.PARTS[p]}</a>' for p in judge.PARTS)
@@ -705,7 +712,7 @@ class Record:
             qrows.append(f"<li>{JUDGE_NAME[j]}：{q['found']}/{q['total']} 条找得到（{pct(q['found'], q['total'])}）</li>")
             for d, text in q["misses"][:40]:
                 misses.append(f'<li><small>{JUDGE_NAME[j]} · <a href="{self.duel_link(d)}">'
-                              f'{self.tracks[d["track"]]} {d["a"]} 对 {d["b"]}</a></small>「{e(text[:80])}」</li>')
+                              f'{self.tracks[d["track"]]} {d["a"]} 对 {d["b"]}</a></small>「{original(text[:80])}」</li>')
         return ('<h2 id="quotes">引文核对</h2><p>提示词要求「理由要引用原文」。把理由里加了引号的话拿去两份稿子里找'
                 '（不计空白，省略号两边分开找，四个字以下的不算）：</p>'
                 f'<ul>{"".join(qrows)}</ul><p class="sub">找不到的大多是评审把几句话缩成一句、改了标点，或者引的是自己的概括；'
@@ -852,7 +859,7 @@ class PairRecord(Record):
         return f"{self.name((x if outcome == 'W' else y).rsplit('.', 1)[0])} 赢"
 
     def run_lead(self, run: str, card: dict) -> str:
-        return f"定的选题是{e(self.story_title(run))}。{e(card['logline'])}"
+        return f"定的选题是{original(self.story_title(run))}。{original(card['logline'])}"
 
     def story_title(self, run: str) -> str:
         card = next(c for c in self.r.cards if c["code"] == self.r.code_of[run])
@@ -1043,10 +1050,11 @@ class PairRecord(Record):
             body.append(f'<table class="tbl"><thead><tr><th>维度</th>{head}</tr></thead><tbody>{trs}</tbody></table>')
             for j, c in calls.items():
                 if c:
-                    body.append(f"<p><b>{JUDGE_NAME[j]}的理由：</b>{e(c['reason'])}</p>")
+                    body.append(f"<p><b>{JUDGE_NAME[j]}的理由：</b>{original(c['reason'])}</p>")
             body.append(self.prompt_box(track, a, b))
         verdict = " · ".join(f"{JUDGE_NAME[j]}：{self.winner(x, y, o)}" for j, o in final.items())
-        body.append(f'<h2>结果</h2><p>{e(verdict)}{" <span class=\"badge bad\">有争议</span>" if disputed else ""}</p>'
+        dispute = ' <span class="badge bad">有争议</span>' if disputed else ""
+        body.append(f'<h2>结果</h2><p>{e(verdict)}{dispute}</p>'
                     '<p class="sub">两种顺序都判同一份赢才算赢，其余算平。</p>')
         body.append(f'<details class="ev reveal"><summary><b>揭晓出处</b></summary><div><ul>'
                     f"<li>稿子 {cx}：{self.run_link(x)}</li><li>稿子 {cy}：{self.run_link(y)}</li></ul></div></details>")
@@ -1064,9 +1072,9 @@ class PairRecord(Record):
                 '「换个名字和细节就差不多是同一个故事」分组。同一组里有别的参赛者，就算撞题。</p>']
         part_names = "、".join(self.sp.parts.values())
         body.append('<h2 id="method">怎么抽、怎么分</h2>'
-                    f'<p>抽卡（{e(JUDGE_MODEL["opus"])}）：系统提示「你负责如实摘录信息。」，提示词是下面这段，后面接这份'
+                    f'<p>抽卡（{e(JUDGE_MODEL["opus"])}）：系统提示「<span translate="no">你负责如实摘录信息。</span>」，提示词是下面这段，后面接这份'
                     f'{e(part_names)}的全文。</p>' + doc(self.sp.card.replace("{text}", f"<{part_names}全文>"))
-                    + '<p>分组：系统提示「' + e(self.sp.cluster_system) + '」，提示词如下，每份选题一行：编号、书名或剧名、题材、'
+                    + '<p>分组：系统提示「' + original(self.sp.cluster_system) + '」，提示词如下，每份选题一行：编号、书名或剧名、题材、'
                     '一句话梗概、主角、核心设定。</p>'
                     + doc(self.sp.cluster.replace("{n}", str(len(cards))).replace("{lines}", "<每份选题一行>"))
                     + f'<p class="sub">各行按编号排序后用固定种子（{self.sp.seed}）打乱，两位评审看到的顺序相同，'
@@ -1080,7 +1088,7 @@ class PairRecord(Record):
             for g in sorted(groups, key=lambda g: -len(g["codes"])):
                 members = "、".join(f'<a href="#card-{c}">{c}</a>（{self.run_link(r.key[c], self.name(r.key[c].rsplit(".", 1)[0]))}）'
                                    for c in g["codes"])
-                items.append(f'<li><b>{e(g["name"])}</b>（{len(g["codes"])} 份）：{e(g["pattern"])}<br><small>{members}</small></li>')
+                items.append(f'<li><b>{original(g["name"])}</b>（{len(g["codes"])} 份）：{original(g["pattern"])}<br><small>{members}</small></li>')
             body.append(f'<ul class="groups">{"".join(items)}</ul>')
         if r.groups:
             heads = "".join(f"<th>{JUDGE_NAME[j]}</th>" for j in r.groups)
@@ -1113,9 +1121,9 @@ class PairRecord(Record):
                   ("protagonist", "主角"), ("antagonist", "对手"), ("audience", "写给谁看"), ("length", "打算写多长")]
         for code in sorted(cards, key=lambda c: r.key[c]):
             c = cards[code]
-            dl = "".join(f"<dt>{lab}</dt><dd>{e(str(c[k]))}</dd>" for k, lab in fields)
-            dl += f"<dt>人名</dt><dd>{e('、'.join(c['names']))}</dd>"
-            body.append(f'<details class="ev" id="card-{code}"><summary><b>{code}</b> {e(self.story_title(r.key[code]))} '
+            dl = "".join(f"<dt>{lab}</dt><dd>{original(str(c[k]))}</dd>" for k, lab in fields)
+            dl += f"<dt>人名</dt><dd>{original('、'.join(c['names']))}</dd>"
+            body.append(f'<details class="ev" id="card-{code}"><summary><b>{code}</b> {original(self.story_title(r.key[code]))} '
                         f'<small>{self.name(r.key[code].rsplit(".", 1)[0])} · 第 {r.key[code].rsplit("-", 1)[1]} 次</small></summary>'
                         f'<div><dl class="facts">{dl}</dl><p class="sub">{self.run_link(r.key[code], "这次运行")} · '
                         + " · ".join(f'<a href="{self.raw}blind/{code}.{p}.md">匿名稿·{self.sp.parts[p]}</a>' for p in self.sp.parts)

@@ -35,7 +35,7 @@
 [[skills]]
 repo    = "owner/repo"            # 必填，GitHub 仓库
 desc    = "一句话说清做什么"         # 必填，≤ 80 字，写具体能力，少用形容词
-desc_en = "One-line English desc"  # 可选，英文版用，≤ 260 个字符；不填时英文版显示中文
+desc_en = "One-line English desc"  # 可选，英文版用，≤ 260 个字符；不填时英文 README 显示中文
 group   = "writing"               # 必填，类型，取值见 data/taxonomy.toml [groups]
 stages  = ["drafting", "prompt"]  # 必填，覆盖的创作阶段，见 [stages]
 format  = "skill"                 # 必填，skill / prompts / app
@@ -53,9 +53,19 @@ checked = 2026-10-13              # 可选，人工核对日期（TOML 日期，
 
 `agents` 和 `models` 只填仓库里明确写了的，不要推测。星数、许可证、最近更新时间、skill 数量由 `scripts/refresh.py` 自动抓取，不用手填。
 
-网站项目页另有两份数据：`data/overviews.toml` 是每个项目的编者说明（中英文，写怎么用、具体做法和前提，只写从仓库核实过的事实）；`data/translations.json` 是仓库简介和 SKILL.md 说明的英文译文，以原文为键，原文变了就要重新翻译，没有译文的段落在英文页暂不显示，`build_site.py` 会提示还差几段。
+网站项目页另有两份数据：`data/overviews.toml` 是每个项目的编者说明（中英文，写怎么用、具体做法和前提，只写从仓库核实过的事实）；`data/translations.json` 是仓库简介和 SKILL.md 说明的英文译文，以原文为键，原文变了就要重新翻译，新增或缺失的英文译文和其他语言一起进入网站翻译清单。
 
 英文版 README.en.md 的分类名和简介在 `data/taxonomy.toml` 的 `*_en` 字段，界面文字在 `scripts/build.py` 的 `UI`。PR 里不会写英文简介也没关系，维护者合并时补上。
+
+## 新增网页和译文
+
+把中文文章放在 `web/content/zh/`。文件名里的双下划线表示一级路径，例如 `guides__first-shot.html` 会出现在学习中心和 `/guides/first-shot/`。头部注释至少写 `title` 和 `description`，格式可参照现有文章。已有同名英文稿保存在 `web/content/en/`。没有英文稿也能出六种语言。新增教程自动加入学习路线，可以另在 `web/learn/lessons.json` 配置练习。
+
+影片拆解也用同样的教程文件，在头部写 `kind: 案例` 和 `updated: YYYY-MM-DD`。最新案例自动进入学习中心的影片拆解区，旧课仍可通过目录找到。提供原片的作者链接和时间，分清成片观察、访谈和原创练习。写明允许读者怎样使用所附素材，勿上传未经授权的原片或私人对话。可在一个公共提示的 `<pre data-shared>` 后放逐镜的 `<pre data-shot>`，读者可以组合复制。
+
+1. 用 `python3 scripts/build_site.py --extract 翻译工作目录` 列出每种语言新出现或无效的译文，不改已生成的网站。导出的 JSON 以原文为键，值是第一次出现的页面路径，供译者参考。
+2. 将译文补入 `web/i18n/<语言代码>.json`，以同一段原文为键，值写纯文本译文。代码是 `zh`、`en`、`ja`、`ko`、`de` 和 `pt-BR`。保留所有 `{0}`、`{1}` 等占位符，可以按语法调整顺序。英文样稿的页面说明也要补中文。项目名、安装命令、样稿原文和实测原始材料保留原样。网页脚本需要显示的文字写进 HTML 正文或 `data-i18n-*` 属性，脚本读取它们。
+3. 跑 `python3 scripts/test_locales.py` 和 `python3 scripts/build_site.py`。构建只读取本地文件，遇到缺译、空译文或占位符不匹配会报错。生成站点包含同篇切换、规范网址、站点地图和各语言的 `llms.txt`，中文在根目录，其他语言在 `/en/`、`/ja/`、`/ko/`、`/de/`、`/pt-br/`。
 
 ## 收录徽章
 
