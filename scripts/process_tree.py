@@ -45,7 +45,7 @@ PROCESS = (
         ("需要哪些人物和场景参考图？", FILM, "assets", "reference"),
         ("换个镜头，怎样让人看起来还是同一个？", FILM, "identity", "identity"),
         ("同一个房间，换个角度怎么保持一致？", FILM, "location", "location"),
-        ("两个人坐哪边，镜头摆在哪儿？", FILM, "blocking", "blocking"),
+        ("两个人坐哪边，镜头摆在哪儿？", FILM, "layout", "blocking"),
         ("Seedance 拦了人脸参考图，怎么查原因？", "seedance-face-rules-tested", 4, "face"),
     )),
     ("生成视频", "五段能剪到一起的素材", (
@@ -53,19 +53,21 @@ PROCESS = (
         ("不同模型怎么用？按素材和镜头选", "image-to-video", "choose", "motion"),
         *((f"{label} · {goal}", f"{slug}-image-to-video",
            "compare" if slug == "grok" else "start", slug) for slug, label, goal, _ in MODELS),
-        ("图生视频怎么写动作提示词？", FILM, "motion", "motion"),
+        ("图生视频怎么写动作提示词？", FILM, "beat", "motion"),
         ("五个镜头分别用什么提示词？", FILM, "generate", "generate"),
         ("人物一动就换脸、画面发糊，先查哪里？", FILM, "quality-check", "quality"),
         ("表情僵硬，怎么让眼神先动？", FILM, "performance", "performance"),
         ("连续切镜后，道具和人物为什么错位？", "seedance-multi-shot-tested", 4, "blocking"),
     )),
     ("剪画面和声音", "一段声画接得上的戏", (
-        ("“我没选上”的尾音怎么留到下一镜？", FILM, "editing", "editing"),
+        ("下载五段原片，跟着剪《雨夜排练厅》", FILM, "rushes", "editing"),
+        ("“我没选上”的尾音怎么留到下一镜？", FILM, "sound", "editing"),
         ("人声听不清，雨声断了怎么接？", FILM, "mix", "editing"),
         ("剪掉一个反应镜头，会少看见什么？", FILM, "shot-lab", "editing"),
     )),
     ("调色和导出", "一部 15 秒的完整短片", (
         ("短片怎么导出，交片前怎么检查？", FILM, "delivery", "delivery"),
+        ("看 15 秒成片《雨夜排练厅》", FILM, "film", "delivery"),
         ("不同镜头的颜色怎么统一？", FILM, "grade", "grade"),
         ("交片用什么分辨率和帧率？", FILM, "export", "delivery"),
     )),
@@ -73,7 +75,7 @@ PROCESS = (
 
 REFERENCE = (
     ("影片拆解", "弗曳哥的原片与教学", (
-        ("为什么她看起来并不刻薄？", "character-design", "foyege", "foyege"),
+        ("弗曳哥的马尔芙为什么让人想追？", "character-design", "foyege", "foyege"),
         ("弗曳哥演示时，哪些设置能看清？", FILM, "watch", "film"),
         ("雪地戏为什么要转两次焦？", FILM, "snow", "film"),
         ("舞会预告最后一只手留下什么悬念？", FILM, "ball", "film"),

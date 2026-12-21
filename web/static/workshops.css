@@ -51,3 +51,28 @@
   .take-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
   .take-actions .btn { white-space: normal; height: auto; }
 }
+
+.rehearsal video, .rushes img, .take-choice img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-control);
+  margin: 0 0 var(--s-2);
+}
+.rehearsal video { background: var(--ink); }
+.rehearsal figcaption, .rushes article, .take-choice { overflow-wrap: anywhere; }
+.rushes article, .take-choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--s-4);
+  align-items: start;
+  padding-block: var(--s-4);
+  border-top: 1px solid var(--line);
+}
+.take-choice { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.prose .rushes h4 { margin: 0 0 var(--s-1); font-size: var(--fs-16); }
+.prose .rushes p { margin: var(--s-2) 0 0; font-size: var(--fs-14); }
+@media (max-width: 650px) {
+  .rushes article { grid-template-columns: minmax(0,1fr); gap: var(--s-1); }
+}

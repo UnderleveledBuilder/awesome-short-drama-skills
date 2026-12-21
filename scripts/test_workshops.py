@@ -20,6 +20,11 @@ class Workshops(unittest.TestCase):
                 if slug not in (workshops.HUB, workshops.CAST):
                     self.assertIn('id="start"', raw)
                     self.assertIn('id="prompt"', raw)
+                    self.assertIn('id="shoot"', raw)
+                    shooting = raw.split('id="shoot"')[1]
+                    self.assertIn('href="/static/rehearsal-3.png"', shooting)
+                    self.assertIn('href="/guides/foyege-ai-film/#rushes"', shooting)
+                    self.assertIn('<pre data-render', shooting)
                     self.assertIn("<!-- frame-kit -->", raw)
                     prompt = re.search(r"<pre data-render[^>]*>(.+?)</pre>", raw, re.S)[1]
                     self.assertNotIn(prompt, prompts)
@@ -37,7 +42,17 @@ class Workshops(unittest.TestCase):
         self.assertIn(learning.guide_url(workshops.CAST, "audition"), course)
         for key, *_ in workshops.MODELS:
             self.assertIn(learning.guide_url(f"{key}-image-to-video"), course)
-        self.assertEqual(course.count("<video "), 2)
+        self.assertEqual(course.count("<video "), 3)
+        self.assertEqual(workshops.takes().count("<video "), 2)
+        self.assertIn('id="film"', course)
+        self.assertIn('id="rushes"', course)
+        self.assertIn('src="/static/rehearsal.mp4"', course)
+        self.assertEqual(course.count('<track kind="subtitles"'), 5)
+        for i in range(1, 6):
+            for ext in ("txt", "png", "mp4"):
+                file = f"/static/rehearsal-{i}.{ext}"
+                self.assertIn(f'href="{file}" download', course)
+                self.assertTrue((learning.WEB / file[1:]).is_file())
         for video in ("drummer-pair.mp4", "drummer-start.mp4"):
             file = learning.WEB / "static" / video
             self.assertEqual(file.read_bytes()[4:8], b"ftyp")

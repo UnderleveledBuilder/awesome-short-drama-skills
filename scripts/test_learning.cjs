@@ -291,3 +291,33 @@ test("two genuine motion samples play, stop on matching timestamps and pause on 
   assert.ok(await p.locator(".take-lab video").evaluateAll(vs => vs.every(v => v.paused)));
   assert.equal(await p.locator(".film-step:visible").count(), 1);
 });
+
+test("each locale connects the correct reaction frame to the cut and source footage", async (t) => {
+  const p = await open(t);
+  for (const [lang] of locales) {
+    const base = prefix(lang) + "/guides/";
+    await p.goto(base + "seedance-image-to-video/#start");
+    await p.locator('.learn-heading a[href="#shoot"]').click();
+    await p.locator('#shoot:visible').waitFor();
+    const frame = p.locator(".take-choice a").last();
+    assert.match(await frame.getAttribute("href"), /rehearsal-3\.png/);
+    await p.locator('.prose a[href$="/foyege-ai-film/#rushes"]').last().click();
+    await p.locator("#rushes:visible").waitFor();
+    assert.equal(await p.locator(".rushes article").count(), 5);
+    assert.equal(await p.locator(".rushes [download]").count(), 15);
+    await p.locator('.learn-heading a[href="#film"]').click();
+    const film = p.locator(".rehearsal video");
+    await film.waitFor();
+    await film.evaluate(async v => {v.muted = true; await v.play();});
+    await p.waitForFunction(() => document.querySelector(".rehearsal video").currentTime > 0);
+    assert.equal(await film.evaluate(v => v.duration), 15);
+    if (lang !== "zh") {
+      await p.waitForFunction(() => [...document.querySelector(".rehearsal video").textTracks]
+        .some(t => t.language === document.documentElement.lang && t.mode === "showing" && t.cues?.length === 2));
+    }
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await p.locator('.learn-heading a[href="#motion"]').click();
+    await p.locator("#motion:visible").waitFor();
+    assert.ok(await film.evaluate(v => v.paused));
+  }
+});
