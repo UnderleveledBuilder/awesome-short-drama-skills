@@ -138,64 +138,62 @@ class FilmLessons(unittest.TestCase):
         for slug in routes["cases"]:
             self.assertIn(lesson.guide_url(slug), home)
         slug = lesson.FIRST_FILM
-        self.assertTrue(all(guides[slug][k] for k in ("goal", "example")))
-        self.assertFalse({"exercise", "check"} & guides[slug].keys())
+        self.assertTrue(guides[slug]["goal"])
+        self.assertFalse({"exercise", "check", "example"} & guides[slug].keys())
         text = (site.WEB / "content" / "zh" / f"guides__{slug}.html").read_text(encoding="utf-8")
-        self.assertIn("\n△", guides[slug]["example"])  # Even a short script opens as a draft.
-        assets = re.findall(r'<a href="(/static/rain-[a-z]+[.]png)" download>', text)
-        self.assertEqual(len(set(assets)), 4)
-        for asset in assets:
-            image = (site.WEB / asset[1:]).read_bytes()
-            self.assertTrue(image.startswith(b"\x89PNG"))
-            self.assertEqual([int.from_bytes(image[i:i + 4], "big") for i in (16, 20)], [1600, 900])
-        self.assertEqual(text.count("<!-- shot-lab -->"), 1)
-        ids = re.findall(r'\bid="([^"]+)"', text + lesson.shot_lab())
+        ids = re.findall(r'\bid="([^"]+)"', text)
         self.assertEqual(len(ids), len(set(ids)))
-        for anchor in ("watch", "snow", "reframe", "ball", "first-take", "reaction"):
+        for anchor in ("watch", "snow", "reframe", "ball", "first-take", "reaction", "shot-lab", "film"):
             self.assertIn(anchor, ids)
-        self.assertIn('href="/static/blocking.svg" download', text)
-        self.assertTrue((site.WEB / "static" / "blocking.svg").is_file())
-        # Each demonstration now opens the matching part of the lesson on-site.
-        demonstrations = text.split('id="watch"', 1)[1].split('</p>', 1)[0]
-        self.assertEqual(set(re.findall(r'href="#([^"]+)"', demonstrations)),
-                         {"skin", "opening", "layout", "performance", "sound"})
-        opening = text.split('id="opening"', 1)[1].split('</h2>', 1)[0]
-        for marker in ("BV1Re8q6zEqQ", "00:05", "00:18", "00:23", "00:38", "00:43"):
-            self.assertIn(marker, opening)
+        for source in ("BV1Re8q6zEqQ/?t=23", "BV1jLug6LEgp/?t=17", "BV1Tnum6qEB5/?t=202",
+                       "m7EcEne_d8Y&amp;t=118s", "m7EcEne_d8Y&amp;t=265s", "BV1kZHK6VEgZ/?t=100"):
+            self.assertIn(source, text)
         for moment in (173, 184, 228, 290):
             self.assertIn(f"NZog-5vbTTA&amp;t={moment}s", text)
         for control in ("自然融合", "氛围强化", "自然肤质", "颗粒质感", "标准清晰"):
             self.assertIn(control, text)
-        for name in ("drummer-night", "drummer-flat"):
-            png = (site.WEB / f"static/{name}.png").read_bytes()
-            self.assertTrue(png.startswith(b"\x89PNG"))
-            self.assertEqual([int.from_bytes(png[i:i + 4], "big") for i in (16, 20)], [1672, 941])
-        self.assertTrue((site.WEB / "static/drummer-night.txt").read_text().strip())
-        steps, branches = lesson.film_steps(text.split("-->", 1)[1].replace("<!-- shot-lab -->", lesson.shot_lab()))
+        steps, branches = lesson.film_steps(text.split("-->", 1)[1])
         chapters = ["story", "practice", "blocking", "texture", "assets", "generate", "editing", "delivery", "analysis"]
         self.assertEqual(re.findall(r'data-chapter="(.*?)"', steps), chapters)
         self.assertEqual(re.findall(r'data-step-id="(.*?)"', branches), chapters)
         for leaf in re.findall(r'href="#([^"]+)"', branches):
             self.assertEqual(steps.count(f'id="{leaf}"'), 1)
-        self.assertEqual(text.count("<pre data-render"), 2)
+        self.assertEqual(text.count("<pre data-render"), 3)
         parts = lesson.excerpts(text, slug)
-        combined = re.findall(r'data-copy="(excerpt-\d+) (excerpt-\d+)"', parts)
-        self.assertEqual(len(combined), len(lesson.SHOTS))
-        self.assertEqual(len({shot for _, shot in combined}), len(lesson.SHOTS))
-        for shared, shot in combined:
-            self.assertIn(f'id="{shared}"><pre data-shared', parts)
-            self.assertIn(f'id="{shot}"><pre data-shot', parts)
+        for target in range(1, 7):
+            self.assertIn(f'data-copy="excerpt-{target}"', parts)
+        self.assertEqual(len(re.findall("<pre[^>]*>[^<]*【", text)), 6)
 
-    def test_timeline_also_reads_without_javascript(self):
-        lab = site.learning.shot_lab()
-        durations = [int(x) for x in re.findall(r'<figure id="shot-\d+" data-seconds="(\d+)">', lab)]
-        self.assertEqual(durations, [3, 2, 4, 3, 3])
-        self.assertEqual(sum(durations), 15)
-        self.assertEqual(sum(durations) - durations[2], 11)
-        for n in range(1, len(durations) + 1):
-            self.assertEqual(lab.count(f'aria-controls="shot-{n}"'), 1)
-            self.assertEqual(lab.count(f'id="shot-{n}"'), 1)
-        self.assertNotIn("<!-- shot-lab -->", lab)
+    def test_lesson_examples_have_sources_and_never_embed_in_house_samples(self):
+        banned = r"雨夜排练厅|巡演名额|鼓手|门后的第三声|drummer-|rehearsal|sample/storyboard|/static/rain-"
+        guides, _ = site.learning.contents()
+        for slug, meta in guides.items():
+            text = (site.WEB / "content" / "zh" / f"guides__{slug}.html").read_text()
+            self.assertTrue(meta["references"], slug)
+            self.assertNotRegex(text + json.dumps(meta, ensure_ascii=False), banned)
+            if meta.get("example"):
+                block = site.learning.example_block(meta)
+                self.assertIn('href="#sources"', block)
+                self.assertNotRegex(block, "data-copy|learn-edit")
+        for slug in ("foyege-ai-film", "character-design"):
+            refs = guides[slug]["references"]
+            self.assertTrue(all(r.get("url", "").startswith("https://") for r in refs))
+            self.assertTrue(any("BV1bKnw6zEsV" in r["url"] for r in refs))
+
+    def test_original_clips_are_reachable_without_javascript(self):
+        from creator_watch import CHAPTERS, entry
+        stamps = [173, 184, 228, 290, 105, 118, 265, 100]
+        self.assertEqual([row[3] for row in CHAPTERS], stamps)
+        self.assertEqual(len(set(r[0] for r in CHAPTERS)), len(stamps))
+        for row in CHAPTERS:
+            key, vid, bili, start, _, _, anchor = row
+            html = entry(row)
+            self.assertIn(f'id="{key}"', html)
+            self.assertIn(f'href="https://www.youtube.com/watch?v={vid}&amp;t={start}s"', html)
+            if bili:
+                self.assertIn(f'https://www.bilibili.com/video/{bili}/?t={start}', html)
+            self.assertIn(f'href="/guides/foyege-ai-film/#{anchor}"', html)
+            self.assertNotIn("download", html)
 
 
 if __name__ == "__main__":

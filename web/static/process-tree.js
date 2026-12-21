@@ -47,7 +47,7 @@
     "/shot-duration/": "时长计算器|镜头时长|shot duration calculator|timecode|尺計算|컷 길이 계산기|Zeitrechner|calculadora de duração",
     "/character-continuity/": "角色一致性|接戏|穿帮|character continuity checklist|つながり|연속성|Anschlussfehler|continuidade",
     "/video-models/": "模型对比|模型比较|视频模型对比|model comparison|compare models|モデル比較|모델 비교|Modellvergleich|comparar modelos",
-    "/rehearsal/": "对比|同步试片|首尾帧对比|样片|成片|切点|comparison|compare clips|footage|比較|비교|Vergleich|comparação|Grok",
+    "/foyege/": "原片|本人教学|转焦|对比|comparison|Foyege|focus|Mise au point|フォーカス|초점|Schärfe|foco",
     "/vertical-drama-script/": "剧本模板|分镜模板|下载|script template|shot list|台本例|대본|Drehbuchvorlage|modelo de roteiro",
   };
   const normalize = value => value.normalize("NFKC").toLowerCase().normalize("NFD")

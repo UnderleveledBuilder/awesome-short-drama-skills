@@ -1,10 +1,9 @@
-"""Stable links between the lessons, downloads, tools and original film."""
+"""Stable links between the lessons, downloads, tools and creator videos."""
 from html import escape
-import re
 
 import creator_tools
 
-WATCH = "/watch/rehearsal/"
+WATCH = "/watch/foyege/"
 TEMPLATE = "/templates/vertical-drama-script/"
 HUB = "/tools/"
 COST = HUB + "production-cost/"
@@ -17,10 +16,10 @@ LABELS = {
     TIME: "计算每镜时长",
     MODELS: "筛选视频模型",
     CAST: "检查角色接戏",
-    TEMPLATE: "下载一集剧本和分镜模板",
-    WATCH: "看成片和五镜原片",
-    WATCH + "#compare": "对比首帧和首尾帧试片",
-    WATCH + "#skin": "对照窗光与磨皮",
+    TEMPLATE: "下载空白剧本和分镜表",
+    WATCH: "看弗曳哥本人教学与原片",
+    WATCH + "#compare": "对照第三集的两次转焦",
+    WATCH + "#skin": "看弗曳哥演示写实皮肤",
 }
 LESSONS = {
     "write-script-with-ai": (TEMPLATE, TIME),
@@ -58,20 +57,20 @@ def page(site):
       {site.h1("zh", title)}
       <p class="lead">直接在浏览器里操作。无需注册，输入的内容留在本页。</p>
       <ol>{rows}</ol>
-      <section><h2>从现成素材开始</h2>
+      <section><h2>原片与模板</h2>
         <a class="creator-demo" href="{WATCH}">
-          <img src="/static/rehearsal-1.png" alt="雨夜排练厅的第一镜" width="1672" height="941">
-          <div><strong>看 15 秒成片，拆出五个镜头</strong><p>原片、首帧、生成指令和剪辑时间表</p></div>
+          <span class="creator-paper" aria-hidden="true">02:53<br>04:50</span>
+          <div><strong>看弗曳哥本人教学与原片</strong><p>看写实皮肤、五秒转脸和第三集的两次转焦</p></div>
         </a>
         <a class="creator-demo" href="{TEMPLATE}">
           <span class="creator-paper" aria-hidden="true">1–1<br>△<br>1–2<br>△</span>
-          <div><strong>下载一集 60 秒竖屏剧本</strong><p>一集完整范例、12 镜分镜表和两份空白模板</p></div>
+          <div><strong>下载空白剧本和分镜表</strong><p>对照弗曳哥第三集的两次转焦，下载剧本 TXT 和分镜 CSV</p></div>
         </a>
       </section>
       <a href="/guides/#process-tree">按制作步骤查教程 →</a>
     </div>"""
     site.page("zh", HUB, title="免费短剧制作工具：成本、分镜时长、选模型和角色接戏",
-              description="估算 AI 短剧制作成本，编排镜头秒数，比较七种视频模型，核对前后镜头中的服装与道具。附完整剧本和可下载表格。",
+              description="估算 AI 短剧制作成本，编排镜头秒数，比较七种视频模型，核对前后镜头中的服装与道具。附原片时间点和可下载的空白表格。",
               body=body, crumbs=[("学习中心", "/guides/"), (title, HUB)], lastmod="2026-12-21",
               jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage", "name": title,
                        "url": site_url(), "inLanguage": "zh-CN"}], wide=True)
@@ -80,16 +79,3 @@ def page(site):
 def site_url():
     from build_site import BASE
     return BASE + HUB
-
-
-# Keep PNG originals as the download, structured image and old-browser fallback.
-# img srcset also works inside the comparison control without changing its DOM.
-STILL = re.compile(r'(<img\b[^>]*?\bsrc="/static/)((?:drummer-(?:night|up|cast|portrait|flat)|rehearsal-[1-5]))(\.png")')
-POSTER = re.compile(r'poster="/static/(drummer-(?:night|up)|rehearsal-[1-5])\.png"')
-
-
-def previews(markup):
-    def preview(match):
-        choices = ", ".join(f"/static/previews/{match[2]}-{size}.webp {size}w" for size in (480, 960, 1600))
-        return f'{match[0]} srcset="{choices}" sizes="(max-width: 768px) 92vw, 800px"'
-    return POSTER.sub(r'poster="/static/previews/\1-960.webp"', STILL.sub(preview, markup))

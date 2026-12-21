@@ -1,211 +1,112 @@
 <!--
 title: 弗曳哥的 AI 影片，怎么做出电影质感？
-seo_title: 弗曳哥 Foyege 的 AI 电影质感怎么做？
-description: 从窗光和肤质提示词到五镜剪辑。下载首帧、视频原片和提示词，对照 15 秒成片与弗曳哥的公开演示。
+seo_title: 弗曳哥 Foyege 教程拆解：写实皮肤、选角和运镜
+description: 跟着弗曳哥的写实皮肤课看人像面板、参考图和 Seedance 视频设置。逐秒看第三集两次转焦、舞会预告的剪辑和角色造型。
 crumb: 弗曳哥的 AI 影片质感
 kind: 案例
 route: cases
 updated: 2026-12-21
-goal: 底图写光线和肤质，视频写动作和时间。
+goal: 02:53 写实皮肤 · 03:04 面板设置 · 04:50 转脸镜头
 -->
-<h2 id="story">选题 · 给两个人一个只能由一方拿走的机会</h2>
-<p>两个乐手争一个巡演名额。搭档说落选时，鼓手收到录取通知。她把手机扣下，推给他桌上唯一的伞。用一个动作同时交代她赢了、她也在意对手。</p>
-<span id="part-5" aria-hidden="true"></span>
-<h3 id="film">看 15 秒成片《雨夜排练厅》</h3>
-<figure class="rehearsal"><video controls playsinline preload="none" width="1280" height="720" poster="/static/rehearsal-1.png" aria-label="雨夜排练厅，完整五镜" src="/static/rehearsal.mp4"><track kind="subtitles" srclang="en" label="English" src="/static/rehearsal-en.vtt"><track kind="subtitles" srclang="de" label="Deutsch" src="/static/rehearsal-de.vtt"><track kind="subtitles" srclang="ko" label="한국어" src="/static/rehearsal-ko.vtt"><track kind="subtitles" srclang="ja" label="日本語" src="/static/rehearsal-ja.vtt"><track kind="subtitles" srclang="pt-BR" label="Português" src="/static/rehearsal-pt-BR.vtt"></video>
-<figcaption><a href="/static/rehearsal.mp4" download>下载成片</a> · <a href="#rushes">下载五段原片和剪辑表</a> · <a href="#first-take">第三镜动作提示词</a></figcaption></figure>
-<p>本站用 Grok 生成五镜，剪成 15 秒。第 7 秒她望着手机笑，第 8.5 秒她看向搭档，笑意已经消失。先笑后抬眼，避免观众以为她在嘲笑搭档。</p>
-<h3 id="premise">连续剧选题提示词</h3>
-<p>让观众先知道一件事，角色晚一场才知道。结尾重复出现同一件道具，让它的含义改变。</p>
-<pre>把“两位乐手争一个巡演名额”写成四场戏，每场只写一个动作。第一场让搭档以为鼓手想独占排练厅。第二场只让观众看见鼓手删掉自己的鼓点，给搭档的独奏腾位置。第三场她收到入选通知，翻扣手机，把伞让给落选的搭档。最后一场，搭档把那段被删掉的鼓点放进演出开场。全程不用旁白。</pre>
-<h3 id="opening">开头三秒先给观众看什么？</h3>
-<p>开场直接拍目标受阻。雨夜戏第一句就是“我没选上”，紧接着切到另一人的录取通知。</p>
-<p>看弗曳哥的<a href="https://www.bilibili.com/video/BV1Re8q6zEqQ/">短剧节拍课</a>。00:05 至 00:18，废墟里走来一个提箱子的人。00:23 换了开场，女孩跑到岗亭递卡。约 00:38，读卡器由绿转红。约 00:43，守卫拒绝她进码头。这次刷卡让人同时看清她的目标和阻碍。</p>
-<h2 id="practice">写成一场能拍的戏</h2>
-<p>把“又高兴又难过”拆成三个可见动作。低头对手机笑，抬眼看到搭档，收起笑容翻扣手机。对白留给搭档。</p>
+<h2 id="story">选题 · 观众比主角早知道什么？</h2>
+<h3 id="film">第三集，雪地里还有一个人</h3>
+<p><a href="https://www.bilibili.com/video/BV1bKnw6zEsV/?t=118">B 站原片 · 01:58</a>　<a href="https://www.youtube.com/watch?v=m7EcEne_d8Y&amp;t=118s">YouTube · 01:58</a></p>
+<p>哈利邀舞被拒，观众却看见了楼上另一个人。到 04:31，他自己也开始在人群里找她。同一个人先是旁观者，后来成了他寻找的对象。两次转焦把这个变化拍了出来。</p>
+<h3 id="premise">把关系变化写成两行</h3>
+<pre>观众先看见【谁在场】，而【主角】此时只关注【眼前的事】。
+到【后一个场景】，主角主动寻找【谁】。用【动作或视线】表现这次变化。</pre>
+<p>这是根据原片整理的写作模板。下文的方括号均留给你填写，作者没有公布这场戏的完整提示词。</p>
+<h3 id="opening">开场怎样让人看懂目标和阻碍？</h3>
+<p><a href="https://www.bilibili.com/video/BV1Re8q6zEqQ/?t=5">作者的短剧节拍课 · 00:05</a> 先让提箱子的人穿过废墟。到了 <a href="https://www.bilibili.com/video/BV1Re8q6zEqQ/?t=23">00:23</a> 换成女孩跑到岗亭递卡。00:38 左右读卡器由绿转红，守卫拒绝放行。观众立刻知道她想进码头，也看见了障碍。</p>
+<h2 id="practice">写剧本 · 让角色的选择出现在画面里</h2>
+<p><a href="https://www.youtube.com/watch?v=Waim1H0GR_A&amp;t=100s">舞会预告 · 01:40</a> 一只手套压住另两只手。动作已经打断了邀请，观众还没认出是谁。片子先切黑，随后才揭晓他的脸和理由。</p>
+<pre>【地点与时间】
+△【人物】正要【动作】。画面里出现【打断动作的细节】。
+【先听见的声音】
+△切到【最晚才该揭晓的人或物】。</pre>
+<p><a href="/templates/vertical-drama-script/">下载空白剧本和分镜表</a></p>
 <!-- script-desk -->
-<h2 id="blocking">拆分镜，排机位</h2>
-<p>按五个镜头排时长。两人同框 0 到 3 秒，手机 3 到 5 秒，鼓手 5 到 9 秒，扣手机 9 到 12 秒，递伞 12 到 15 秒。</p>
-<!-- shot-lab -->
-<h3 id="layout">两人坐在哪边，相机摆在哪儿？</h3>
-<p>鼓手 A 坐左边，搭档 B 坐右边。五个机位都放在桌前，保持 A 看向右、B 看向左。越过两人的视线拍摄，剪在一起会像两人看向同一边。</p>
-<figure><a href="/static/blocking.svg" download><img src="/static/blocking.svg" width="960" height="720" style="max-width:100%;height:auto" loading="lazy" alt="俯视图。左窗右灯，鼓手 A 左，贝斯手 B 右。机位 1 到 5 都在桌前。"></a><figcaption>点图下载机位图。白虚线连着两人的视线，所有机位都在桌前这一侧。看圆圈里的镜号，沿箭头找拍摄目标。黄色是眼平，1 居中拍两人，4 沿中线向前挪近，3 在桌前偏右向左拍 A。蓝色是俯拍，2 从左前方看手机，5 从右前方看橙色伞柄。</figcaption></figure>
-<p>弗曳哥用蓝西服和绿椅示范多人站位。房间俯视图固定位置，单镜提示词只写当前构图里的左右关系。</p>
-<h3 id="camera-move">转焦、推近和拉远</h3>
-<ul>
-<li><strong>转焦。</strong>机位固定。通知亮起，焦点从前景手机移到后方的眼睛。桌沿变形时，直接从手机特写切到脸。</li>
-<li><strong>推近。</strong>从胸像缓慢推到脸，嘴角收住时停。表情变化已经清楚就用固定近景。</li>
-<li><strong>拉远。</strong>从一个人的正脸退到两个人同桌的中景，露出旁观者。先准备好双人构图作结束参考。</li>
-</ul>
-<h3 id="boards">下载四张插画，预演剪辑</h3>
-<p>下列插画只标机位和节奏。生成写实视频用<a href="#rushes">五张写实首帧</a>。</p>
-<ul>
-<li><a href="/static/rain-a.png" download>下载 A · 鼓手侧脸</a></li>
-<li><a href="/static/rain-b.png" download>下载 B · 贝斯手侧脸</a></li>
-<li><a href="/static/rain-c.png" download>下载 C · 空排练厅和道具</a></li>
-<li><a href="/static/rain-start.png" download>下载第 3 镜首帧 · 鼓手低头</a></li>
-</ul>
-<h2 id="texture">写实近景 · 灯光、肤质与动作</h2>
-<h3 id="image-prompt">生图提示词 · 雨夜窗光</h3>
-<pre data-render>写实电影剧照，16:9，雨夜排练厅。28 岁东亚女鼓手，黑短发，靛蓝棉衬衫。脸在画面右侧，低头看左下方的手机。眼平侧脸近景，近侧眼睛清晰，背景鼓架虚化。
-左窗柔和冷光照亮脸颊，另一侧保留阴影和细节。右后台灯只勾亮发梢。
-面颊半哑光，眼下浅纹，鼻翼纹理细而不均，鼻尖和下唇有小块反光。保留发丝投影和棉布织纹。无正面补光、磨皮、锐化白边或文字。</pre>
-<p>文生图选横屏 16:9。按人物和构图、光源方向、皮肤细节的顺序写。换人物时保留光线和材质这两段。</p>
-<p><a href="/static/drummer-night.txt" download>实际生图英文原文</a> · <a href="#film">15 秒成片</a> · <a href="#rushes">五镜素材与剪法</a></p>
-<h3 id="beat">图生视频提示词 · 5 秒抬眼</h3>
-<p>固定机位，用雨夜底图作首帧。提示词只写动作、方向和停顿。 <a href="/static/drummer-night.png" download>下载首帧 · 低头</a> · <a href="#models">各型号的输入位置和时长</a></p>
-<pre data-render>固定近景，一镜到底。0 到 1 秒低头读手机。1 到 3 秒眼睛先抬向画面左侧雨窗，下巴轻抬。3 到 5 秒视线停在窗外。双唇闭合，手机和肩膀不动，构图、光线和焦点保持稳定。只有雨声。</pre>
-<p>试光看左窗。正片人物在左侧，看右边的搭档，改用<a href="#first-take">第三镜首帧和动作稿</a>。</p>
-<figure class="finish-frame"><a href="/static/drummer-night.png" download><img src="/static/drummer-night.png" width="1672" height="941" fetchpriority="high" alt="雨夜排练厅，左侧窗光落在女鼓手脸上，右侧几根短发被暖灯照亮。"></a><figcaption>左侧大窗定明暗，右后台灯只照发梢。<a href="/static/drummer-night.png" download>下载写实底图 PNG</a> · <a href="#light">正面补光对比</a> · <a href="#motion">两条生成视频</a></figcaption></figure>
-<h3 id="watch">弗曳哥公开演示的参数</h3>
-<p><a href="#skin">人像设置</a> · <a href="#layout">多人站位</a> · <a href="#opening">开场</a> · <a href="#performance">表演</a> · <a href="#sound">对话剪辑</a></p>
-<p>以下参数来自作者的超写实皮肤演示，无法据此推断整部短剧的设置。</p>
-<ol>
-<li><a href="https://www.youtube.com/watch?v=NZog-5vbTTA&amp;t=173s" target="_blank" rel="noopener noreferrer">02:53 · 写皮肤</a>　额头和鼻尖的亮度、眼下和脸颊的纹理分开写。把“完美无瑕”删掉，换成“眼下有浅纹，鼻尖有一小块反光”。</li>
-<li><a href="https://www.youtube.com/watch?v=NZog-5vbTTA&amp;t=184s" target="_blank" rel="noopener noreferrer">03:04 · 调人像</a>　画面中使用 Lib Image，横屏 16:9、标准画质、2K、1 张。下面列出五个选项。</li>
-<li><a href="https://www.youtube.com/watch?v=NZog-5vbTTA&amp;t=228s" target="_blank" rel="noopener noreferrer">03:48 · 备参考图</a>　同一人物分别准备正脸、侧脸、背面与表情参考，转脸时沿用同一人的侧面。</li>
-<li><a href="https://www.youtube.com/watch?v=NZog-5vbTTA&amp;t=290s" target="_blank" rel="noopener noreferrer">04:50 · 生视频</a>　Seedance 2.5、全能参考、16:9、720P、5 秒、1 条。04:54 可见转脸时的光影变化。YouTube 标题中的 8K 不代表视频输出分辨率。</li>
-</ol>
-<h3 id="skin">皮肤像蜡，怎么调人像质感？</h3>
-<p>在演示里的「人像质感调节」面板，五行从上到下这样选。手头没有同名面板，可以把每行后面的具体要求写进生图提示词。</p>
-<ul>
-<li><strong>人景融合 → 自然融合。</strong>发丝边缘能透出背景的颜色，肩膀外沿没有一圈白边。</li>
-<li><strong>光影融合 → 氛围强化。</strong>窗在左边，鼻影就往右走。背景灯只擦亮几根头发，别把两边脸都填亮。</li>
-<li><strong>皮肤 → 自然肤质。</strong>面颊半哑光，鼻尖、下唇有小块反光。眼下细纹比鼻翼旁的毛孔浅。</li>
-<li><strong>纹理 → 颗粒质感。</strong>只在放大时看见不均匀的细节。整张脸像贴了砂纸，就删去“超清毛孔”和重复的颗粒指令。</li>
-<li><strong>锐度 → 标准清晰。</strong>睫毛边缘干净，发丝没有白描边。已经过锐时，先关掉额外的高清修复。</li>
-</ul>
-<h3 id="light">画面太平？对比窗光和正面补光</h3>
-<details class="frame-before" open><summary>对照图 · 正面补光加磨皮</summary>
-<label><input type="checkbox"> 切换到窗光版，比较鼻影和脸颊</label>
-<img class="window-light" src="/static/drummer-night.png" width="1672" height="941" loading="lazy" alt="雨夜排练厅，左侧窗光落在女鼓手脸上，右侧几根短发被暖灯照亮。">
-<img class="flat-light" src="/static/drummer-flat.png" width="1672" height="941" loading="lazy" alt="同一位虚构鼓手，正脸被补亮，脸颊光滑，鼻影几乎消失。">
-<p><a href="/static/drummer-flat.png" download>下载平光版</a>　<a href="/static/drummer-night.png" download>下载窗光版</a></p></details>
-<p>平光版磨皮更重，两颊接近同样亮度，鼻梁显得扁。窗光版有明暗过渡，能看清鼻影和脸颊轮廓。</p>
-<p>画面平，删掉正面补光，加“左边大窗，右边暗墙”。暗侧眼睛太黑，再加“桌面反回一点柔光”。</p>
-<h3 id="motion">看同一个人，两次实际生成的动作</h3>
-<p>两条试光片共用同一张图和同一段英文动作指令。A 只给首帧，生成 6 秒。B 加尾帧，生成 5 秒。时长也变了，无法把差异都归给尾帧。<a href="/guides/grok-image-to-video/#prompt">Grok 原始指令和参数</a>。</p>
-<!-- two-takes -->
-<h3 id="models">按型号查输入框、时长和动作稿</h3>
+<h2 id="blocking">分镜 · 把两次转焦画在时间线上</h2>
+<h3 id="shot-lab">第三集的两次转焦</h3>
+<p id="reaction"><a href="https://www.youtube.com/watch?v=m7EcEne_d8Y&amp;t=118s">01:58–02:28</a> 看前景的两张脸逐渐变虚，楼上女孩变清楚。视线从说话的人转到听话的人。<a href="https://www.youtube.com/watch?v=m7EcEne_d8Y&amp;t=265s">04:25–04:43</a> 看眼镜先占据画面，焦点再越过镜框，落到人群里的她。</p>
+<p>把分镜里的“镜头转向她”改写成起焦点、落焦点和保持不动的部分。转焦时机位可以不动。</p>
+<h3 id="layout">多人场面，先定房间方位</h3>
+<p><a href="https://www.bilibili.com/video/BV1XggH63EeM/?t=155">作者的群像课 · 02:35</a> 先认角色，再到 02:55 看俯视站位，03:20 看白模预演。换机位时，先在图上画出相机朝哪边，再决定画面中谁在左边。</p>
+<h3 id="camera-move">机位、人物朝向、焦点分别写</h3>
+<p><a href="https://www.youtube.com/watch?v=c1wWFrcy8wQ&amp;t=105s">作者的站位进阶课 · 01:45</a> 区分房间方位和画面左右。<a href="https://www.youtube.com/watch?v=c1wWFrcy8wQ&amp;t=200s">03:20</a> 解释了为什么有俯视图仍要写人物面朝哪边。</p>
+<pre>机位在【位置】，镜头朝【方向】。前景【人物及朝向】，后景【人物及朝向】。
+保持构图。听到【声音】时，清晰处从【近处物体】转到【远处人物】。</pre>
+<h3 id="boards">怎样做分镜表？</h3>
+<p><a href="/templates/vertical-drama-script/#storyboard">按第三集两段原片核对时间区间，下载分镜表</a>。区间包括多个镜头，不能把整段时长当成一个镜头的生成时长。</p>
+<h2 id="texture">画面质感 · 先看皮肤，再看转脸</h2>
+<p class="source-line"><a href="https://www.bilibili.com/video/BV1NnhP6PEaR/?t=173">弗曳哥本人教学 · B 站 02:53</a>　<a href="https://www.youtube.com/watch?v=NZog-5vbTTA&amp;t=173s">YouTube 02:53</a></p>
+<h3 id="image-prompt">生图时，分开写脸上不同区域</h3>
+<pre data-render>【人物与景别】，主光从【方向】照入。脸颊【纹理与明暗】，眼下【细纹】，鼻尖【小范围反光】。保留发丝边缘与背景的过渡，避免全脸均匀磨皮。</pre>
+<p>按作者 02:53 的分区写法整理的填空模板。先看鼻尖有没有局部高光，再看眼下和脸颊有没有不同的纹理。全脸都一样亮、一样锐，就算有毛孔也容易显假。</p>
+<p><a href="#quality-check">排错</a>　<a href="#snow">看雪地戏</a></p>
+<h3 id="watch">本人公开的人像面板</h3>
+<p><a href="https://www.youtube.com/watch?v=NZog-5vbTTA&amp;t=184s">03:04 · 暂停看面板</a>　演示使用 Lib Image，16:9、标准画质、2K、1 张。以下设置属于这条教学视频，不能据此断定马尔芙的制作参数。</p>
+<h3 id="skin">皮肤像蜡，先核对这五项</h3>
+<table><thead><tr><th>面板项目</th><th>作者选择</th><th>看哪里</th></tr></thead><tbody>
+<tr><td>人景融合</td><td>自然融合</td><td>发丝边缘</td></tr>
+<tr><td>光影融合</td><td>氛围强化</td><td>脸和背景的受光方向</td></tr>
+<tr><td>皮肤</td><td>自然肤质</td><td>眼下与脸颊的纹理区别</td></tr>
+<tr><td>纹理</td><td>颗粒质感</td><td>暗部颗粒是否过重</td></tr>
+<tr><td>锐度</td><td>标准清晰</td><td>睫毛和发丝有无白边</td></tr>
+</tbody></table>
+<h3 id="light">转过脸，光还来自同一扇窗吗？</h3>
+<p><a href="https://www.bilibili.com/video/BV1NnhP6PEaR/?t=294">04:54 · 看车窗边转脸</a>。盯住鼻影和脸颊的亮面。头在转，窗的位置没有移动。亮面应随脸的角度改变。若明暗跟着脸纹丝不动，先核对参考图的光源方向。</p>
+<h3 id="motion">从人像到视频，作者用了什么设置？</h3>
+<p><a href="https://www.youtube.com/watch?v=NZog-5vbTTA&amp;t=228s">03:48 · 看多角度参考</a>　核对正面、侧面、背面和表情。<a href="https://www.youtube.com/watch?v=NZog-5vbTTA&amp;t=290s">04:50 · 看视频面板</a>　Seedance 2.5、全能参考、16:9、720P、5 秒、1 条。标题里的 8K 不能当成这条视频的输出分辨率。</p>
+<h3 id="beat">图生视频只补动作、光线变化和停点</h3>
+<pre data-render>沿用【人物参考】和【侧面参考】。镜头【固定或运动路径】。人物从【起始朝向】转向【目标】，到【结束位置】停住。主光来自【固定光源】，随脸部角度改变受光范围。保持【服装与背景】不变。</pre>
+<p>这是对车窗镜头的动作拆解。剪进原片前，逐帧看侧脸、耳边头发和眼睛的亮点是否连续。</p>
+<h3 id="models">七种模型的输入方式和参数</h3>
 <!-- video-menu -->
-<p><a href="/guides/image-to-video/#task">按镜头任务选模型</a></p>
-<h3 id="quality-check">一动就换脸、发糊、闪烁，重做哪一步？</h3>
+<h3 id="quality-check">人一动就换脸、发糊，先查哪里？</h3>
 <div class="frame-check" data-frame-check hidden data-i18n-loading="正在读取画面…" data-i18n-error="浏览器无法读取这个文件。请换一条能在本机播放的短视频。">
 <label><strong>对照自己的试拍片段</strong>　选一条视频，在浏览器里截取三个画面。文件只在本机读取。<input type="file" accept="video/*"></label>
 <span role="status"></span>
 <div class="frame-results" hidden>
 <span>开头<canvas></canvas></span><span>中间<canvas></canvas></span><span>结尾<canvas></canvas></span>
 </div></div>
-<ul>
-<li><strong>第一帧就变脸。</strong>对比原图和开头。如果房间也换了，先检查图片放在“参考图”还是“首帧”。去掉其他人像和重复的五官描述，单图再试。</li>
-<li><strong>转到一半像另一个人。</strong>看下巴、耳朵和发际线。先把“转头”改成“只抬眼”。需要大角度时，单独生成同一人的侧面，用剪辑切过去。</li>
-<li><strong>静止清楚，一动就糊。</strong>停在动作结束后。清晰度能回来，就把抬头的时间拉长，缩小幅度。仍然糊，先看下载的原文件，排除播放器预览压缩，再检查焦点有没有跑到窗上。</li>
-<li><strong>皮肤闪烁或背景跟着呼吸。</strong>盯窗框和衣领。窗框弯了，先删推镜和转焦。窗框不动，只有脸上的颗粒在跳，就去掉逐帧强化纹理，最后再统一加颗粒。</li>
-<li><strong>只坏在最后半秒。</strong>在变形前切到手机或搭档。能靠剪辑保住动作，就把这条留下。</li>
-</ul>
-<p>同一处反复变形就换底图或拆镜。<a href="#grade">多镜头跳色的修正方法</a>。</p>
-<h2 id="assets">角色形象设计与场景</h2>
-<h3 id="casting">弗曳哥为什么先定脸，再写她怎么做？</h3>
-<p>弗曳哥在<a href="https://www.newrank.cn/article/detail/34841">新榜采访</a>把选角列为走红的重要原因之一。他以动漫插画为方向，生成十几个写实版本，把傲娇留给言行，避开长相过于锐利的版本。这样一张脸既能演当面刁难，也能演背后关照。</p>
-<figure class="casting-board"><a href="/guides/character-design/#audition"><img src="/static/drummer-cast.png" width="1672" height="941" loading="lazy" alt="三种原创鼓手造型，眉眼和下颌轮廓不同。"></a><figcaption>雨夜戏选中间的造型。利落的衬衫衬出好胜，关心搭档留给递伞的动作。<a href="/guides/character-design/#audition">三张脸的生成方法</a></figcaption></figure>
-<p><a href="/guides/character-design/#foyege">为什么观众愿意追她的故事</a>　<a href="/guides/character-design/#faces">选角提示词</a>　<a href="/guides/character-design/#costume">换装与发型</a>　<a href="/static/drummer-portrait.png" download>下载鼓手定妆照</a></p>
-<h3 id="references">备好人物和场景参考图</h3>
-<p><strong>单场戏。</strong>用<a href="/static/drummer-portrait.png" download>女鼓手定妆照</a>分别生成双人镜和鼓手近景，再用双人镜生成手机、扣手机、递伞三个机位。<a href="#rushes">下载实际五张首帧</a>。</p>
-<p><strong>多集换景。</strong>分开保存鼓手 A、搭档 B 和空房间 C。A 的外观可参考<a href="/static/drummer-night.png" download>雨夜照</a>。</p>
-<span id="part-7" aria-hidden="true"></span>
-<h3 id="identity">换机位不换脸，怎么做人像参考？</h3>
-<p>每人各用一张正面照生成侧脸和半身。提示词写“保留五官、发型、衣服和光向，只把观察角度改成右侧面”。</p>
-<h3>两位角色的定妆照提示词</h3>
-<p>重点比对下巴、发际线和衣领。变脸时回到正面原图重新生成。</p>
-<pre>角色 A，一位成年女鼓手，参差的黑色短发，水洗深靛蓝棉衬衫卷袖。室内排练刚停，脸颊干爽，鼻翼微红，额角一点薄汗。眼下细纹比面颊浅，鼻尖小块反光，嘴唇有浅浅的纵纹。左侧窗光，右脸仍看得清。平视，正脸看镜头，嘴唇放松。素色背景，胸像。</pre>
-<pre>角色 B，一位成年贝斯手，黑色短发，黑框眼镜，下巴有短胡茬，褐色外套。排练刚结束，正脸看镜头。室内柔和左侧窗光，平视，胸像。双肩自然垂下，嘴巴闭合。素色背景。</pre>
-<h3 id="location">换角度时保持同一个房间</h3>
-<pre>场景 C，夜，雨打排练厅玻璃。横幅 16:9，相机在桌前，眼平。画面左边是高窗，冷光落在左边空座位的椅背上。右后方一盏旧台灯，暖光只照一小片墙和右边的椅背。近处桌沿微虚，中间桌面清楚，远处鼓架能看出轮廓。左右各留一个空座位。手机放在桌面左侧，屏幕暗着，桌中央一把深蓝折伞，弯曲的橙色手柄朝右。空房间里没有人。</pre>
-<p>背景灯的作用是分开肩膀与暗墙。亮度抢过人脸时，压低灯光或把灯移出画面。</p>
-<h3 id="together">只有一个上传框，怎样做双人首帧？</h3>
-<ol>
-<li>在支持多张参考图的生图工具里，用正面照生成 A 朝右、B 朝左的侧面半身照。C 单独生成，房间保持无人。</li>
-<li>要做第 1 镜的双人首帧，按 A、B、C 的顺序上传三张图。告诉画图工具“图 1 的鼓手坐在画面左边，图 2 的贝斯手坐在右边，两人坐在图 3 的桌子后。保持两人发型和衣领，手机暗着，手不要挡伞”。放大看脸和伞。把这张合成图存为“双人开场”，第 1 镜和第 4 镜都要用。</li>
-</ol>
-<p>第三镜单独生成首帧，写“只拍鼓手，人在画面左侧，头低着，右侧留出看向搭档的空间”。</p>
-<p><a href="/guides/seedance-face-rules-tested/">人脸参考图的入口限制</a>。火山方舟对直接上传含真人人脸的素材有限制。按平台规定使用获准的角色素材。</p>
-<h2 id="generate">图生视频，逐镜拍完五条</h2>
-<p>单图模式直接下载<a href="#rushes">各镜首帧和实际动作稿</a>。多图模式用下方公共段和对应镜头。<a href="#models">各型号的输入方式</a>。</p>
-<p>全能参考点“连同公共段复制”。粘贴后用 @ 逐个绑定图号，每镜从图 1 重新数。第 1 镜依次选 A、B、C，第 4 镜只选已合成的双人开场。</p>
-<pre data-shared>雨夜排练厅，同一晚。保持桌椅、折伞和光向。只拍这条镜头里列出的人和物。窗光从画面左侧来，暖灯在右后。相机留在桌前同一边。一条连续镜头，不自动切镜，不加音乐、字幕或解说。</pre>
-<p>下列秒数是剪辑保留时长。模型最短 4 秒、成片只需 2 秒时，在动作前后各留 1 秒静止画面。</p>
-<span id="part-8" aria-hidden="true"></span>
-<h3 id="first-take">第 3 镜 · 看向搭档，收住笑意，留 4 秒</h3>
-<p><a href="/guides/image-to-video/#choose">按型号查生成时长</a>。正片视线向右。</p>
-<p><strong>只有一个框。</strong>先下载她低头看手机的首帧，放到起始图位置。按你选的型号填写动作指令，再与原片对照。 <a href="/static/rehearsal-3.png" download>正片低头首帧</a> · <a href="/guides/image-to-video/#shoot">本型号的拍法</a> · <a href="/static/rehearsal-3.mp4" download>本次生成的原片</a></p>
-<p><strong>用即梦 Seedance 2.5 全能参考。</strong>先传鼓手 A，再传空房间 C。只在这条路线用下面的合并复制。粘贴后选中“图 1”，键入 @ 选 A。把“图 2”同样换成 C。看见两个素材标签后，选横屏 16:9，生成 5 秒，剪出前 4 秒。先核对用量，只做一条。</p>
-<pre data-shot>图 1 只定鼓手的脸和服装，图 2 只定房间和光线。只有鼓手一人入画，搭档始终在画外。两人争一个巡演名额，搭档刚说自己落选。固定近景，眼平，从肩头拍到头顶，眼睛上方留一点空，右侧留出她看向搭档的地方。鼓手 A 刚读到自己入选，又怕搭档看出她高兴。第 1 秒眼睛还停在下方，憋着的气呼出去，肩膀落下一点。第 2 秒嘴角刚抬起。第 3 秒她察觉右边有人在看，先动眼睛再抬头。到第 4 秒她抿回笑，余下时间保持向右的视线。全程没有台词，头不转向镜头。</pre>
-<p>先笑再看向搭档。两种动作混在一起时，去掉抬头，只保留眼睛向右和嘴角收起。</p>
-<h3>第 1 镜交代两个人 · 留 3 秒</h3>
-<pre data-shot>图 1 是鼓手 A，图 2 是贝斯手 B，图 3 是排练厅。双人中景，拍到两人腰部和桌面。A 左 B 右，手机在 A 手边，伞在中间。B 先盯着桌沿，轻声说“我没选上”，说到最后一个字才看 A。A 原本要开口，听完停住。她面前的手机亮了，目光落下。固定画面。只有 B 说话。</pre>
-<h3>第 2 镜交代观众知道的秘密 · 留 2 秒</h3>
-<p>只上传空排练厅 C，这一镜它就是图 1。直接用手机拍摄也可以。</p>
-<pre data-shot>只参考图 1 的桌面和道具，不拍人脸。从鼓手 A 这一侧俯拍桌面，手机在画面中央偏左，手机壳深蓝，屏幕亮度稳定，留一块干净的浅色矩形。右下方露出折伞的深色布边。固定镜头，手指只在画面边缘，不出现文字。</pre>
-<p>短信文字后期叠加。屏幕跟踪不稳就用普通字幕。</p>
-<h3>第 4 镜藏起好消息 · 留 3 秒</h3>
-<pre data-shot>沿用第 1 镜的双人首帧作为图 1，保持 A 左 B 右。回到桌前，比第一镜稍近。B 在右侧看 A。A 收住笑，右手从画面左侧伸过来，拿起手机翻扣在原来的位置，深蓝手机壳朝上。她没有去看搭档，右手顺势落在折伞左端，开始把它往右推。手一动就结束。</pre>
-<h3>第 5 镜把戏交给另一只手 · 留 3 秒</h3>
-<pre data-shot>用第 4 镜手碰到伞时的画面作图 1，只参考衣袖、伞和手机的位置。桌面特写。深蓝手机背面朝上，始终不动。卷着靛蓝袖口的手从画面左侧把深蓝折伞推向右边，橙色弯柄朝右。褐色袖口的手停半拍，等伞停稳才握住手柄。左边的手松开。画面留在两只手分开的空隙。</pre>
-<p>第 4 镜尾帧与第 5 镜首帧的伞柄方向、手速要一致。手指变形时可实拍手部，保持相同光向和袖口颜色。</p>
-<h3>转焦提示词 · 手机到眼睛</h3>
-<p>用一条 6 秒连续镜头替换第 2、3 镜。上传 A 和 C，保持机位和桌沿不动。</p>
-<pre>图 1 的鼓手坐在图 2 的桌后。只有她一个人。固定相机，桌面高度，手机占左下角，眼睛在画面右上方。前 2 秒对焦近处亮起的手机，远处脸虚。第 3 秒把清晰的地方从手机移到她的双眼，手机逐渐模糊。她肩膀放松，嘴角刚扬起，眼睛转向画外右侧，收回笑意。镜头不推不拉，桌沿和她的头部大小不变。到第 6 秒结束，始终不切镜。</pre>
-<h3 id="performance">表演太僵，怎么把感情写成动作？</h3>
-<p>把情绪写成镜头能拍到的动作，写明动作由什么触发。</p>
-<pre>搭档说“我没选上”。鼓手低头看见录取通知，嘴角刚翘起就看向搭档。她闭上嘴，把手机翻扣在桌面上，把唯一的伞推给他。</pre>
-<p>弗曳哥的追问示范在 03:27 标出表演要求。第一句直视对方，短吸气，垂眼不到半秒，第二句放轻、放慢，再抬眼。声音和视线分别检查。</p>
-<h2 id="editing">剪画面，接对白和雨声</h2>
-<p>建一条 16:9 时间线，帧率与主素材一致。把镜头按 1、2、3、4、5 排好，切点放在第 3、5、9、12 秒，结尾停在第 15 秒。第二镜在空白手机屏上加“巡演选拔 · 结果”和“唯一名额，你入选了”。</p>
-<p>对白与雨声分两条音轨。口型对不上时，把画面切到听者或手机上。</p>
-<span id="part-9" aria-hidden="true"></span>
-<h3 id="rushes">五段原片怎么剪成 15 秒？</h3>
-<p>每镜用 Grok 生成约 6 秒。下方文本包含生图原文和单图视频指令。<a href="#film">对照成片</a>。</p>
-<div class="rushes">
-<article><img loading="lazy" src="/static/rehearsal-1.png" alt="" width="1672" height="941"><div><h4>01 · 两人同框</h4><a href="/static/rehearsal-1.mp4" download>原片</a> · <a href="/static/rehearsal-1.png" download>首帧</a> · <a href="/static/rehearsal-1.txt" download>两段指令</a><p>取 0 到 2.25 秒，以 0.75 倍速放到第 3 秒。声音多留到原片约 2.55 秒，按相同速度放到成片约 3.4 秒。原片后面手机才亮，所以提前切到通知，把提示音也挪到第二镜。</p></div></article>
-<article><img loading="lazy" src="/static/rehearsal-2.png" alt="" width="1672" height="941"><div><h4>02 · 手机亮起</h4><a href="/static/rehearsal-2.mp4" download>原片</a> · <a href="/static/rehearsal-2.png" download>首帧</a> · <a href="/static/rehearsal-2.txt" download>两段指令</a><p>取开头 2 秒。把字放在屏幕中间。原片没有字，文字在剪辑时加。用这一条的雨声循环铺满 15 秒。</p></div></article>
-<p><article><img loading="lazy" src="/static/rehearsal-3.png" alt="" width="1672" height="941"><div><h4>03 · 她差点笑了</h4><a href="/static/rehearsal-3.mp4" download>原片</a> · <a href="/static/rehearsal-3.png" download>首帧</a> · <a href="/static/rehearsal-3.txt" download>两段指令</a><p>取开头 4 秒。第 2 秒还在低头笑，约 2.5 秒眼睛转向右侧，第 4 秒已经收住。</p></div></article></p>
-<article><img loading="lazy" src="/static/rehearsal-4.png" alt="" width="1672" height="941"><div><h4>04 · 翻扣手机</h4><a href="/static/rehearsal-4.mp4" download>原片</a> · <a href="/static/rehearsal-4.png" download>首帧</a> · <a href="/static/rehearsal-4.txt" download>两段指令</a><p>取 0 到 3.75 秒，以 1.25 倍速放 3 秒。用手刚碰到伞的动作做切点。保留手机落桌声。</p></div></article>
-<article><img loading="lazy" src="/static/rehearsal-5.png" alt="" width="1672" height="941"><div><h4>05 · 他接过伞</h4><a href="/static/rehearsal-5.mp4" download>原片</a> · <a href="/static/rehearsal-5.png" download>首帧</a> · <a href="/static/rehearsal-5.txt" download>两段指令</a><p>取 1.5 到 5.5 秒，把选中片段的时长改为 3 秒，画面会稍微加快。原片的前半段手停了很久。保留他握住橙色伞柄、她手指离开的部分。</p></div></article></div>
-<p>这版的手机角度和伞边没完全接上，推伞距离也偏短。补拍时用上一镜尾帧作参考，固定手机朝向、伞尖和袖口位置。</p>
-<h3 id="sound">对白跟画面怎么错开？</h3>
-<p>让上一镜的声音延续到下一镜，叫 L 剪。男声说到“上”时，画面已经切到录取通知。</p>
-<p>分离第 1 镜的音画。第 3.0 秒切手机，男声留到第 3.4 秒，最后一个音只保留一次。</p>
-<p>接伞前留半拍犹豫，保留伞柄擦过桌面的轻响。</p>
-<h3 id="mix">听不清人声，环境音又断了怎么办？</h3>
-<p>先把音乐和雨声静音，只听一句“我没选上”。剪掉爆音，保留换气。再铺一条连续的雨声，从第一帧贯穿到最后一帧，关掉每个视频自带的不同雨声。把手机扣桌的轻响对到手机碰桌那一帧。用手机小音量播放，如果“没”字听不清，先把这句话下面的雨声调低。</p>
-<span id="part-10" aria-hidden="true"></span>
-<h3 id="review">补拍和返工</h3>
-<ul>
-<li><strong>短信读不完。</strong>手机特写多留半秒，从进场空白里借。</li>
-<li><strong>笑容像嘲讽。</strong>先对着手机笑，看见搭档时收住。</li>
-<li><strong>两个人好像坐在两间屋里。</strong>对齐第一镜和第四镜的桌沿、窗光和衣袖，把越过桌子的一镜换回原来那一侧。灯色漂了，先校正同一件衬衫在各镜头里的颜色，再统一微调明暗。</li>
-<li><strong>表演过头。</strong>把“高兴地笑”改成“嘴角微抬，双唇闭合”。</li>
-</ul>
-<h3>扩成有头有尾的一分钟</h3>
-<p>每段 15 秒。独占排练厅，删掉自己的独奏，收到录取通知，演出时搭档把删掉的鼓点放进开场。前后用同一段鼓声。</p>
-<h2 id="delivery">统一颜色，导出交片</h2>
-<p><a href="#film">15 秒成片</a>用鼓手的靛蓝衬衫作跨镜调色参照。</p>
-<h3 id="grade">单镜好看，剪在一起跳色怎么办？</h3>
-<ol>
-<li>挑一帧窗光和暗部都满意的鼓手近景，保存作对照。关掉所有滤镜。把下一镜停在同一张脸旁边，比对墙面、眼白和蓝衬衫。</li>
-<li>先调曝光。把两镜暗处的衣褶调到都能看见，别把头发压成一团黑。再调色温和色调，直到同一件衣服不再一会儿偏紫、一会儿偏绿。保留窗光冷、台灯暖的区别。</li>
-<li>循环播放两个切点。如果第三镜比第一镜硬，先关额外锐化。所有镜头接顺之后再决定要不要统一加一层细颗粒。暂停才好看、播放时闪，就减掉这层颗粒。</li>
-</ol>
-<h3 id="export">导出参数和交片检查</h3>
-<p>本片导出为 MP4，H.264 视频、AAC 音频，1280 × 720，每秒 24 帧。其他素材按原生分辨率和时间线帧率导出。</p>
-<p>手机端注意底部播放控件别挡住接伞动作。竖版重新安排双人站位，避免居中裁切丢掉一个人。发布前核对素材与声音授权，按平台要求标明 AI 创作。</p>
-<p>保存成片、无字幕版、工程文件和每镜参考图、提示词，方便局部返工。</p>
-<h3 id="budget">预算不够，先试哪一条？</h3>
-<p>优先生成第三镜确认人物和动作。五镜各做 1 条，每镜最多补 1 条，上限 10 条。按实际生成条数核算费用。</p>
-<h2 id="analysis">弗曳哥原片拆解</h2>
-<p class="lead">《爱上大难不死的男孩的女孩》把宿敌改成对手戏的女主角。弗曳哥用两次转焦，先让观众看到马尔芙在意哈利，后来才让哈利主动寻找她。</p>
-<p><a href="https://www.youtube.com/watch?v=m7EcEne_d8Y&amp;t=118s">从第三集雪地一幕看起 ↗</a>　<a href="#shot-lab">五镜分镜图 ↓</a></p>
-<p>时间按<a href="https://x.com/Foyege24/status/2112476419032809952">作者发布在 X 的第三集</a>标记，其他版本可能相差几秒。以下是本站对画面的分析，雨夜戏的提示词为本站原创。</p>
+<p>第一帧已发糊，回到人像图看焦点和锐度。只在中途变脸，对照 03:48 的侧面参考。最后才跑偏，检查模型是否支持尾帧控制。<a href="/guides/image-to-video/#choose">按模型看做法</a>。</p>
+<h2 id="assets">角色设计 · 为什么选这张脸？</h2>
+<h3 id="casting">先定人物的反差</h3>
+<p>弗曳哥在<a href="https://www.newrank.cn/article/detail/34841">新榜采访</a>里说，先用动漫插画找方向，再比较十几个写实版本。他没有选显得很凶的脸，把傲娇留给言行。这样当面刁难和背后关照能同时成立。<a href="/guides/character-design/#audition">看选角与换装细节</a>。</p>
+<h3 id="references">参考图各管什么？</h3>
+<p>看<a href="https://www.bilibili.com/video/BV1NnhP6PEaR/?t=228">03:48 的人物参考</a>。正面认五官，侧面看鼻梁、下巴和发际线，背面看发型和衣领。表情参考只管变化，不能替代侧面的结构。</p>
+<h3 id="identity">换衣服后还像同一个人吗？</h3>
+<p><a href="https://original.ifeng.com/c/8yKwxTVO2B3">凤凰网科技对话弗曳哥</a>提到换装会重新考虑发型。调整后对照同角度的旧图，逐项看眼距、鼻梁和下颌。只有发型对得上，还不能确认角色一致。</p>
+<h3 id="location">换景别时先标固定物</h3>
+<p>对照<a href="https://www.youtube.com/watch?v=c1wWFrcy8wQ&amp;t=8s">00:08–00:44 两版站位</a>。先找同一把椅子，再看演员和椅子的距离。镜头反打时画面左右会换，房间里的相对位置不变。</p>
+<h3 id="together">怎样准备多人镜头？</h3>
+<p>先在俯视图里标出每个人和相机，再配每个人的朝向。模型只有一个首帧框时，先把这组关系做成构图已经正确的首帧。能给多张参考图时，分别标清人物、场景和站位图的用途。</p>
+<h2 id="generate">生成视频 · 按作者的镜头查操作</h2>
+<h3 id="first-take">先看五秒转脸的输入和结果</h3>
+<p><a href="https://www.bilibili.com/video/BV1NnhP6PEaR/?t=289">04:49–05:08 · 视频面板和成片</a>。先核对参考模式和时长，再看画面。需要手写动作时，<a href="#beat">复制动作模板</a>；换模型时先查<a href="/tools/video-models/">输入条件</a>。</p>
+<h3 id="performance">表演提示词，怎样把台词和动作错开？</h3>
+<p><a href="https://www.bilibili.com/video/BV1Tnum6qEB5/?t=202">演技教学 · 03:22–03:41</a>。约 03:27 起讲第一句，03:31 短吸气，03:34 垂眼。这里演示的是怎样下指令，成片未必分秒不差。</p>
+<pre data-render>【第一句台词】结束后，留出【停顿】。人物先【动作一】，随后【动作二】。镜头保持【景别】，不要在动作中途切镜。</pre>
+<h2 id="editing">剪辑 · 让声音和画面分开交代信息</h2>
+<h3 id="rushes">舞会预告为什么先拍手，再露脸？</h3>
+<p><a href="https://www.bilibili.com/video/BV1kZHK6VEgZ/?t=100">01:40–01:55 · 看预告结尾</a>。先看邀请被另一只手打断，再听重响、切黑，最后看清来人。<a href="#ball">逐段看谁先知道了什么</a>。</p>
+<h3 id="sound">画面留在听者脸上，下一句先响</h3>
+<p><a href="https://www.bilibili.com/video/BV1jLug6LEgp/?t=17">对白教学 · 00:17–00:21</a>。男声已经进来，镜头仍留在女方脸上。把下一句音频向前移，画面切点留在她听见这句话之后。这个剪法叫 J-cut。</p>
+<h3 id="mix">怎么让观众听出注意力变了？</h3>
+<p><a href="https://www.youtube.com/watch?v=m7EcEne_d8Y&amp;t=265s">第三集 · 04:25</a> 说话声渐远，焦点从眼镜移开，音乐重新进来。把对白、环境、音乐分轨，在视线转移处降低远处的说话声，再看音乐是否盖掉关键字。</p>
+<h3 id="review">哪里该补镜头？</h3>
+<p>对照<a href="#snow">两次转焦</a>。如果观众第一次就没看到楼上有人，先检查焦点有没有停稳。若末尾看不懂哈利在找谁，再检查视线方向和回望的时长。</p>
+<h2 id="delivery">调色和交片 · 先检查镜头之间的变化</h2>
+<h3 id="grade">同一场戏，先看肤色和中性物体</h3>
+<p>回看<a href="https://www.youtube.com/watch?v=m7EcEne_d8Y&amp;t=118s">第三集雪地段落</a>。在正反打之间来回切，先比较雪面的亮度和偏色，再调脸上的明暗。这里只分析成片，作者没有在这段公开调色工程。</p>
+<h3 id="export">发布到 YouTube 的导出设置</h3>
+<p>按<a href="https://support.google.com/youtube/answer/1722171">YouTube 官方上传建议</a>，封装选 MP4，视频用 H.264，音频可用 AAC-LC，保持原拍摄帧率。导出后在手机回放，检查对焦变化、暗部和字幕。其他平台按各自交付规范设置。</p>
+<h3 id="budget">怎样估算反复生成的费用？</h3>
+<p>把首轮生成、重做和放大分别计入预算。<a href="/tools/production-cost/">按条或秒数估算成本</a>。不能从最终成片的时长推出实际花费。</p>
+<h2 id="analysis">原片拆解 · 看懂马尔芙的两次出场</h2>
+<p><a href="https://www.youtube.com/watch?v=m7EcEne_d8Y&amp;t=118s">看第三集雪地段落 ↗</a>　<a href="/templates/vertical-drama-script/#storyboard">看分镜记录</a></p>
+<p>下文是对成片的观察和解读。时间按<a href="https://x.com/Foyege24/status/2112476419032809952">作者发布在 X 的第三集</a>标记，其他版本可能相差几秒。</p>
 <h3 id="snow">先让观众改观，再让哈利抬头</h3>
 <h4>第一次转焦 · 观众先看到她</h4>
 <p><strong>01:58 到 02:09。</strong>先给楼上马尔芙的侧脸。切到楼下，哈利在左，秋张在右。秋张说已经答应别人了。</p>
@@ -242,10 +143,5 @@ goal: 底图写光线和肤质，视频写动作和时间。
 <li><a href="https://x.com/Foyege24/status/2133872405978423338">第四集第二段</a></li>
 </ol>
 <span id="part-11" aria-hidden="true"></span>
-<h3 id="original-sources">原片、采访和示范出处</h3>
-<ul>
-<li><a href="https://www.youtube.com/watch?v=m7EcEne_d8Y&amp;t=249s">第三集结尾 ↗</a></li>
-<li><a href="https://www.youtube.com/watch?v=NZog-5vbTTA&amp;t=0s" target="_blank" rel="noopener noreferrer">弗曳哥的 AI 人物超写实皮肤教程</a>　<a href="#watch">回到人像设置和时间点</a></li>
-<li><a href="https://original.ifeng.com/c/8yKwxTVO2B3">凤凰网科技对话，2026 年 11 月 25 日</a>。作者当时说系列累计播放约 3,000 万次，也说当时没有从系列盈利。播放次数并不等于观众人数。访谈还讲了他的广告片经验、工具选择和换造型时遇到的难题。</li>
-<li><a href="https://www.thepaper.cn/newsDetail_forward_34602429">澎湃新闻采访，2026 年 12 月 1 日</a>。读他怎样观察演员、挑可用片段和用后期补救。报道也更新了成本说明，不宜把早期单集花费当作现在的报价。</li>
-</ul>
+<h3 id="original-sources">原片与本人教程</h3>
+<p><a href="/watch/foyege/">按问题直接播放弗曳哥的原视频</a>。采访只用于核对作者亲口谈过的做法，画面动机属于本站解读。</p>

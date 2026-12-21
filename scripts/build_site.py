@@ -365,8 +365,7 @@ class Site:
         self.pages = []
         self.titles = {}
         self.language_js = asset("language.js")
-        self.workshop_assets = (f'<link rel="stylesheet" href="{asset("workshops.css")}">\n'
-                                f'<script src="{asset("workshops.js")}" defer></script>')
+        self.workshop_assets = f'<link rel="stylesheet" href="{asset("workshops.css")}">'
         self.frame_assets = (f'<link rel="stylesheet" href="{asset("frame-check.css")}">\n'
                              f'<script src="{asset("frame-check.js")}" defer></script>')
         self.process_assets = (f'<link rel="stylesheet" href="{asset("process-tree.css")}">\n'
@@ -598,7 +597,6 @@ class Site:
         creator = path.startswith(("/tools/", "/templates/", "/watch/"))
         extra_assets = ""
         if creator or path.startswith("/guides/"):
-            body = creator_library.previews(body)
             extra_assets = f'<link rel="stylesheet" href="{asset("creator-library.css")}">'
         if creator and path != creator_library.HUB and not self.extract:
             section = path.split("/")[1]
@@ -607,8 +605,6 @@ class Site:
         head_ld = "".join(ld(x) for x in [*jsonld, crumb_ld] if x)
         og_image = next((x["image"] for x in jsonld if x.get("@type") == "Article" and x.get("image")),
                         BASE + SITE["og_image"])
-        if path == creator_library.WATCH:
-            og_image = next(x["thumbnailUrl"] for x in jsonld if x.get("@type") == "VideoObject")
         doc = f"""<!doctype html>
 <html lang="{LANGS[lang]['hreflang']}">
 <head>
@@ -632,7 +628,6 @@ class Site:
 <script src="{self.language_js}" defer></script>
 {self.learning_assets if path.startswith("/guides/") else ""}
 {extra_assets}
-{self.workshop_assets if path == creator_library.WATCH else ""}
 {self.process_assets if path == "/guides/" else ""}
 {self.frame_assets if path == "/guides/foyege-ai-film/" else ""}
 {self.workshop_assets if path.startswith("/guides/") and path.split("/")[2] in (*workshops.LESSONS, workshops.CAST, learning.FIRST_FILM) else ""}
@@ -1510,7 +1505,9 @@ class Site:
         with tempfile.TemporaryDirectory(dir=WEB) as scratch:
             self.dist = Path(scratch) / "dist"
             if not extract:
-                shutil.copytree(WEB / "static", self.dist / "static")
+                # Keep the retired in-house stills, cuts, captions and scripts out of the public build.
+                shutil.copytree(WEB / "static", self.dist / "static", ignore=shutil.ignore_patterns(
+                    "drummer-*", "rehearsal*", "rain-*.png", "learning*.svg", "blocking.svg", "workshops.js"))
                 for name in ("_headers", "_routes.json"):
                     shutil.copy(WEB / name, self.dist / name)
             self.footers = {

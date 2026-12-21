@@ -11,13 +11,13 @@ FILM = "foyege-ai-film"
 # anchors so rearranging the lessons doesn't break links to individual shots.
 PROCESS = (
     ("定选题", "一张选题卡", (
-        ("两人争一个巡演名额，哪一刻最值得拍？", FILM, "story", "pitch"),
+        ("第三集为什么让观众先看见楼上的人？", FILM, "story", "pitch"),
         ("谁想要什么，谁挡着他？", "how-to-pick-short-drama-topic", 2, "pitch"),
         ("这部剧写给谁看？", "how-to-pick-short-drama-topic", 3, ""),
         ("一个点子撑得起几十集吗？", "how-to-pick-short-drama-topic", 5, "series"),
     )),
     ("写剧本", "一场能拍的戏", (
-        ("怎样把鼓手藏起笑意写成动作和台词？", FILM, "practice", "script"),
+        ("怎么把人物选择写成看得见的动作？", FILM, "practice", "script"),
         ("怎么把故事铺成 60 集大纲？", "60-episode-outline-tested", "quick-prompt", "series"),
         ("开头三秒怎么留住人？", "short-drama-hooks", 3, "hook"),
         ("场次、动作和台词按什么格式写？", "vertical-drama-script-format", "quick-prompt", "script"),
@@ -26,21 +26,21 @@ PROCESS = (
         ("交稿前怎么查出人物和情节矛盾？", "common-ai-script-problems", 8, "script"),
     )),
     ("拆分镜", "标好秒数的镜头表", (
-        ("一场 15 秒的戏怎么拆成五个镜头？", FILM, "shot-lab", "board"),
+        ("怎样把雪地戏的两次转焦写进分镜表？", FILM, "shot-lab", "board"),
         ("镜头究竟该怎么动", FILM, "camera-move", "camera"),
         ("每个镜头的景别、动作和台词怎么写？", "seedance-prompt-guide", 4, "board"),
         ("按秒写分镜，有可以照填的模板吗？", "seedance-prompt-guide", 7, "board"),
     )),
     ("定画面质感", "一张能试拍的写实底图", (
-        ("怎样让排练厅的画面有电影感？", FILM, "texture", "texture"),
+        ("弗曳哥怎么做写实人像和转脸镜头？", FILM, "texture", "texture"),
         ("皮肤像蜡像，哪些参数值得试？", FILM, "skin", "skin"),
         ("画面太平，怎么用光影拉开层次？", FILM, "light", "light"),
         ("写实底图的提示词怎么写？", FILM, "image-prompt", "image"),
     )),
     ("角色设计与场景", "试镜、定妆、场景和站位图", (
-        ("怎么定下鼓手和搭档的形象？", FILM, "casting", "casting"),
+        ("选角怎样给人物的反差留余地？", FILM, "casting", "casting"),
         ("为什么弗曳哥先定马尔芙的长相？", "character-design", "foyege", "foyege"),
-        ("同一个角色的三张脸，怎么试镜？", "character-design", "audition", "casting"),
+        ("十几个写实版本里，怎样选一张脸？", "character-design", "audition", "casting"),
         ("如何写角色卡和生图提示词？", "character-design", "brief", "casting"),
         ("换衣服和发型，怎样还认得出来？", "character-design", "costume", "casting"),
         ("需要哪些人物和场景参考图？", FILM, "assets", "reference"),
@@ -49,26 +49,26 @@ PROCESS = (
         ("两个人坐哪边，镜头摆在哪儿？", FILM, "layout", "blocking"),
         ("Seedance 拦了人脸参考图，怎么查原因？", "seedance-face-rules-tested", 4, "face"),
     )),
-    ("生成视频", "五段能剪到一起的素材", (
-        ("鼓手收住笑的四秒，怎么试拍？", FILM, "first-take", "generate"),
+    ("生成视频", "看模型输入、设置与结果", (
+        ("五秒转脸在视频面板里怎么设？", FILM, "first-take", "generate"),
         ("不同模型怎么用？按素材和镜头选", "image-to-video", "choose", "motion"),
         *((f"{label} · {goal}", f"{slug}-image-to-video",
            "prompt", slug) for slug, label, goal, _ in MODELS),
         ("图生视频怎么写动作提示词？", FILM, "beat", "motion"),
-        ("五个镜头分别用什么提示词？", FILM, "generate", "generate"),
+        ("怎样把表演动作写进提示词？", FILM, "generate", "generate"),
         ("人物一动就换脸、画面发糊，先查哪里？", FILM, "quality-check", "quality"),
         ("表情僵硬，怎么让眼神先动？", FILM, "performance", "performance"),
         ("连续切镜后，道具和人物为什么错位？", "seedance-multi-shot-tested", 4, "blocking"),
     )),
     ("剪画面和声音", "一段声画接得上的戏", (
-        ("下载五段原片，跟着剪《雨夜排练厅》", FILM, "rushes", "editing"),
-        ("“我没选上”的尾音怎么留到下一镜？", FILM, "sound", "editing"),
-        ("人声听不清，雨声断了怎么接？", FILM, "mix", "editing"),
-        ("剪掉一个反应镜头，会少看见什么？", FILM, "shot-lab", "editing"),
+        ("舞会预告为什么先拍手，再露脸？", FILM, "rushes", "editing"),
+        ("下一句已经响了，画面为什么还留在听者脸上？", FILM, "sound", "editing"),
+        ("怎样用人声和音乐表现注意力变化？", FILM, "mix", "editing"),
+        ("怎样检查还缺哪些镜头？", FILM, "review", "editing"),
     )),
-    ("调色和导出", "一部 15 秒的完整短片", (
+    ("调色和导出", "从成片检查到发布", (
         ("短片怎么导出，交片前怎么检查？", FILM, "delivery", "delivery"),
-        ("看 15 秒成片《雨夜排练厅》", FILM, "film", "delivery"),
+        ("看弗曳哥第三集雪地戏", FILM, "film", "delivery"),
         ("不同镜头的颜色怎么统一？", FILM, "grade", "grade"),
         ("交片用什么分辨率和帧率？", FILM, "export", "delivery"),
     )),
@@ -76,12 +76,12 @@ PROCESS = (
 
 REFERENCE = (
     ("模板和免费工具", "剧本、分镜、预算与接戏", (
-        ("一整集竖屏短剧怎么写？下载剧本范文和空白模板", "/templates/vertical-drama-script/", "", "script"),
+        ("看原作怎么写动作，下载剧本和分镜模板", "/templates/vertical-drama-script/", "", "script"),
         ("如何计算整部 AI 短剧制作成本？", "/tools/production-cost/", "", "cost"),
         ("怎么排每个镜头的起止时间？", "/tools/shot-duration/", "", "board"),
         ("怎么按首尾帧、角色参考、续写筛选模型？", "/tools/video-models/", "", "motion"),
         ("怎样查前后镜头的角色、服装和道具穿帮？", "/tools/character-continuity/", "", "casting"),
-        ("只给首帧和加尾帧，结果差在哪？看同步试片", "/watch/rehearsal/", "compare", "motion"),
+        ("第三集两次转焦，各让观众看见了什么？", "/watch/foyege/", "compare", "motion"),
     )),
     ("影片拆解", "弗曳哥的原片与教学", (
         ("弗曳哥的马尔芙为什么让人想追？", "character-design", "foyege", "foyege"),
@@ -122,7 +122,7 @@ REFERENCE = (
 
 TITLES = {f"/tools/{slug}/": title for slug, title, *_ in TOOLS}
 TITLES["/templates/vertical-drama-script/"] = "竖屏短剧剧本模板"
-TITLES["/watch/rehearsal/"] = "雨夜排练厅"
+TITLES["/watch/foyege/"] = "弗曳哥本人教学与原片"
 
 
 def _branch(label, outcome, questions, number=""):
@@ -151,7 +151,7 @@ def render():
       </form>
       <p class="pt-empty" role="status" hidden>没找到相关问题。换个关键词，或清空搜索查看全部步骤。</p>
       <div class="pt-columns">
-        <section class="pt-work"><h2>制作流程<small>15 秒短片《雨夜排练厅》</small></h2>{work}</section>
+        <section class="pt-work"><h2>制作流程<small>从选题到交片</small></h2>{work}</section>
         <section class="pt-reference"><h2>资料库</h2>{reference}</section>
       </div>
     </div>"""

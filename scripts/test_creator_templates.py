@@ -13,19 +13,24 @@ from locales import Body, CJK, LANGS
 
 class TemplateTests(unittest.TestCase):
     def test_episode_timing(self):
-        shots = list(kit.rows())
-        self.assertEqual(len(shots), 12)
-        last = 0
-        for index, (number, scene, start, end, seconds, *directions) in enumerate(shots, 1):
+        windows = list(kit.rows())
+        self.assertEqual(len(windows), 2)
+        self.assertIn("心灵捕手", kit.EPISODE)
+        self.assertIn(kit.ACADEMY, kit.EPISODE)
+        self.assertIn("oscars.org/", kit.ACADEMY)
+        self.assertIn("BV1bKnw6zEsV", kit.FILM)
+        self.assertEqual([row[2:5] for row in windows],
+                         [("01:58", "02:28", "30"), ("04:25", "04:43", "18")])
+        total = 0
+        for index, (number, scene, start, end, seconds, *directions) in enumerate(windows, 1):
             self.assertEqual(number, str(index))
-            self.assertRegex(scene, r"^S1-[1-3]$")
-            self.assertIn(scene.removeprefix("S") + "　", kit.EPISODE)
-            self.assertEqual(int(start), last)
+            self.assertTrue(scene.strip())
             self.assertGreater(int(seconds), 0)
-            self.assertEqual(int(start) + int(seconds), int(end))
+            self.assertEqual(int(start[:2]) * 60 + int(start[3:]) + int(seconds),
+                             int(end[:2]) * 60 + int(end[3:]))
             self.assertTrue(all(directions))
-            last = int(end)
-        self.assertEqual(last, 60)
+            total += int(seconds)
+        self.assertEqual(total, 48)
 
     def test_locale_files_match_visible_text(self):
         pages = {}
@@ -63,13 +68,34 @@ class TemplateTests(unittest.TestCase):
                 for name in ("shot-list.csv", "shot-template.csv"):
                     with (folder / name).open(encoding="utf-8-sig", newline="") as f:
                         titles, *rows = csv.reader(f)
-                    self.assertEqual(titles, [translate(x, lang, kit.PATH) for x in kit.HEADERS])
-                    self.assertEqual(len(rows), 12)
-                    for source_row, export in zip(kit.rows(), rows):
-                        if name == "shot-list.csv":
-                            self.assertEqual(export, [translate(x, lang, kit.PATH) for x in source_row])
-                        else:
-                            self.assertEqual(export, [source_row[0]] + [""] * 7)
+                    if name == "shot-list.csv":
+                        self.assertEqual(titles, [translate(x, lang, kit.PATH) for x in (*kit.HEADERS, kit.SOURCE)])
+                        self.assertEqual(len(rows), len(kit.WINDOWS))
+                        for source_row, export in zip(kit.rows(), rows):
+                            self.assertEqual(export, [translate(x, lang, kit.PATH) for x in source_row] + [kit.FILM])
+                    else:
+                        self.assertEqual(titles, [translate(x, lang, kit.PATH) for x in kit.SHOT_HEADERS])
+                        self.assertEqual(len(rows), 12)
+                        for index, export in enumerate(rows, 1):
+                            self.assertEqual(export, [str(index)] + [""] * 7)
+                for url in (kit.FILM, kit.ACADEMY, kit.FORMAT):
+                    self.assertIn(f'href="{url}"', body)
+                self.assertIn(translate(kit.SOURCE, lang, kit.PATH), unescape(body))
+                self.assertNotRegex(body, r"门后的第三声|宋岚|何满|雨夜排练厅")
+
+    def test_extract_includes_download_only_headers(self):
+        seen = set()
+
+        def translate(text, lang, path):
+            seen.add((lang, path, text))
+            return text
+
+        with tempfile.TemporaryDirectory() as scratch:
+            kit.files(SimpleNamespace(extract=True, dist=Path(scratch), catalog=SimpleNamespace(translate=translate)))
+            self.assertFalse(list(Path(scratch).iterdir()))
+        for lang in LANGS:
+            for header in kit.SHOT_HEADERS:
+                self.assertIn((lang, kit.PATH, header), seen)
 
     def test_csv_cells_are_literal(self):
         for value in (" =1+2", "+3", "-3", "\t@risk", "\r＝3", "\ufeff-1"):

@@ -71,7 +71,7 @@ def contents():
                 key = {"basics": "production", "tested": "compare", "skills": "tools"}[meta["category"]]
             routes[key].append(slug)
     if routes["cases"]:
-        # The opening study owns the illustrated cover. New studies follow by date.
+        # Feature the original study first. New studies follow by date.
         routes["cases"].sort(key=lambda slug: (slug != FIRST_FILM, guides[slug].get("updated", "")))
     else:
         del routes["cases"]
@@ -128,135 +128,14 @@ def route_menu(guides, routes):
     return "".join(out)
 
 
-def storyboard():
-    return ('<img src="/static/learning.svg" width="640" height="360" '
-            'alt="分镜示意图。夜里的楼道，送餐员低头看手机。特写，一把悬在半空的钥匙。">')
-
-
-def film_art(frame, alt, annotated=False):
-    # Keep the text in the page, where the same language catalog can translate it.
-    sprite = "/static/learning.rain.svg"
-    # Additional hand-drawn poses are exposed only in a reader-initiated preview.
-    poses = {"wide": ("speaking", "alert"), "breath": ("in", "out"),
-             "cover": ("up", "flip", "push"), "handle": ("start", "taken")}
-    beats = "".join(f'<use class="film-pose {frame}-{name}" href="{sprite}#{frame}-{name}"></use>'
-                    for name in poses.get(frame, ())) if annotated else ""
-    marks = f'<use class="film-lines" href="{sprite}#notes-{frame}"></use>' if annotated else ""
-    return (f'<svg class="film-art" viewBox="0 0 800 450" role="img" aria-label="{e(alt)}">'
-            f'<use href="{sprite}#{frame}"></use>{beats}{marks}</svg>')
-
-
-# Original training storyboard. These are exercise beats, never timecodes of the film.
-SHOTS = (
-    ("wide", 3, "0–3 秒 · 双人中景", "我没选上。",
-     "鼓手在左，搭档在右。两人之间放一把收起的伞，伞柄朝右。",
-     "镜头和眼睛一样高。左边窗光冷，右后台灯暖。分别试试说完再切和尾音跨镜，雨声从头铺到尾。"),
-    ("message", 2, "3–5 秒 · 手机特写", "你入选巡演了。",
-     "鼓手手边的手机亮了。屏幕留白，录取通知在剪辑时加上。",
-     "裁到只剩桌面和手机，观众先知道她赢了。短信另加字幕，短到两秒能读完。"),
-    ("breath", 4, "5–9 秒 · 鼓手近景", "",
-     "她松一口气，嘴角刚动，抬眼看向右侧的搭档，又收住了。",
-     "让肩膀先落，再动嘴角。视线从手机抬到画面右边，给她一拍收住笑意，别急着切走。"),
-    ("cover", 3, "9–12 秒 · 双人中近景", "",
-     "机位仍在桌子同一侧，鼓手把手机翻扣，手转向伞。",
-     "搭档留在右侧看她。等手机扣响，手刚推伞就切，下一镜接着往右推。"),
-    ("handle", 3, "12–15 秒 · 桌面特写", "",
-     "鼓手从左边推出伞柄。搭档的手在右边停了半拍，才接过来。",
-     "让推伞方向接上上一镜。留出两只手之间的空隙，等对方伸手再收尾，只留雨声。"),
-)
-
-
-def reaction_art(label, take="a", annotated=False):
-    # Only the smile changes timing. Keep the same eyeline, head and shoulders in both takes.
-    sprite = "/static/learning.rain.svg"
-    poses = ("breath-in", "breath-loose") + (
-        ("breath-smile", "breath-glance", "breath", "breath-out") if take == "a" else
-        ("breath-loose", "breath-neutral", "breath-out", "breath"))
-    still = 4 if annotated else 5
-    cels = "".join(f'<use class="reaction-cel {name}{" is-current" if i == still else ""}" '
-                   f'href="{sprite}#{name}"></use>' for i, name in enumerate(poses))
-    marks = f'<use class="film-lines" href="{sprite}#notes-breath"></use>' if annotated else ""
-    return (f'<svg class="film-art" viewBox="0 0 800 450" role="img" aria-label="{e(label)}">'
-            f'{cels}{marks}</svg>')
-
-
-def reaction_pair():
-    a, b = "A · 看见搭档就收住笑", "B · 看见搭档才笑起来"
-    steps = ("低头看手机", "肩膀放松", "留意嘴角", "眼睛先转", "再抬头", "看她有没有收住笑")
-    labels = "".join(f'<span hidden>{label}</span>' for label in steps)
-    return f"""<section class="reaction-pair" id="reaction">
-        <h3>第 3 镜 · 她朝谁笑？</h3>
-        <div class="reaction-view">
-          <figure data-take="a">{reaction_art(a)}<figcaption>{a}</figcaption></figure>
-          <figure data-take="b">{reaction_art(b, "b")}<figcaption>{b}</figcaption></figure>
-          <div class="reaction-controls" hidden>
-            <button type="button" data-run="a" data-i18n-stop="停止">播放 A · 4 秒</button>
-            <button type="button" data-run="b" data-i18n-stop="停止">播放 B · 4 秒</button>
-            <button type="button" data-run="both" data-i18n-stop="停止">一起播放 · 4 秒</button>
-            <label>拖动对比<input type="range" min="0" max="40" value="40"></label>
-            <div class="reaction-time"><time></time><span>{labels}</span></div>
-          </div>
-        </div>
-        <p>B 容易让人以为她在嘲笑搭档。试把“看向搭档，露出笑意”改成“低头时嘴角轻轻抬起，眼睛先转，头再跟上，看见搭档就抿回笑”。</p>
-        <p>这组手绘分镜只示意剪辑节奏，未调用视频模型。</p>
-      </section>"""
-
-
-def shot_lab():
-    tabs, frames = [], []
-    for number, (frame, seconds, name, line, alt, tip) in enumerate(SHOTS, 1):
-        tabs.append(f'<button type="button" aria-controls="shot-{number}" aria-label="{name}">{number:02}</button>')
-        caption = f'<span class="film-sub">{line}</span>' if line else ""
-        art = reaction_art(alt, annotated=True) if frame == "breath" else film_art(frame, alt, annotated=True)
-        frames.append(f"""<figure id="shot-{number}" data-seconds="{seconds}">
-          <div class="film-still">{art}{caption}</div>
-          <figcaption><b>{name}</b><p>{alt}</p><p>{tip}</p></figcaption>
-        </figure>""")
-    return f"""<section class="film-lab">
-      <h3 id="shot-lab">镜头图解 · 雨夜排练厅</h3>
-      <p>两位乐手争一个巡演名额。保留鼓手的反应镜头，观众才能看到她从高兴到收住笑的变化。</p>
-      <div class="film-board">
-        <div class="film-tabs" hidden>
-          {"".join(tabs)}
-          <label><input type="checkbox"> 显示光线和视线</label>
-        </div>
-        <div class="film-controls" hidden>
-          <button class="btn" type="button" data-play="full" data-i18n-stop="停止">播放 15 秒</button>
-          <button class="btn" type="button" data-play="short" data-i18n-stop="停止">跳过第 3 镜播 11 秒</button>
-          <label><input type="checkbox" data-audio autocomplete="off"> 开启模拟音效</label>
-          <label><input type="checkbox" data-bridge checked> 让尾音跨镜</label>
-        </div>
-        <div class="film-cues" hidden>
-          <div class="film-track" aria-hidden="true"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><i></i></div>
-          <div class="film-word"><b>“上”的尾音</b><span>+0.4″</span></div>
-          <div class="film-impact">手机扣桌</div>
-        </div>
-        {"".join(frames)}
-      </div>
-      <p class="film-audio-note" hidden>图解和声音都是本站的模拟示范。打开音效，听雨声和手机扣桌声。短音代替“上”的尾音，勾选跨镜后，它会在手机出现后再响 0.4 秒。</p>
-      <p class="film-audio-error" role="status" hidden>当前浏览器无法播放模拟音效，仍可看画面和声音标记。</p>
-      <details class="film-compare">
-        <summary>剪掉反应镜头，会少看见什么？</summary>
-        <p>短信后直接切到扣手机和递伞，她看起来一直在替搭档着想。多留四秒，观众才有机会看到她先松了口气。把片子给朋友看，不解释，听听他怎么说。</p>
-      </details>
-      {reaction_pair()}
-    </section>"""
-
-
 def film_shelf(guides, cases):
     feature, *others = cases
-    image = ""
-    demo = ""
-    if feature == FIRST_FILM:
-        image = ('<img src="/static/drummer-night.png" width="1672" height="941" loading="lazy" '
-                 'alt="雨夜排练厅，左侧窗光落在女鼓手脸上，右侧几根短发被暖灯照亮。">')
-        demo = f'<a href="{guide_url(feature, "texture")}">学做写实近景 →</a>'
+    demo = ('<a href="/watch/foyege/#skin">看弗曳哥本人教学 →</a>' if feature == FIRST_FILM else "")
     more = "".join(f'<li><a href="{guide_url(s)}">{e(guides[s]["title"])}</a></li>' for s in others)
     return f"""<section id="cases" class="film-shelf">
         <h2>{ROUTES["cases"][1]}</h2>
         <div class="film-lead">
           <a href="{guide_url(feature)}">
-            {image}
             <h3>{e(guides[feature]["title"])}</h3>
           </a>
           <div class="learn-row">
@@ -277,7 +156,7 @@ def film_related(guides, cases, key):
 
 
 def tool_picker(site, lang):
-    sample = e(site.write_href(lang, "sds-guide-pick-scene", "sample/storyboard"))
+    sample = creator_library.TEMPLATE + "#storyboard"
     agent = site.fill("{{agent}}", lang)
     return f"""<section id="pick" class="learn-picker">
         <h2>我该用什么？</h2>
@@ -308,7 +187,7 @@ def resources(site, lang, extra=""):
         links = "".join(f'<li><a href="{guide_url(slug, f"part-{n}")}">{title}</a></li>'
                         for title, slug, n in rows)
         groups += f'<h3>{label}</h3><ul>{links}</ul>'
-    sample = e(site.write_href(lang, "sds-guide-sample", "sample/storyboard"))
+    sample = creator_library.TEMPLATE + "#storyboard"
     return f"""<aside class="learn-resources" id="resources">
         {groups}
         <h3>选工具</h3>
@@ -385,20 +264,19 @@ def guides_index(site, lang):
     title = "AI 影片学习中心"
     cases = routes.get("cases", [])
     watch = f'<a class="film-jump" href="{guide_url(cases[0])}">弗曳哥 · 电影质感</a>' if cases else ""
-    cover = f"""
-        <a class="learn-cover" href="{guide_url("vertical-drama-script-format", "part-1")}">
-          {storyboard()}
+    cover = """
+        <a class="learn-cover" href="/watch/foyege/#turn">
           <div>
-            <span>剧本选读 · 分镜示意</span>
-            <p>外卖员发现，这个月送的每一单，备注都是死人的遗言。</p>
-            <span>读这一场戏 →</span>
+            <span>弗曳哥本人教学 · 04:50</span>
+            <p>一张人像怎么变成五秒转脸镜头？</p>
+            <span>看参考图和视频设置 →</span>
           </div>
         </a>
     """
     body = f"""<div class="learning learn-index">
       <div class="learn-row learn-mast">
         {site.h1(lang, title)}
-        <nav><a href="/watch/rehearsal/">看 15 秒成片</a><a href="/templates/vertical-drama-script/">剧本和分镜模板</a><a href="/tools/">免费创作工具</a>{watch}<a href="#library">全部教程</a><a href="#pick">选 Skill</a></nav>
+        <nav><a href="/watch/foyege/">看本人教学</a><a href="/templates/vertical-drama-script/">剧本和分镜模板</a><a href="/tools/">免费创作工具</a>{watch}<a href="#library">全部教程</a><a href="#pick">选 Skill</a></nav>
       </div>
       <p class="learn-return" hidden>最近查看 <a></a></p>
       {process_tree.render()}
@@ -423,7 +301,7 @@ def guides_index(site, lang):
       {writing_desk(site, lang, "index")}
     </div>"""
     site.page(lang, "/guides/", title="AI 短剧制作教程：剧本、分镜与图生视频",
-              description="从剧本到剪辑，按制作步骤查教程。看 15 秒成片，下载首帧和原片，按视频模型复制提示词。",
+              description="从剧本到剪辑，按制作步骤查教程。看弗曳哥本人演示，按七种视频模型查输入方式、提示词和官方案例。",
               lastmod=max(["2026-12-21", *(g.get("updated", "") for g in guides.values())]),
               body=body, crumbs=[("教程", "/guides/")], wide=True)
 
@@ -560,9 +438,7 @@ def example_block(guide):
         return ""
     return f"""
       <div class="learn-example">
-        <div class="learn-row"><h3>示例</h3><div class="learn-actions">
-          {copy_button("example", "复制示例")}{edit_button("example")}
-        </div></div>
+        <div class="learn-row"><h3>对照原作</h3><a href="#sources">查出处</a></div>
         <p id="example">{e(text)}</p>
       </div>"""
 
@@ -591,17 +467,13 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
     i = group.index(slug)
     goal = e(guide.get("goal") or fields["description"])
     updated = e(fields.get("updated") or site.d.updated)
-    body = workshops.render(body)
+    body = body.replace("<!-- video-menu -->", workshops.menu())
     cinema = slug == FIRST_FILM
     if cinema:
-        body = body.replace("<!-- shot-lab -->", shot_lab(), 1)
         body, links = film_steps(body)
     else:
         body, links = section_links(body)
     body = excerpts(body, slug)
-    if slug == "vertical-drama-script-format":
-        body = body.replace('</h2>', f"""</h2>
-          <figure>{storyboard()}<figcaption>分镜示意 · 先看人，再切到钥匙。</figcaption></figure>""", 1)
     draft = key in ("storyboard", "cases", "video", "casting") or slug in ("vertical-drama-script-format", "common-ai-script-problems")
     shortcuts = ""
     for rows in RESOURCES.values():
@@ -619,7 +491,7 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
         if key in ("video", "casting"):
             if index < 0:
                 return '<a href="/guides/#process-tree">← 返回制作流程</a>'
-            return '<a href="/guides/foyege-ai-film/#first-take">回到雨夜戏拍第三镜 →</a>'
+            return '<a href="/guides/foyege-ai-film/#first-take">看弗曳哥演示转脸镜头 →</a>'
         if key == "cases":
             if index < 0:
                 return '<a href="/guides/#cases">← 返回影片拆解</a>'
@@ -631,28 +503,28 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
     if cinema:
         primary = ('<a class="btn primary" href="#image-prompt">生图提示词</a>'
                    '<a href="#beat">视频提示词</a><a href="#models">模型参数</a><a href="#casting">角色设计</a>'
-                   '<a href="#film">看 15 秒成片</a><a href="#motion">看试片</a>'
-                   '<a href="#quality-check">排错</a><a href="#story">制作流程</a>')
+                   '<a href="/watch/foyege/#skin">看本人教学</a>'
+                   '<a href="#story">制作流程</a>')
         body = body.replace("<!-- script-desk -->", example_block(guide) + desk, 1)
         desk = ""
     else:
         if key in ("video", "casting") and not guide.get("prompt"):
             if slug == workshops.HUB:
-                primary = '<a href="#choose">模型参数</a><a href="#inputs">首帧与尾帧</a><a href="#samples">看试片</a>'
+                primary = '<a href="#choose">模型参数</a><a href="#inputs">首帧与尾帧</a><a href="#samples">看案例</a>'
             elif key == "casting":
                 primary = ('<a href="#audition">选角提示词</a><a href="#costume">换装</a>'
                            '<a href="#foyege">弗曳哥选角分析</a>')
             else:
                 primary = ('<a href="#prompt">提示词</a><a href="#start">参数和首帧</a>'
-                           '<a href="#shoot">正片第三镜</a><a href="/guides/image-to-video/#choose">切换模型</a>')
+                           '<a href="#shoot">看案例</a><a href="/guides/image-to-video/#choose">切换模型</a>')
                 if slug == "grok-image-to-video":
-                    primary += '<a href="#compare">看试片</a>'
+                    primary += '<a href="#compare">首尾帧与参考图</a>'
             body = '<span id="practice"></span>' + body
         elif guide.get("prompt"):
             primary = shortcuts
             body = (quick_answer(guide) + '<details class="guide-notes" id="notes">'
                     '<summary>详细步骤与依据</summary>' + body + '</details>')
-            links = '<li><a href="#quick-prompt">操作与示例</a></li>' + links
+            links = '<li><a href="#quick-prompt">操作与出处</a></li>' + links
         else:
             primary = shortcuts
             body = '<div id="practice">' + example_block(guide) + '</div>' + body
@@ -662,7 +534,7 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
     if slug == "seedance-multi-shot-tested":
         primary = '<a href="cut-times.csv" download>下载 11 个切点的实测表</a>' + primary
     if slug in ("vertical-drama-script-format", "write-script-with-ai"):
-        primary = '<a href="/templates/vertical-drama-script/">下载一集剧本和分镜模板</a>' + primary
+        primary = '<a href="/templates/vertical-drama-script/">下载空白剧本和分镜表</a>' + primary
     if slug == workshops.HUB:
         primary = '<a href="/tools/video-models/">筛选视频模型</a>' + primary
     if slug == "ai-script-cost-and-wait":

@@ -35,7 +35,7 @@ updated: 2026-12-20
 <p>项目页标了最近更新日期，超过 180 天没更新的会加提示。视频模型更新很快，给旧版本模型写的提示词可能已经过时。</p>
 
 <h2>让 agent 帮你挑</h2>
-<p>这份清单本身也是一个 skill。装上 <code>short-drama-skill-finder</code>，直接问你的 agent，比如「我用 Codex，想把小说改编成竖屏短剧，再出 Seedance 分镜，装哪个 skill？」。它会读本站的 <a href="/data.json">data.json</a>，按上面几件事筛出 3 到 5 个，并附上安装命令、许可证和更新时间。</p>
+<p>让 agent 读取【候选项目的 README 和许可文件】，按【目标交付物、模型、语言和用途】逐项筛选，列出依据，未写明的项目单列。也可以安装清单里的 <code>short-drama-skill-finder</code>，让它从 <a href="/data.json">data.json</a> 查找匹配项目。</p>
 <pre><code>npx skills add UnderleveledBuilder/awesome-short-drama-skills</code></pre>
 
 <h2>挑好之后</h2>

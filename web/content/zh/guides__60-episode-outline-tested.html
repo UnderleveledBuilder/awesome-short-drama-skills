@@ -1,7 +1,7 @@
 <!--
 title: 60 集短剧大纲怎么铺？20 个 skill 和不装的写同一个故事，盲比结果
 seo_title: 60 集短剧大纲怎么写？20 个 Skill 盲测
-description: 用同一张选题卡生成 63 份大纲。附分段提示词、评审分歧和每五集推进一次冲突的例子。
+description: 同一张选题卡下的 63 份大纲怎样安排转折和信息揭晓？附两位评审的分歧、分段提示词和实测表。
 crumb: 60 集骨架谁写得好
 kind: 实测
 updated: 2026-12-20
@@ -13,7 +13,7 @@ write_note: 写一句话：谁，想要什么，被什么拦着。{{agent}}每�
 <h2>怎么测的</h2>
 <ul>
   <li><strong>时间</strong>：骨架是 2026 年 10 月 31 日写的。</li>
-  <li><strong>题目</strong>：一张选题卡《验尸官的婚礼》，女频悬疑复仇。一句话卖点是：“被退婚的女法医去参加前未婚夫的婚礼，一眼认出新郎是替身：真新郎三年前就躺在她的解剖台上。”卡上还写了七个人物、故事靠什么往前推、结局。要交的是全剧骨架，也就是<a href="/glossary/#episode-outline">分集大纲</a>上面那一层：“整部剧怎么走，用来管住后面的分集大纲和剧本”。要拍成 60 集竖屏<a href="/glossary/#micro-drama">短剧</a>，每集 1 到 2 分钟，全部由 AI 拍；只交骨架，3000 字以内。</li>
+  <li><strong>题目</strong>是同一份悬疑复仇选题卡，给定七位人物、推进方式和结局。规划 60 集竖屏<a href="/glossary/#micro-drama">短剧</a>，每集 1 到 2 分钟，全程 AI 制作。只交指导<a href="/glossary/#episode-outline">分集大纲</a>的骨架，限 3,000 字。</li>
   <li><strong>谁参赛</strong>：前两轮实测过的 20 个 <a href="/glossary/#agent-skill">skill</a> 全部参加，加 1 个不装 skill 的对照组，共 21 个参赛者。</li>
   <li><strong>同一个环境</strong>：都用 Claude Code、Claude Opus 5.5、高档思考。开场指令是同一句话（有入口的 skill 开头多一个入口名；1 个没有单一入口的，写成“用已安装的 skill”），固定回复一字不差，变量只有装了哪个 skill。每个参赛者写 3 次，63 份全部保留，不挑。不能联网。</li>
   <li><strong>怎么比</strong>：骨架去掉仓库名、skill 名和作者名，随机编号。21 个参赛者两两比，每对比 3 次（第 n 次对第 n 次），共 630 对稿子；每对把先后顺序对调再判一次，共 1,260 场。两种顺序都赢才算赢，一胜一负算平；赢记 1 分，平记 0.5 分，每个参赛者比 60 次，满分 60。</li>
@@ -29,28 +29,28 @@ write_note: 写一句话：谁，想要什么，被什么拦着。{{agent}}每�
   <thead><tr><th>参赛者</th><th>Opus 名次（积分）</th><th>GPT 名次（积分）</th><th>对不装的 3 次</th></tr></thead>
   <tbody>
     <tr><th colspan="4">两位评审都排进前五（4 个）</th></tr>
-    <tr><td><a href="https://github.com/Tomsawyerhu/Chinese-WebNovel-Skill">Chinese-WebNovel-Skill</a></td><td>第 3（45）</td><td>第 1（57）</td><td>3-0-0 / 3-0-0</td></tr>
+    <tr><td>Chinese-WebNovel-Skill</td><td>第 3（45）</td><td>第 1（57）</td><td>3-0-0 / 3-0-0</td></tr>
     <tr><td><a href="/skills/zhu5859243-free/hongguo-shortdrama-screenwriting/">hongguo-shortdrama-screenwriting</a></td><td>第 1（51）</td><td>第 4（46）</td><td>3-0-0 / 2-0-1</td></tr>
     <tr><td><a href="/skills/adoria111/emma-screenwriting-skills/">emma-screenwriting-skills</a></td><td>第 2（46.5）</td><td>第 2（47.5）</td><td>2-1-0 / 2-1-0</td></tr>
     <tr><td><a href="/skills/lixiaoxiao9888-create/short-drama-factory/">short-drama-factory</a></td><td>并列第 4（42.5）</td><td>第 5（43）</td><td>2-0-1 / 1-1-1</td></tr>
     <tr><th colspan="4">两位评审说法不一（10 个），和对照组</th></tr>
     <tr><td><a href="/skills/hao0321/ai-short-drama/">ai-short-drama</a></td><td>并列第 13（26.5）</td><td>第 3（47）</td><td>0-2-1 / 2-0-1</td></tr>
     <tr><td><a href="/skills/jtydhr88/screenwriting-skills/">screenwriting-skills</a></td><td>并列第 4（42.5）</td><td>并列第 11（29）</td><td>2-1-0 / 0-1-2</td></tr>
-    <tr><td><a href="https://github.com/xindoo/sumeru">sumeru</a></td><td>并列第 7（37）</td><td>第 6（34）</td><td>2-1-0 / 2-1-0</td></tr>
-    <tr><td><a href="https://github.com/tance-mang/chinese-webnovel-skills">chinese-webnovel-skills</a></td><td>第 9（36.5）</td><td>第 10（29.5）</td><td>2-0-1 / 1-1-1</td></tr>
+    <tr><td>sumeru</td><td>并列第 7（37）</td><td>第 6（34）</td><td>2-1-0 / 2-1-0</td></tr>
+    <tr><td>chinese-webnovel-skills</td><td>第 9（36.5）</td><td>第 10（29.5）</td><td>2-0-1 / 1-1-1</td></tr>
     <tr><td><a href="/skills/0xsline/short-drama/">0xsline/short-drama</a></td><td>第 6（38.5）</td><td>第 13（27）</td><td>2-1-0 / 1-2-0</td></tr>
-    <tr><td><a href="https://github.com/qingyabailu-git/webfiction-write">webfiction-write</a></td><td>第 10（34）</td><td>第 9（30）</td><td>1-1-1 / 0-3-0</td></tr>
+    <tr><td>webfiction-write</td><td>第 10（34）</td><td>第 9（30）</td><td>1-1-1 / 0-3-0</td></tr>
     <tr><td><a href="/skills/shanyin-ai/shanyin-screenwriting-master/">shanyin-screenwriting-master</a></td><td>并列第 7（37）</td><td>第 15（23）</td><td>2-0-1 / 1-0-2</td></tr>
-    <tr><td><a href="https://github.com/zenstory-ai/oh-story-claudecode">oh-story-claudecode</a></td><td>第 11（32）</td><td>第 16（22.5）</td><td>0-3-0 / 1-0-2</td></tr>
+    <tr><td>oh-story-claudecode</td><td>第 11（32）</td><td>第 16（22.5）</td><td>0-3-0 / 1-0-2</td></tr>
     <tr><td><a href="/skills/zenstory-ai/drama-skills/">drama-skills</a></td><td>第 12（28）</td><td>第 14（25.5）</td><td>1-2-0 / 1-1-1</td></tr>
     <tr><td><a href="/skills/lixiaoxiao9888-create/manju-laoli-skill/">manju-laoli-skill</a></td><td>并列第 18（14）</td><td>第 7（31）</td><td>0-1-2 / 1-1-1</td></tr>
     <tr><td><strong>对照组（不装 skill）</strong></td><td>并列第 13（26.5）</td><td>第 8（30.5）</td><td></td></tr>
     <tr><th colspan="4">两位评审都排在不装后面（6 个）</th></tr>
-    <tr><td><a href="https://github.com/lingfengQAQ/webnovel-writer">webnovel-writer</a></td><td>第 16（21.5）</td><td>并列第 11（29）</td><td>0-2-1 / 0-2-1</td></tr>
-    <tr><td><a href="https://github.com/LanyXiaosheng/bookflow-skill">bookflow-skill</a></td><td>第 17（17）</td><td>第 17（21）</td><td>0-3-0 / 1-1-1</td></tr>
-    <tr><td><a href="https://github.com/dama-cyber/Distilled-Novel-Toolbox">Distilled-Novel-Toolbox</a></td><td>第 15（23）</td><td>第 21（10.5）</td><td>0-2-1 / 0-0-3</td></tr>
+    <tr><td>webnovel-writer</td><td>第 16（21.5）</td><td>并列第 11（29）</td><td>0-2-1 / 0-2-1</td></tr>
+    <tr><td>bookflow-skill</td><td>第 17（17）</td><td>第 17（21）</td><td>0-3-0 / 1-1-1</td></tr>
+    <tr><td>Distilled-Novel-Toolbox</td><td>第 15（23）</td><td>第 21（10.5）</td><td>0-2-1 / 0-0-3</td></tr>
     <tr><td><a href="/skills/eternityspring/shuohao-skills/">shuohao-skills</a></td><td>第 21（6.5）</td><td>第 18（20）</td><td>0-1-2 / 1-1-1</td></tr>
-    <tr><td><a href="https://github.com/xiaofeng-928/chinese-longnovel-skill">chinese-longnovel-skill</a></td><td>并列第 18（14）</td><td>第 20（12）</td><td>0-1-2 / 1-0-2</td></tr>
+    <tr><td>chinese-longnovel-skill</td><td>并列第 18（14）</td><td>第 20（12）</td><td>0-1-2 / 1-0-2</td></tr>
     <tr><td><a href="/skills/catyiqian/qianqianwriting/">qianqianwriting</a></td><td>第 20（10.5）</td><td>第 19（15）</td><td>0-1-2 / 0-1-2</td></tr>
   </tbody>
 </table>
@@ -58,10 +58,10 @@ write_note: 写一句话：谁，想要什么，被什么拦着。{{agent}}每�
 
 <h2>两位评审都认的四个，怎么铺 60 集</h2>
 <ul>
-  <li><strong>hongguo-shortdrama-screenwriting</strong>：60 集分三个单元，每三到五集一个回合，每个回合填三格：亮什么证据、对手怎么反制、停在哪。第 2 次骨架的第一个回合是第 1 到 3 集：证据是“交换戒指时新郎摘下手套，左手虎口光洁”，停在“旧初检记录：虎口旧疤 3 厘米，右手握着金属碎片”。它还定了“每集有一次反制，手段不重样”。短处：后段关键证据来得巧，比如修好的旧手机里正好有录音。</li>
-  <li><strong>Chinese-WebNovel-Skill</strong>：先把三年前的真相写死，再按幕排。第 1 次的骨架把卡点钉在第 10、22、36、50 集，规矩是“必须换局，不能只留悬念”。比如第 22 集，女主唯一的内应翻出当年的鉴定书，看见签字的人是她，转身走了。它还列了一张表，每条信息观众第几集知道、角色第几集知道。短处：有一次把录音藏到第 51 集才放出来，评审说像临近结尾才给答案。</li>
-  <li><strong>emma-screenwriting-skills</strong>：先定一套每集都要守的“发动机”：女主拿出证据，对方毁证或抹黑，她靠专业赢下这一局，同时付出代价。再锁住谁在第几集知道什么。第 2 次的骨架写：替身的事观众和女主第 1 集一起知道，死者是谁第 20 集一起知道，凶手是谁观众比女主早 3 集知道。短处：中段推进慢。</li>
-  <li><strong>short-drama-factory</strong>：三个单元、18 个回合，约三集一个回合，每个回合写明亮什么证据、对手怎么反扑、怎么收。短处：主评审说它有一次“用了 1–21 集只回答一个问题”，就是新郎是不是假的，而这件事观众第 1 集就知道了。</li>
+  <li><strong>hongguo-shortdrama-screenwriting</strong> 分三个单元，每三到五集列证据、反制、悬念。第二次把第 1 到 3 集编为一组，后段有证据出现得太巧。</li>
+  <li><strong>Chinese-WebNovel-Skill</strong> 首次把卡点排在第 10、22、36、50 集，并分列观众和角色获知真相的时间。另一次到第 51 集才给关键证据，评审认为偏晚。</li>
+  <li><strong>emma-screenwriting-skills</strong> 第二次在第 1 和 20 集同步揭晓两条信息，另一条让观众比主角早 3 集知道。中段推进较慢。</li>
+  <li><strong>short-drama-factory</strong> 分三个单元、18 个回合，平均约三集一回。主评审指出，一次运行的第 1 到 21 集反复回答同一个问题。</li>
 </ul>
 <p>两位评审的第一名不一样：Opus 是 hongguo，GPT 是 Chinese-WebNovel-Skill。这四个去掉超字数稿子参与的场次重算，仍在两位评审各自的前五。</p>
 
@@ -74,15 +74,15 @@ write_note: 写一句话：谁，想要什么，被什么拦着。{{agent}}每�
 <p>这不等于它们没用。它们多是总纲式的写法，长处在别处：bookflow-skill 先补设定里的漏洞，chinese-longnovel-skill 把揭示顺序锁死，shuohao-skills 把<a href="/glossary/#shuangdian">爽点</a>钉到具体集数。后面还有人或 AI 逐集补细的流程，用得上它们。这一轮的评审偏爱拿来就能往下拆的稿子。</p>
 
 <h2>不装 skill，AI 自己怎么铺</h2>
-<p>对照组三次都先把前史写死（它叫“底层真相”或“底层设定”），再分 4 到 6 幕按区间概述。第 1 次还给自己定了每集三件套：一件能拍特写的证据，对手反扑一次，结尾留<a href="/glossary/#hook">钩子</a>。两位评审都认它逻辑扎实，比如第 1 次补上了“那时沈家说沈峥在国外，还在给她发消息”，所以女主没把尸体和未婚夫连起来。短处是按区间一笔带过：同一份骨架里，第 2 到 6 集只有一行。</p>
+<p>对照组三次都先定前史，再分 4 到 6 幕概述。两位评审认可它的逻辑，但第一次的第 2 到 6 集只有一行。</p>
 <p>三次合计它最便宜：各约 4 分钟，折算 0.61 到 0.72 美元，合计 2.02 美元。单看一次，更快更便宜的也有：qianqianwriting 的第 3 次是 3 分钟、0.60 美元。</p>
 
 <h2>装不装 skill 都踩的四个坑</h2>
 <ol>
-  <li><strong>拿十几集去证明观众已经知道的事。</strong>卡上写明女主一眼认出新郎是替身，不少骨架接着用十几二十集去证明这一点，对照组也是。写微短剧剧本的教程里也有同样的提醒：StudioBinder 2026 年 11 月的文章说，很多竖屏剧花三十集问同一个问题。</li>
-  <li><strong>选题卡的洞没人补。</strong>卡上说她三年前解剖过一具无名男尸，那就是她未婚夫，却没说她当时为什么没认出来。补上的加分，没补的扣分。</li>
+  <li><strong>反复论证同一件事。</strong>开头已经揭晓的信息，后面又用十几集证明。</li>
+  <li><strong>没有补全前因。</strong>原始选题缺少人物未能认出对方的原因，评审会检查大纲有没有补上。</li>
   <li><strong>关键证据来得太巧，而且巧到一块儿去了。</strong>21 个参赛者里过半被两位评审扣过这一条。我们按原稿搜了一遍：63 份里至少 15 份（来自 11 个参赛者）让死者把证据留在女主戴的那块旧表里，其中 11 份写的是表里藏着一张存储卡。卡上只说她戴着一块男式旧机械表，结局把表放在墓前。对照组的三份没有这样写。</li>
-  <li><strong>中点反转人人一样。</strong>几乎所有骨架都在第 30 集前后写了同一种反转：她刚赢一局，自己签的那份假报告就被翻出来反咬她。卡上本来就埋了这一笔，对照组也这么写，这不是 skill 带来的差别。另外，63 份里有 28 份用了“倒计时”这个词，评审常提到的是股份交割日。</li>
+  <li><strong>中段转折雷同。</strong>几乎所有骨架都在第 30 集前后沿用了题目给的反转。63 份里有 28 份用了“倒计时”这个词。</li>
 </ol>
 
 <h2>两位评审的口味差在哪</h2>
@@ -92,7 +92,7 @@ write_note: 写一句话：谁，想要什么，被什么拦着。{{agent}}每�
 <p>下面几条是我们从两位评审都同意的地方读出来的，没有单独测过照做以后剧会不会更好看。</p>
 <ol>
   <li><strong>先把底牌写死。</strong>真相是什么、谁在第几集知道。这四个和对照组的 15 份稿子，开头都有一段写死的前史，长的一整节，短的一两行。</li>
-  <li><strong>拆到三五集一个回合。</strong>每个回合写清：亮出什么、对手怎么挡、主角付了什么、停在哪。只写“第 11 到 25 集：翻案”，往下写的人或 AI 只能自己编。</li>
+  <li><strong>三到五集一组。</strong>分别记下新发现、阻碍、代价和未解的问题。</li>
   <li><strong>卡点钉到集数，那一集要换局。</strong>局面变了，不只是留一个悬念。<a href="/glossary/#paywall-point">付费卡点</a>放第几集，先问你要投的平台。</li>
   <li><strong>数一数同一个问题问了几集。</strong>观众第 1 集就知道的事，别再证明二十集。</li>
   <li><strong>量一量低谷多长。</strong>两位评审都点名的是连着 15 集只输不赢。</li>

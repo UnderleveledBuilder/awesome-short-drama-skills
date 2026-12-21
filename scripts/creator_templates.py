@@ -1,4 +1,4 @@
-"""Printable script and shot list. Render and export the same localized lines."""
+"""Script and shot-list worksheets, with independently sourced reading notes."""
 from __future__ import annotations
 
 import csv
@@ -7,59 +7,36 @@ from html import escape as e
 from locales import LANGS
 
 PATH = "/templates/vertical-drama-script/"
-EPISODE = """《门后的第三声》 第 1 集
-人物：何满，外卖员。宋岚，704 室住户。
+ACADEMY = "https://www.oscars.org/sites/oscars/files/complete_screen_writing_activities_guide.pdf#page=6"
+FORMAT = "https://www.oscars.org/nicholl/screenwriting-resources"
+FILM = "https://www.bilibili.com/video/BV1bKnw6zEsV/"
 
-1-1　内　夜　七楼走廊
+# Keep the established download URL. The notes summarize the Academy's
+# excerpt, so the download also needs its own attribution and source.
+EPISODE = f"""《心灵捕手》剧本读法
+美国电影艺术与科学学院编剧教材 · 活动 2
+以下是对教材节选的概述，台词只记大意。
 
-△ 何满左手拎着一袋面，右手举起手机，对了对门牌。
+场景
+内景，肖恩的办公室，白天。
 
-【订单备注】敲两下，等一秒，再敲一下。
+动作
+肖恩坐在桌后。威尔端详墙上的画，画里一艘旧帆船正遇上暴风雨。
 
-△ 何满收起手机，照着敲。门猛地拉开一条缝。
+对白
+威尔问画是不是肖恩画的。肖恩答了，反问威尔画不画画。
 
-宋岚：谁教你这么敲的？
+读法
+先写威尔在看什么，再让他发问。哪怕第一句不点出帆船，观众也知道他指什么。
 
-何满：点面的人。您看。
+{ACADEMY}"""
 
-△ 何满掏出手机，指给她看下单人的号码。
-
-宋岚：这是我老公的号。
-
-△ 她抬起头。
-
-宋岚：他上周就死了。
-
-1-2　内　夜　704 室玄关
-
-△ 手机一震。
-
-【新备注】钥匙在碗底。
-
-△ 宋岚接过袋子，双手托起面碗。碗底粘着一把系红绳的铜钥匙。
-
-宋岚：这根绳是我系的。下葬那天，我把它放进了他口袋。
-
-△ 她身后，卧室里传来两下敲门声。隔了一秒，又一下。
-
-1-3　内　夜　卧室门外
-
-△ 宋岚放下面碗，扯下钥匙，奔向卧室。何满跟上。
-
-△ 钥匙刚插进锁眼，何满的手机又震了一下。
-
-【新备注】别开门。里面那个人杀了我。
-
-何满：别开！
-
-△ 咔哒。切黑。"""
-
-BLANK = """《片名》 第 1 集
+BLANK = """《片名》 第 [集数] 集
 人物：[姓名、身份、与对方的关系]
 
 1-1　[内或外]　[日或夜]　[地点]
 
-△ [开场，人物正在做什么？]
+△ [人物正在做什么？]
 
 [人物名]：[台词]
 
@@ -67,42 +44,31 @@ BLANK = """《片名》 第 1 集
 
 1-2　[内或外]　[日或夜]　[地点]
 
-△ [出现什么证据，让人物改变主意？]
+△ [另一人的反应]
 
 [人物名]：[台词]
 
-1-3　[内或外]　[日或夜]　[地点]
+【音效】[画面内外的声音]"""
 
-△ [人物做出选择，留下一个还没揭晓的结果]
-
-【音效】[切黑前的最后一声]"""
-
-# One cut list drives both the visible timing and the spreadsheet. The time
-# estimates are editorial choices, not measurements of a generated video.
-HEADERS = ("镜号", "场次", "起始秒", "结束秒", "时长（秒）", "景别与机位", "画面与动作", "对白与声音")
-SHOTS = (
-    (1, 4, "手部特写", "手机占下半屏，上方露出 704 门牌。", "屏显敲门的三步备注。"),
-    (1, 4, "侧面近景", "何满把手机放进口袋，右手抬到门边。", "敲两下，停一秒，再敲一下。"),
-    (1, 5, "门内反打", "门开一条缝，宋岚盯住何满的手。", "宋岚追问敲门暗号。"),
-    (1, 5, "越肩近景", "从宋岚肩后拍何满亮出订单。", "何满请她看下单人的号码。"),
-    (1, 6, "正面近景", "宋岚从屏幕抬眼看向何满。", "宋岚认出号码，停顿，说出死讯。"),
-    (2, 4, "插入特写", "画面停在手机上的新备注。", "震动。屏显钥匙在碗底。"),
-    (2, 6, "低机位特写", "宋岚接过袋子，托起面碗，红绳垂下来。", "塑料袋的窸窣声。"),
-    (2, 6, "侧面近景", "宋岚用拇指拨动钥匙上的红绳。", "宋岚说出下葬当天的事。"),
-    (2, 4, "固定中景", "宋岚回头，身后卧室的门紧闭。", "重复第 2 镜的三下敲门声。"),
-    (3, 6, "背后跟拍", "宋岚搁碗、撕下钥匙，冲向卧室。何满跟上。", "胶带撕开，脚步声逼近。"),
-    (3, 4, "极近特写", "钥匙插进锁眼，红绳绕在指间。", "金属摩擦，手机震动。"),
-    (3, 6, "手机特写", "新备注占满画面。最后一秒切黑。", "读完警告后，何满喊停，门锁咔哒一响。"),
+# The source intervals are viewing windows, not consecutive edit decisions.
+# Both the browser timer and the download derive their lengths from these.
+HEADERS = ("片段", "场景", "原片开始", "原片结束", "时长（秒）", "焦点变化", "画面与动作", "复看提示")
+WINDOWS = (
+    ("雪地", 118, 148, "前景两人转向石栏后方",
+     "石栏后的马尔芙变清晰，哈利随后抬头。", "对照 02:03 和 02:08。谁先发现她，观众还是哈利？"),
+    ("片尾", 265, 283, "眼镜转向人群",
+     "哈利的眼镜变虚，马尔芙在人群里抬眼。", "对照 04:27 和 04:32。观众这次跟着谁的视线？"),
 )
+SOURCE = "弗曳哥 · 第三集 · 看片区间，非逐镜切点"
+SHOT_HEADERS = ("镜号", "场次", "起始秒", "结束秒", "时长（秒）", "景别与机位", "画面与动作", "对白与声音")
 
 
 def rows():
-    start = 0
-    for number, (scene, seconds, framing, picture, sound) in enumerate(SHOTS, 1):
-        end = start + seconds
-        # A bare 1-2 becomes a calendar date in many spreadsheet imports.
-        yield (str(number), f"S1-{scene}", str(start), str(end), str(seconds), framing, picture, sound)
-        start = end
+    def clock(seconds):
+        return f"{seconds // 60:02}:{seconds % 60:02}"
+
+    for number, (scene, start, end, focus, picture, tip) in enumerate(WINDOWS, 1):
+        yield (str(number), scene, clock(start), clock(end), str(end - start), focus, picture, tip)
 
 
 def _copy(target, label):
@@ -121,21 +87,22 @@ def pages(site):
     body = f"""<article class="episode-kit">
       <header>
         {site.h1("zh", title)}
-        <p class="lead">一碗面，两次敲门。点面的人已经死了七天。</p>
-        <p class="sub">本站原创 · 60 秒 · 3 场 · 12 镜 · 9:16 竖屏</p>
+        <p class="lead">从《心灵捕手》看动作怎么接台词，再看弗曳哥怎样用两次转焦拍出两个人的关系。</p>
         <nav class="episode-jumps">
           <a class="btn primary" href="script-template.txt" download>下载空白剧本 TXT</a>
-          <a href="#episode">读完整剧本</a>
+          <a class="btn" href="shot-template.csv" download>空白分镜 CSV</a>
+          <a href="#episode">读剧本节选分析</a>
           <a href="#blank">复制模板</a>
-          <a href="#storyboard">看分镜表</a>
+          <a href="#storyboard">看转焦分析</a>
         </nav>
       </header>
       <div class="episode-sheets">
         <section id="episode" aria-labelledby="episode-label">
-          <h2 id="episode-label">第一集剧本</h2>
+          <h2 id="episode-label">先有动作，再有对白</h2>
           <div class="episode-actions">
-            {_copy("episode-text", "复制剧本")}
-            <a href="episode-01.txt" download>下载范例 TXT</a>
+            {_copy("episode-text", "复制笔记")}
+            <a href="episode-01.txt" download>下载读稿笔记 TXT</a>
+            <a href="{ACADEMY}">读学院教材里的原文</a>
           </div>
           <pre id="episode-text">{e(EPISODE)}</pre>
         </section>
@@ -146,36 +113,40 @@ def pages(site):
             <a href="script-template.txt" download>下载模板 TXT</a>
           </div>
           <pre id="blank-text">{e(BLANK)}</pre>
-          <p>替换方括号里的内容，动作只写镜头拍得到的事。手机上的字单独一行，留给后期叠加。</p>
+          <p>替换方括号里的内容，动作只写镜头拍得到的事。场号和三角号方便短剧拍摄时对表，交稿时按收稿方要求调整。</p>
           <a href="/guides/vertical-drama-script-format/">查看场次、动作和台词的格式</a> · <a href="/guides/vertical-drama-script-format/#write">带稿创作</a>
         </section>
       </div>
       <section id="storyboard" aria-labelledby="board-label">
-        <h2 id="board-label">同一集的分镜表</h2>
-        <p>第 2 镜和第 9 镜用同一段敲门声。第二次只拍宋岚回头，观众就能认出暗号。</p>
+        <h2 id="board-label">弗曳哥第三集的两次转焦</h2>
+        <p>雪地里，观众比哈利先看到马尔芙。片尾，观众跟着他的视线找到她。两次都是近处变模糊、远处变清晰，谁先看到她却变了。</p>
+        <p class="sub">{SOURCE}</p>
         <div class="episode-actions">
-          <a class="btn" href="shot-list.csv" download>下载分镜 CSV</a>
-          <a href="shot-template.csv" download>空白分镜 CSV</a>
-          <a href="/tools/shot-duration/?example=episode">重新排镜头时长</a>
+          <a class="btn" href="shot-template.csv" download>空白分镜 CSV</a>
+          <a href="shot-list.csv" download>下载看片笔记 CSV</a>
+          <a href="/tools/shot-duration/?example=episode">把两段时长带入计算器</a>
+          <a href="/watch/foyege/">看弗曳哥原片和教程</a>
         </div>
         <table aria-labelledby="board-label">
           <thead><tr>{columns}</tr></thead>
           <tbody>{''.join(cuts)}</tbody>
         </table>
-        <p class="sub">时间按秒估算，拍摄前用演员实读的台词长度调整。表格中的时间和镜头顺序都可编辑。</p>
+        <p class="sub">两段共 48 秒，省略中间剧情。表中记录的是成片里能看到的变化，未取得作者的分镜稿或生成指令。</p>
       </section>
       <section aria-labelledby="sources">
         <h2 id="sources">参考资料</h2>
         <ul>
-          <li><a href="/guides/vertical-drama-script-format/#part-1">本站 · 竖屏短剧剧本格式与示例</a>
-            <p>沿用外卖员、订单备注和红绳钥匙的设定。本页另写了完整一集，敲门暗号和分镜均为原创。</p></li>
-          <li><a href="/evals/round-1/">本站 · 第一轮剧本实测</a>
-            <p>原稿可用来对照场次编号和动作标记的不同写法。这里选用其中一种排版，交稿时以收稿方要求为准。</p></li>
+          <li><a href="{ACADEMY}">美国电影艺术与科学学院 · 《心灵捕手》剧本节选</a>
+            <p>教材第 6 页右栏有办公室一场的场景标题、动作和对白。教材对原剧本做过删节。</p></li>
+          <li><a href="{FORMAT}">美国电影艺术与科学学院 · Nicholl 剧本格式指南</a>
+            <p>投稿剧本通常省略场号和机位。这里的空白表是短剧制作时用的工作稿。</p></li>
+          <li><a href="{FILM}">弗曳哥 · 《大难不死的男孩爱上纯血家族的女孩》第三集</a>
+            <p>按哔哩哔哩播放器的分秒复看雪地和片尾。两次视线的含义是本站解读。</p></li>
         </ul>
       </section>
     </article>"""
-    site.page("zh", PATH, title="竖屏短剧剧本模板下载：60 秒完整范例与分镜表",
-              description="读完一集原创悬疑短剧，对照 12 个镜头的景别、动作、声音与时长。免费复制剧本，下载空白 TXT 模板和 CSV 分镜表。",
+    site.page("zh", PATH, title="竖屏短剧剧本模板下载｜空白剧本、分镜表和原片分析",
+              description="下载可编辑的剧本 TXT 和分镜 CSV。读美国电影艺术与科学学院收录的《心灵捕手》节选分析，跟着弗曳哥第三集的两次转焦安排画面。",
               body=body, crumbs=[("教程", "/guides/"), (title, PATH)], lastmod="2026-12-21", wide=True)
 
 
@@ -187,20 +158,26 @@ def _safe(value):
 
 
 def files(site):
-    if site.extract:
-        return
     for lang, spec in LANGS.items():
         folder = site.dist / (spec["prefix"] + PATH).lstrip("/")
 
         def translate(text):
             return site.catalog.translate(text, lang=lang, path=PATH)
 
+        # The blank CSV headers have no corresponding HTML table.
+        headers = [_safe(translate(cell)) for cell in SHOT_HEADERS]
+        if site.extract:
+            continue
         for filename, source in (("episode-01.txt", EPISODE), ("script-template.txt", BLANK)):
             text = "\n".join(translate(line) for line in source.splitlines()) + "\n"
             (folder / filename).write_text(text, encoding="utf-8")
-        for filename, filled in (("shot-list.csv", True), ("shot-template.csv", False)):
-            with (folder / filename).open("w", encoding="utf-8-sig", newline="") as stream:
-                writer = csv.writer(stream)
-                writer.writerow([_safe(translate(cell)) for cell in HEADERS])
-                for row in rows():
-                    writer.writerow([_safe(translate(cell)) for cell in row] if filled else [row[0]] + [""] * 7)
+        with (folder / "shot-list.csv").open("w", encoding="utf-8-sig", newline="") as stream:
+            writer = csv.writer(stream)
+            writer.writerow([_safe(translate(cell)) for cell in (*HEADERS, SOURCE)])
+            for row in rows():
+                writer.writerow([_safe(translate(cell)) for cell in row] + [FILM])
+        with (folder / "shot-template.csv").open("w", encoding="utf-8-sig", newline="") as stream:
+            writer = csv.writer(stream)
+            writer.writerow(headers)
+            for number in range(1, 13):
+                writer.writerow([number] + [""] * (len(SHOT_HEADERS) - 1))
