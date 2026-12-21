@@ -165,7 +165,7 @@ class FilmLessons(unittest.TestCase):
         self.assertEqual(len(re.findall("<pre[^>]*>[^<]*【", text)), 6)
 
     def test_lesson_examples_have_sources_and_never_embed_in_house_samples(self):
-        banned = r"雨夜排练厅|巡演名额|鼓手|门后的第三声|drummer-|rehearsal|sample/storyboard|/static/rain-"
+        banned = r"雨夜排练厅|巡演名额|鼓手|门后的第三声|士兵举枪|验血|巨门|drummer-|rehearsal|sample/storyboard|/static/rain-"
         guides, _ = site.learning.contents()
         for slug, meta in guides.items():
             text = (site.WEB / "content" / "zh" / f"guides__{slug}.html").read_text()
@@ -185,6 +185,8 @@ class FilmLessons(unittest.TestCase):
         stamps = [173, 184, 228, 290, 105, 118, 265, 100]
         self.assertEqual([row[3] for row in CHAPTERS], stamps)
         self.assertEqual(len(set(r[0] for r in CHAPTERS)), len(stamps))
+        self.assertEqual([row[-1] for row in CHAPTERS],
+                         ["image-prompt", "watch", "references", "motion", "camera-move", "snow", "snow", "ball"])
         for row in CHAPTERS:
             key, vid, bili, start, _, _, anchor = row
             html = entry(row)

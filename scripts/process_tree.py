@@ -26,7 +26,7 @@ PROCESS = (
         ("交稿前怎么查出人物和情节矛盾？", "common-ai-script-problems", 8, "script"),
     )),
     ("拆分镜", "标好秒数的镜头表", (
-        ("怎样把雪地戏的两次转焦写进分镜表？", FILM, "shot-lab", "board"),
+        ("怎样把第三集的两次转焦写进分镜表？", FILM, "shot-lab", "board"),
         ("镜头究竟该怎么动", FILM, "camera-move", "camera"),
         ("每个镜头的景别、动作和台词怎么写？", "seedance-prompt-guide", 4, "board"),
         ("按秒写分镜，有可以照填的模板吗？", "seedance-prompt-guide", 7, "board"),
@@ -57,7 +57,7 @@ PROCESS = (
         ("图生视频怎么写动作提示词？", FILM, "beat", "motion"),
         ("怎样把表演动作写进提示词？", FILM, "generate", "generate"),
         ("人物一动就换脸、画面发糊，先查哪里？", FILM, "quality-check", "quality"),
-        ("表情僵硬，怎么让眼神先动？", FILM, "performance", "performance"),
+        ("台词、吸气和垂眼，怎样错开时间？", FILM, "performance", "performance"),
         ("连续切镜后，道具和人物为什么错位？", "seedance-multi-shot-tested", 4, "blocking"),
     )),
     ("剪画面和声音", "一段声画接得上的戏", (
@@ -70,7 +70,7 @@ PROCESS = (
         ("短片怎么导出，交片前怎么检查？", FILM, "delivery", "delivery"),
         ("看弗曳哥第三集雪地戏", FILM, "film", "delivery"),
         ("不同镜头的颜色怎么统一？", FILM, "grade", "grade"),
-        ("交片用什么分辨率和帧率？", FILM, "export", "delivery"),
+        ("上传 YouTube 用什么编码和帧率？", FILM, "export", "delivery"),
     )),
 )
 
@@ -86,7 +86,7 @@ REFERENCE = (
     ("影片拆解", "弗曳哥的原片与教学", (
         ("弗曳哥的马尔芙为什么让人想追？", "character-design", "foyege", "foyege"),
         ("弗曳哥演示时，哪些设置能看清？", FILM, "watch", "film"),
-        ("雪地戏为什么要转两次焦？", FILM, "snow", "film"),
+        ("第三集的两次转焦分别让谁看见了马尔芙？", FILM, "snow", "film"),
         ("舞会预告最后一只手留下什么悬念？", FILM, "ball", "film"),
         ("一个新鲜设定，怎么变成能追下去的故事？", FILM, "story", "film"),
     )),
