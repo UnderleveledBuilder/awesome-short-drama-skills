@@ -45,8 +45,17 @@ const films = [
         if (slug === "foyege" && !cues.length) throw Error("Missing timing data");
         if (slug === "foyege") {
           const title = heading.textContent;
-          const split = title.match(/^(.*(?:马尔福，|マルフォイの|말포이,))\s*(.+)$/);
+          const split = title.match(/^(.*(?:马尔福，|말포이,))\s*(.+)$/);
           if (split) heading.replaceChildren(split[1].replace(/，$/, ""), document.createElement("br"), split[2]);
+          // Keep the name of the work intact and break before the question.
+          const ja = title.match(/^(『[^』]+』)(.+AI映像は)(なぜ.+)$/);
+          if (ja) {
+            heading.style.fontSize = "76px";
+            heading.replaceChildren(ja[1],document.createElement("br"),ja[2],document.createElement("br"),ja[3]);
+          }
+          if (title.includes("Female Draco Malfoy")) heading.textContent = title
+            .replace("Harry Potter", "Harry\u00a0Potter")
+            .replace("Female Draco Malfoy", "Female\u00a0Draco\u00a0Malfoy");
         }
         for (const duration of cues.length ? cues : [4,2,6,3,2]) {
           const bar = document.createElement("i");
