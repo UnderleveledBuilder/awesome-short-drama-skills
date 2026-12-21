@@ -99,9 +99,13 @@ class Workshops(unittest.TestCase):
                 self.assertIn(learning.guide_url(f"{key}-image-to-video"), page)
         for slug in (workshops.HUB, "seedance-image-to-video"):
             raw = article(slug)
-            self.assertIn('href="/watch/foyege/#skin"', raw)
-            for moment in (228, 290):
-                self.assertIn(f"NZog-5vbTTA&amp;t={moment}s", raw)
+            self.assertNotRegex(raw, r"/watch/|youtube\.com|bilibili\.com")
+            self.assertIn("全能参考", raw)
+            self.assertIn("车窗", raw)
+            refs = references.render(learning.contents()[0][slug]["references"])
+            self.assertIn("NZog-5vbTTA&amp;t=228s", refs)
+            self.assertIn("04:50", refs)
+            self.assertIn("720P", refs)
 
 
 if __name__ == "__main__":

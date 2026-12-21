@@ -166,7 +166,11 @@ test("the production tree links directly to a useful step in each language", asy
     await p.locator('.film-tree [data-step-id="generate"] > summary').click();
     await p.locator('.film-tree a[href="#first-take"]').click();
     await p.locator("#first-take:visible").waitFor();
-    assert.equal(await p.locator('.film-step:visible a[href*="BV1NnhP6PEaR/?t=289"]').count(), 1);
+    const method = p.locator(".film-step:visible");
+    assert.equal(await method.locator('a[href*="bilibili.com"], a[href*="youtube.com"]').count(), 0);
+    assert.equal(await method.locator("#first-take ~ ol").first().locator("li").count(), 3);
+    assert.match(await method.innerText(), /720[pP]/);
+    assert.equal(await p.locator('.guide-sources a[href*="BV1NnhP6PEaR/"]').count(), 1);
     assert.equal(await p.locator('.film-step:visible pre[data-render]').count(), 1);
     await p.goBack();
     await p.locator("#skin:visible").waitFor();
@@ -182,7 +186,7 @@ test("guided mode keeps a continuous route, with optional close reading at the e
   await p.locator('.film-step:visible #texture').waitFor();
   assert.equal(await p.locator(".source-line a").count(), 2);
   assert.equal(await p.locator(".film-step:visible tbody tr").count(), 5);
-  assert.ok(await p.locator('a[href*="NZog-5vbTTA"][href*="t=290s"]').isVisible());
+  assert.ok(await p.locator('.guide-sources a[href*="NZog-5vbTTA"][href*="t=290s"]').isVisible());
   await p.locator('.learn-heading a[href="#story"]').click();
   for (const key of ["story", "practice", "blocking", "texture", "assets", "generate", "editing", "delivery", "analysis"]) {
     const step = p.locator('.film-step[data-chapter="' + key + '"]:visible');
@@ -247,8 +251,9 @@ test("localized casting and model branches open the requested prompt or settings
     const search = p.locator(".pt-search input");
     await search.fill("casting");
     await p.locator('.pt-work a[href$="/character-design/#audition"]').click();
-    assert.equal(await p.locator("pre[data-render]").count(), 3);
-    assert.ok(await p.locator('a[href*="BV1bKnw6zEsV/?t=118"]').isVisible(), lang);
+    assert.equal(await p.locator("pre[data-render]").count(), 4);
+    assert.equal(await p.locator('#pack ~ .learn-excerpt pre[data-render]').count(), 1);
+    assert.ok(await p.locator('.guide-sources a[href*="BV1bKnw6zEsV/?t=118"]').isVisible(), lang);
     assert.equal(await p.locator('.guide-sources cite a').count(), 4);
     assert.equal(new URL(p.url()).pathname, new URL(base + "character-design/").pathname);
     await p.goto(base);

@@ -122,7 +122,7 @@ REFERENCE = (
 
 TITLES = {f"/tools/{slug}/": title for slug, title, *_ in TOOLS}
 TITLES["/templates/vertical-drama-script/"] = "竖屏短剧剧本模板"
-TITLES["/watch/foyege/"] = "弗曳哥本人教学与原片"
+TITLES["/watch/foyege/"] = "弗曳哥的写实人像与镜头设计"
 
 
 def _branch(label, outcome, questions, number=""):

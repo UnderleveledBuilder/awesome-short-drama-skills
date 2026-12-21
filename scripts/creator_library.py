@@ -17,9 +17,9 @@ LABELS = {
     MODELS: "筛选视频模型",
     CAST: "检查角色接戏",
     TEMPLATE: "下载空白剧本和分镜表",
-    WATCH: "看弗曳哥本人教学与原片",
+    WATCH: "弗曳哥的写实人像与镜头设计",
     WATCH + "#compare": "对照第三集的两次转焦",
-    WATCH + "#skin": "看弗曳哥演示写实皮肤",
+    WATCH + "#skin": "写实皮肤的六个要点",
 }
 LESSONS = {
     "write-script-with-ai": (TEMPLATE, TIME),
@@ -57,10 +57,10 @@ def page(site):
       {site.h1("zh", title)}
       <p class="lead">直接在浏览器里操作。无需注册，输入的内容留在本页。</p>
       <ol>{rows}</ol>
-      <section><h2>原片与模板</h2>
+      <section><h2>制作方法与模板</h2>
         <a class="creator-demo" href="{WATCH}">
-          <span class="creator-paper" aria-hidden="true">02:53<br>04:50</span>
-          <div><strong>看弗曳哥本人教学与原片</strong><p>看写实皮肤、五秒转脸和第三集的两次转焦</p></div>
+          <span class="creator-paper" aria-hidden="true">2K<br>5 s</span>
+          <div><strong>弗曳哥的写实人像与镜头设计</strong><p>从生图参数到五秒动作提示词，再用两次转焦安排视线</p></div>
         </a>
         <a class="creator-demo" href="{TEMPLATE}">
           <span class="creator-paper" aria-hidden="true">1–1<br>△<br>1–2<br>△</span>
@@ -70,7 +70,7 @@ def page(site):
       <a href="/guides/#process-tree">按制作步骤查教程 →</a>
     </div>"""
     site.page("zh", HUB, title="免费短剧制作工具：成本、分镜时长、选模型和角色接戏",
-              description="估算 AI 短剧制作成本，编排镜头秒数，比较七种视频模型，核对前后镜头中的服装与道具。附原片时间点和可下载的空白表格。",
+              description="估算 AI 短剧制作成本，编排镜头秒数，比较七种视频模型，核对前后镜头中的服装与道具。附镜头拆解和可下载的空白表格。",
               body=body, crumbs=[("学习中心", "/guides/"), (title, HUB)], lastmod="2026-12-21",
               jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage", "name": title,
                        "url": site_url(), "inLanguage": "zh-CN"}], wide=True)

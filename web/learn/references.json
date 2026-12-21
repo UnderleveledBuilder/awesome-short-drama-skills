@@ -132,12 +132,12 @@
     {
       "source": "Foyege弗曳哥 · 大难不死的男孩爱上纯血家族的女孩 · 第三集 01:58–02:28、04:25–04:43",
       "supports": "在雪地里先看到石栏后的马尔芙，再看哈利抬头，结尾又跟着他的视线找到她。",
-      "url": "https://www.bilibili.com/video/BV1bKnw6zEsV/"
+      "url": "https://www.bilibili.com/video/BV1bKnw6zEsV/?t=118"
     },
     {
-      "source": "Foyege弗曳哥 · AI视频别再生成“伪人”模型脸了！ · 03:48",
+      "source": "Foyege弗曳哥 · AI视频别再生成“伪人”模型脸了！ · 03:19–03:48",
       "supports": "同一人物的正面、侧面、背面和表情参考放在一起，方便核对转身前后的外形。",
-      "url": "https://www.bilibili.com/video/BV1NnhP6PEaR/"
+      "url": "https://www.bilibili.com/video/BV1NnhP6PEaR/?t=199"
     }
   ],
   "common-ai-script-problems": [
@@ -190,14 +190,14 @@
   ],
   "foyege-ai-film": [
     {
-      "source": "Foyege弗曳哥 · AI视频别再生成“伪人”模型脸了！ · 02:53–03:18、03:48、04:49–05:08",
-      "supports": "看分区描述皮肤、人像面板、多角度参考图和转脸时的光影变化，参数只对应这次演示。",
-      "url": "https://www.bilibili.com/video/BV1NnhP6PEaR/"
+      "source": "Foyege弗曳哥 · AI视频别再生成“伪人”模型脸了！ · 01:15、01:53–03:48、04:10–05:08",
+      "supports": "01:15 作者字幕更正为 2K。01:53 起按部位写肤质。03:04 是已有角色的调节面板，后面另选角色库的人物做视频。",
+      "url": "https://www.bilibili.com/video/BV1NnhP6PEaR/?t=75"
     },
     {
       "source": "Foyege · 【8K超写实】AI人物超写实皮肤教程 · 03:04、04:50–05:08",
       "supports": "03:04 看人像设置。04:50 显示 Seedance 2.5 全能参考、720P、5 秒。这些数值只适用于作者的教学演示。",
-      "url": "https://www.youtube.com/watch?v=NZog-5vbTTA&t=184s"
+      "url": "https://www.youtube.com/watch?v=NZog-5vbTTA&t=290s"
     },
     {
       "source": "Foyege弗曳哥 · 【好莱坞群像控场法】 · 02:35–03:30",
@@ -207,17 +207,17 @@
     {
       "source": "Foyege弗曳哥 · 【奥斯卡AI短剧节拍法】 · 00:05–00:18、00:23–00:44",
       "supports": "对照废墟中提箱走来的人和在岗亭被拦下的女孩，看第二个开场怎样用一次刷卡交代目标和阻碍。",
-      "url": "https://www.bilibili.com/video/BV1Re8q6zEqQ/"
+      "url": "https://www.bilibili.com/video/BV1Re8q6zEqQ/?t=23"
     },
     {
       "source": "Foyege · 【好莱坞终极控场法】 · 00:08–00:44、01:45、03:20",
-      "supports": "对照蓝西服男子和绿椅的位置，分清俯视图里的固定站位和镜头移动后画面里的左右。",
-      "url": "https://www.youtube.com/watch?v=c1wWFrcy8wQ"
+      "supports": "00:08 两版站位对照，01:45 区分房间方位和画面左右，01:58–02:18 角色错位，02:41–03:45 过肩镜头，04:39 起按出错时间排查。",
+      "url": "https://www.youtube.com/watch?v=c1wWFrcy8wQ&t=105s"
     },
     {
       "source": "Foyege弗曳哥 · 【AI演技喂饭级教程】 · 03:22–03:41",
       "supports": "看作者怎样把两句追问拆成音量、呼吸和眼神变化，再回看片段核对演员做到了哪几项。",
-      "url": "https://www.bilibili.com/video/BV1Tnum6qEB5/"
+      "url": "https://www.bilibili.com/video/BV1Tnum6qEB5/?t=202"
     },
     {
       "source": "AI新榜 · 对话全球爆火“性转马尔福”AI作者 · 2026-11-11",
@@ -232,7 +232,7 @@
     {
       "source": "Foyege弗曳哥 · 大难不死的男孩爱上纯血家族的女孩 · 第三集 01:58–02:28、04:25–04:43",
       "supports": "在雪地里先看到石栏后的马尔芙，再看哈利抬头，结尾又跟着他的视线找到她。",
-      "url": "https://www.bilibili.com/video/BV1bKnw6zEsV/"
+      "url": "https://www.bilibili.com/video/BV1bKnw6zEsV/?t=118"
     },
     {
       "source": "Foyege弗曳哥 · 舞会预告 · 01:40–01:55",
@@ -241,13 +241,32 @@
     },
     {
       "source": "Foyege弗曳哥 · 表情、台词、停顿、抢话 · 00:17–00:21",
-      "supports": "在画面仍留在听者脸上时听见下一句对白。",
+      "supports": "00:17–00:21 男声先入，镜头仍在女方脸上。01:57–02:16 说话目的改变后，台词从重复变得流畅。",
       "url": "https://www.bilibili.com/video/BV1jLug6LEgp/?t=17"
+    },
+    {
+      "source": "Foyege · 第三集 · 01:58–02:28、04:25–04:43",
+      "supports": "两次转焦的镜头和声音按作者发布的第三集计时。",
+      "url": "https://x.com/Foyege24/status/2112476419032809952"
+    },
+    {
+      "source": "Foyege · 第四集第一段 · 08:46–09:01",
+      "supports": "邀舞被打断后，镜头交代三个人的位置。",
+      "url": "https://x.com/Foyege24/status/2121909284732809705"
+    },
+    {
+      "source": "Foyege · 第四集第二段 · 00:00–00:30",
+      "supports": "片头回顾里手套松开，随后两人拉开距离。",
+      "url": "https://x.com/Foyege24/status/2133872405978423338"
     },
     {
       "source": "YouTube 帮助 · 推荐的上传编码设置",
       "supports": "核对 MP4、H.264、AAC-LC，以及保留拍摄帧率的建议。",
       "url": "https://support.google.com/youtube/answer/1722171"
+    },
+    {
+      "source": "即梦 · Seed3D 3.0 与多模型实战 · 用截图做分镜，用录屏参考运镜",
+      "supports": "这段演示了在视频生成的全能参考里输入 @，从列表选中素材并写明用途。"
     }
   ],
   "grok-image-to-video": [
@@ -329,8 +348,8 @@
   ],
   "image-to-video": [
     {
-      "source": "Foyege · 【8K超写实】AI人物超写实皮肤教程 · 03:48、04:49–05:08",
-      "supports": "先看粉橙发角色的多角度参考，再看全能参考、16:9、720P、5 秒、1 条的面板和车窗旁转脸的演示。",
+      "source": "Foyege · 【8K超写实】AI人物超写实皮肤教程 · 03:48–04:50、04:56–05:08",
+      "supports": "03:48 展示多角度图。04:10 讲景别，04:40 展示动作分段，04:50 出现全能参考、16:9、720P、5 秒、1 条，随后展示车窗转脸成片。",
       "url": "https://www.youtube.com/watch?v=NZog-5vbTTA&t=228s"
     },
     {
@@ -344,6 +363,10 @@
     {
       "source": "阿里云百炼 · 万相2.7-图生视频 · 快速开始、视频续写",
       "supports": "“快速开始”的木箱示例列出输入视频 2 秒、尾帧图、720P 和总时长 12 秒，提示词将开箱与表情变化分开写。"
+    },
+    {
+      "source": "即梦 · Seed3D 3.0 与多模型实战 · 用截图做分镜，用录屏参考运镜",
+      "supports": "这段演示了在视频生成的全能参考里输入 @，从列表选中素材并写明用途。"
     }
   ],
   "install": [
@@ -425,8 +448,8 @@
       "supports": "可查首帧、首尾帧、全能参考与时长设置，以及在高级编辑中框选裤子改色的步骤。"
     },
     {
-      "source": "Foyege · 【8K超写实】AI人物超写实皮肤教程 · 03:48、04:49–05:08",
-      "supports": "先看粉橙发角色的多角度参考，再看全能参考、16:9、720P、5 秒、1 条的面板和车窗旁转脸的演示。",
+      "source": "Foyege · 【8K超写实】AI人物超写实皮肤教程 · 03:48–04:50、04:56–05:08",
+      "supports": "03:48 展示多角度图。04:10 讲景别，04:40 展示动作分段，04:50 出现全能参考、16:9、720P、5 秒、1 条，随后展示车窗转脸成片。",
       "url": "https://www.youtube.com/watch?v=NZog-5vbTTA&t=228s"
     },
     {
@@ -437,8 +460,8 @@
   "seedance-multi-shot-tested": [
     {
       "source": "Foyege 弗曳哥 · 多人站位进阶课",
-      "supports": "00:08–00:44 对照两版站位，01:45 区分画面左右与房间方位。",
-      "url": "https://www.youtube.com/watch?v=c1wWFrcy8wQ"
+      "supports": "00:08 两版站位对照，01:45 区分房间方位和画面左右，01:58–02:18 角色错位，02:41–03:45 过肩镜头，04:39 起按出错时间排查。",
+      "url": "https://www.youtube.com/watch?v=c1wWFrcy8wQ&t=105s"
     },
     {
       "source": "火山方舟 · Doubao-Seedance-2.5 系列提示词指南 · 常见问题「角色对应错误」",
@@ -475,7 +498,7 @@
     {
       "source": "Foyege 弗曳哥 · 舞会预告",
       "supports": "01:40–01:55 先给手再露脸，留意观众何时得知人物身份。",
-      "url": "https://www.bilibili.com/video/BV1kZHK6VEgZ/"
+      "url": "https://www.bilibili.com/video/BV1kZHK6VEgZ/?t=100"
     },
     {
       "source": "21 财经 · A teapot’s journey home ends · 《逃出大英博物馆》",

@@ -1,7 +1,7 @@
 <!--
 title: 图生视频模型怎么选，提示词怎么写
 seo_title: 图生视频用哪个模型？七种模型的提示词和参数
-description: 先分清首帧、尾帧和人物参考，再看弗曳哥的车窗转脸演示，以及万相开箱续写、可灵跟拍等官方案例。
+description: 用车窗转脸、办公室跟拍和木箱续写，区分首帧、尾帧、人物参考与视频续拍。附七种模型入口、动作提示词和错帧排查。
 crumb: 图生视频模型怎么选，提示词怎么写
 kind: 教程
 route: video
@@ -14,13 +14,25 @@ goal: 想让视频从手里的照片开始，把它放进首帧。只想沿用�
 <ul>
 <li><strong>只有一张开场图。</strong>看<a href="/guides/runway-image-to-video/#shoot">静止的车怎样配合移动的镜头</a>，或<a href="/guides/grok-image-to-video/#shoot">用单张银河图做延时</a>。</li>
 <li><strong>开头和结尾各有一张图。</strong>用<a href="/guides/seedance-image-to-video/#start">即梦首尾帧</a>或<a href="/guides/hailuo-image-to-video/#h3">海螺里的 MiniMax H3</a>，写出两张图之间的变化。</li>
-<li><strong>人物和场景分开拍的。</strong>看<a href="/guides/veo-image-to-video/#ingredients">Flow 的多图参考</a>。已经有首帧，另想补人物资料，看<a href="/guides/kling-image-to-video/#element">可灵的角色绑定</a>。</li>
+<li><strong>人物图和场景图分开准备。</strong>看<a href="/guides/veo-image-to-video/#ingredients">Flow 的多图参考</a>。已经有首帧，另想补人物资料，看<a href="/guides/kling-image-to-video/#element">可灵的角色绑定</a>。</li>
 <li><strong>已经拍好开头。</strong>看<a href="/guides/wan-image-to-video/#continue">万相怎样保留前两秒再续拍</a>。</li>
 </ul>
 <h2 id="inputs">同一张照片放在哪个位置</h2>
 <p>放首帧，照片决定开场怎么构图。放尾帧，照片给出结束时的画面。放参考区，写明要借用谁的长相、哪件物品或哪处场景，开头构图可以改变。</p>
-<h2 id="samples">弗曳哥的车窗镜头用了哪种参考</h2>
-<p>看<a href="https://www.youtube.com/watch?v=NZog-5vbTTA&amp;t=228s">弗曳哥的写实皮肤课，03:48</a>，先认出同一角色的不同角度。跳到<a href="https://www.youtube.com/watch?v=NZog-5vbTTA&amp;t=290s">04:50</a>，作者选了全能参考。继续看到 05:08，观察转脸时亮部怎样移动。<a href="/watch/foyege/#skin">看这节课的分段说明</a></p>
-<h2 id="shoot">从人物动作写到镜头动作</h2>
-<p><a href="/guides/kling-image-to-video/#shoot">可灵的办公室跟拍示例</a>让相机在人物停步时一起停下。把两件事写进同一句，回看片段时就能逐次检查。用自己的动作替换括号。</p>
-<pre data-render>【人物】开始【动作】时，镜头【怎样移动】。等到【看得见的动作节点】，镜头【停在哪里或转向哪里】。</pre>
+<h2 id="samples">车窗转脸为什么用人物参考？</h2>
+<p>弗曳哥的人像课展示了一组白底角色照，成片却从车厢里开始。要留下的是粉橙发人物的长相，第一帧还得拍到车窗和外面的风景。作者在视频面板选了全能参考。白底照要是放进首帧，镜头就得先从白色背景开始。</p>
+<p>决定输入方式时，先想好第一帧必须留下什么。下面三种做法都以这个镜头为例，第一种对应课上演示，后两种是素材不同的处理办法。</p>
+<table>
+  <thead><tr><th>手里的素材</th><th>放到哪里</th><th>文字补什么</th></tr></thead>
+  <tbody>
+    <tr><td>只有白底角色照</td><td>即梦 Seedance 2.5 全能参考，输入 @ 选中角色图</td><td>交代车厢、窗的位置和光线，再写从望向窗外到转头的动作。</td></tr>
+    <tr><td>已构好人物靠窗的画面</td><td>首帧</td><td>保留构图，只写视线先转、头部跟上，以及窗外景物的移动。</td></tr>
+    <tr><td>开头和结束的姿势都已定好</td><td>首帧和尾帧</td><td>写中途低头拨发的动作。两张图里的窗沿要能接上，窗框错位先改图。</td></tr>
+  </tbody>
+</table>
+<p>开场闪出白底，检查白底照是否误放在首帧框里。背景对了，转到一半却换了脸，补一张相应角度的<a href="/guides/character-design/#pack">角色参考</a>。用全能参考时，人物已经由图确定，删掉重新描述五官的句子。<a href="/guides/seedance-image-to-video/#shoot">这条五秒镜头的动作提示词</a></p>
+<h2 id="shoot">办公室跟拍时，镜头什么时候停？</h2>
+<p>用可灵 VIDEO 3.0 复现这种跟拍，上传开场图，关闭 Multi-Shot，让动作在一个连续镜头里完成。先按人物实际走动和停步所需的时间选片长。</p>
+<p>可灵的办公室案例有两次停步。女职员挂包和外套时，镜头停。她再次迈步，镜头跟上。她停下来签字，镜头也停住。这样安排，观众看得清两次停步各自发生了什么。</p>
+<pre data-render>中景跟随【人物】从【起点】走向【地点】。人物停下【第一个动作】，镜头停住。等【重新迈步的标志】出现，镜头继续跟随。人物开始【第二个动作】时，镜头再次停稳。</pre>
+<p>挂包时人已停，画面还在往前冲，先删掉“持续向前推进”，把相机的停与走绑在脚步上。<a href="/guides/kling-image-to-video/#start">可灵单镜头设置与角色绑定</a>。</p>

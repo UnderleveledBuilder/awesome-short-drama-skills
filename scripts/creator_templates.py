@@ -52,12 +52,12 @@ BLANK = """《片名》 第 [集数] 集
 
 # The source intervals are viewing windows, not consecutive edit decisions.
 # Both the browser timer and the download derive their lengths from these.
-HEADERS = ("片段", "场景", "原片开始", "原片结束", "时长（秒）", "焦点变化", "画面与动作", "复看提示")
+HEADERS = ("片段", "场景", "原片开始", "原片结束", "时长（秒）", "焦点变化", "画面与动作", "分镜写法")
 WINDOWS = (
     ("雪地", 118, 148, "前景两人转向石栏后方",
-     "石栏后的马尔芙变清晰，哈利随后抬头。", "对照 02:03 和 02:08。谁先发现她，观众还是哈利？"),
+     "石栏后的马尔芙变清晰，哈利随后抬头。", "在两张前景侧脸之间留出石栏的位置。约 02:04 后景先清楚，下一镜才让哈利抬头。"),
     ("片尾", 265, 283, "眼镜转向人群",
-     "哈利的眼镜变虚，马尔芙在人群里抬眼。", "对照 04:27 和 04:32。观众这次跟着谁的视线？"),
+     "哈利的眼镜变虚，马尔芙在人群里抬眼。", "约 04:27 先让哈利抬眼，约 04:31 再把焦点移到人群。旁人的说话声同时减弱。"),
 )
 SOURCE = "弗曳哥 · 第三集 · 看片区间，非逐镜切点"
 SHOT_HEADERS = ("镜号", "场次", "起始秒", "结束秒", "时长（秒）", "景别与机位", "画面与动作", "对白与声音")
@@ -120,12 +120,13 @@ def pages(site):
       <section id="storyboard" aria-labelledby="board-label">
         <h2 id="board-label">弗曳哥第三集的两次转焦</h2>
         <p>雪地里，观众比哈利先看到马尔芙。片尾，观众跟着他的视线找到她。两次都是近处变模糊、远处变清晰，谁先看到她却变了。</p>
+        <p>填分镜表时，先写谁最清楚，再写哪一个动作引出下一张清楚的脸。让观众先发现，用背景转清带出反应。跟着人物找人，把他的目光放在转焦前。切到下一镜才换行，同一镜内的焦点变化写在动作栏。</p>
         <p class="sub">{SOURCE}</p>
         <div class="episode-actions">
           <a class="btn" href="shot-template.csv" download>空白分镜 CSV</a>
           <a href="shot-list.csv" download>下载看片笔记 CSV</a>
           <a href="/tools/shot-duration/?example=episode">把两段时长带入计算器</a>
-          <a href="/watch/foyege/">看弗曳哥原片和教程</a>
+          <a href="/watch/foyege/#compare">读两次转焦的剪辑方法</a>
         </div>
         <table aria-labelledby="board-label">
           <thead><tr>{columns}</tr></thead>
