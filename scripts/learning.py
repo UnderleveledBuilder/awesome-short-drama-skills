@@ -576,7 +576,7 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
             {case_hub.create() + learn_discovery.further() if cinema else ""}
             {creator_library.links(slug)}
             <p class="updated"><a href="/about/" rel="author"><span translate="no">Awesome Short Drama Skills</span></a></p>
-            {references.render(guide["references"])}
+            {references.render(guide["references"], case_hub.evidence(guide["references"]) if cinema else None)}
             {desk}
             <nav class="learn-neighbors">{neighbor(i - 1, "← 上一篇")}{neighbor(i + 1, "下一篇 →")}</nav>
             {film_related(guides, routes.get("cases"), key) if not cinema else ""}

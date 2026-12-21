@@ -116,3 +116,19 @@ test("sharing a topic excludes private material and a saved case reopens from th
   await p.locator('[data-mode=idea] a').click();
   assert.equal(new URL(p.url()).searchParams.get("from"),"sds-guide-idea-foyege-ai-film");
 });
+
+test("each shot opens its own source, independent of citation order", async t=>{
+  const p=await open(t);
+  const expected={turn:"NZog-5vbTTA",casting:"newrank.cn",snow:"BV1bKnw6zEsV",
+    blocking:"c1wWFrcy8wQ",ball:"2113944213499097218"};
+  for(const lang of prefixes){
+    await p.goto(url(lang));
+    for(const [shot,work] of Object.entries(expected)){
+      await p.locator("#scene-"+shot+" summary").click();
+      await p.locator("#scene-"+shot+" .case-method a[href^='#evidence-']").click();
+      const ref=p.locator(".guide-sources li:target cite a");
+      assert.ok((await ref.getAttribute("href")).includes(work),lang+shot);
+      assert.ok(await ref.isVisible());
+    }
+  }
+});

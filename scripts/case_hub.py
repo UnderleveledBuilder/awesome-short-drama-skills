@@ -40,6 +40,24 @@ def actions(key):
     return f'<div class="case-actions"><a href="#overview">↑ 案例目录</a>{share()}{share(key)}</div>'
 
 
+# Bind an evidence link by the published work, never by list position.
+SOURCES = {
+    "turn": "NZog-5vbTTA",
+    "casting": "newrank.cn/article/detail/34841",
+    "snow": "BV1bKnw6zEsV",
+    "blocking": "c1wWFrcy8wQ",
+    "ball": "Foyege24/status/2113944213499097218",
+}
+
+
+def evidence(records):
+    anchors = {}
+    for key, *_ in SCENES:
+        match, = (r["url"] for r in records if SOURCES[key] in r.get("url", ""))
+        anchors[match] = "evidence-" + key
+    return anchors
+
+
 DIRECTIONS = {
     "turn": ("视频提示词 · 按秒转脸",),
     "casting": ("生图提示词 · 两种表情分开出图",),
@@ -68,7 +86,7 @@ def shot(scene, copy_button):
         {"".join(blocks)}
         <p><b>出错时</b>　{esc(fix)}</p>
         <ol>{steps}</ol>
-        <div class="case-actions"><a href="#sources">参考资料</a>{share("scene-" + key, "分享这个镜头")}</div>
+        <div class="case-actions"><a href="#evidence-{key}">参考资料</a>{share("scene-" + key, "分享这个镜头")}</div>
       </div>
     </details>"""
 

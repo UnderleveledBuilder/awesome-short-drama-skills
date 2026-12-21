@@ -63,13 +63,15 @@ def collect(catalog, slug, header):
     return entries
 
 
-def render(records):
+def render(records, anchors=None):
     items = []
     for ref in records:
         title = escape(ref["source"])
         if "url" in ref:
             title = f'<a href="{escape(ref["url"])}">{title}</a>'
         attr = '' if ref['source'].startswith("本站") else ' translate="no"'
-        items.append(f'<li><cite{attr}>{title}</cite><p>{escape(ref["supports"])}</p></li>')
+        anchor = (anchors or {}).get(ref.get("url"))
+        target = f' id="{escape(anchor)}"' if anchor else ""
+        items.append(f'<li{target}><cite{attr}>{title}</cite><p>{escape(ref["supports"])}</p></li>')
     return ('<section class="guide-sources" aria-labelledby="sources">'
             '<h2 id="sources">参考资料</h2><ol>' + ''.join(items) + '</ol></section>')

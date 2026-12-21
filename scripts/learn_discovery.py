@@ -13,9 +13,10 @@ def _examples():
     # Keep the excerpts beside the case on the index and at the end of the case.
     # Each destination explains the shot and cites the model maker's guide.
     return """<section class="ld-examples">
-      <h2>官方镜头示例</h2>
+      <h2>官方示例与电影剧本</h2>
       <a href="/guides/seedance-multi-shot-tested/#part-1">售票处 · 换镜头，让台词转为画外音</a>
       <a href="/guides/kling-image-to-video/#shoot">办公室 · 跟拍时的两次停步</a>
+      <a href="/templates/vertical-drama-script/#episode">《心灵捕手》剧本读法</a>
     </section>"""
 
 

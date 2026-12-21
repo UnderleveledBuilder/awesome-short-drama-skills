@@ -84,3 +84,8 @@
   .case-trail {gap:var(--s-1) var(--s-2)}
   .case-map #workflow a {grid-template-columns:var(--s-6) minmax(0,1fr) minmax(0,1.35fr)}
 }
+
+.film-course .guide-sources li:target {
+  background:var(--paper);padding:var(--s-3);
+  border-inline-start:var(--s-1) solid var(--ink);
+}
