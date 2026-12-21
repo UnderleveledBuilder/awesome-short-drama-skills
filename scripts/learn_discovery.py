@@ -3,17 +3,25 @@ from process_tree import FILM
 
 CASE = f"/guides/{FILM}/"
 SHOTS = (
-    ("车窗转脸", "turn"),
+    ("舞会邀约", "ball"),
     ("马尔芙选角", "casting"),
     ("雪地转焦", "snow"),
+    ("车窗转脸", "turn"),
 )
+
+
+FEATURED = {
+    "ancestra-ai-film": "《ANCESTRA》实拍与 AI 镜头如何衔接",
+    "air-head-ai-film": "《Air Head》怎样保持气球角色一致",
+}
 
 
 def _examples():
     # Keep the excerpts beside the case on the index and at the end of the case.
     # Each destination explains the shot and cites the model maker's guide.
-    return """<section class="ld-examples">
-      <h2>官方示例与电影剧本</h2>
+    films = "".join(f'<a href="/guides/{slug}/">{title}</a>' for slug, title in FEATURED.items())
+    return f"""<section class="ld-examples">
+      <h2>更多影片与制作实例</h2>{films}
       <a href="/guides/seedance-multi-shot-tested/#part-1">售票处 · 换镜头，让台词转为画外音</a>
       <a href="/guides/kling-image-to-video/#shoot">办公室 · 跟拍时的两次停步</a>
       <a href="/templates/vertical-drama-script/#episode">《心灵捕手》剧本读法</a>
@@ -30,7 +38,7 @@ def render():
     </nav>
     <div id="cases" class="ld-cases">
       <section class="ld-feature">
-        <h2><a href="{CASE}"><span>弗曳哥的 AI 短片</span><small>完整拆解 →</small></a></h2>
+        <h2><a href="{CASE}"><span>《哈利·波特》女版马尔福 · 弗曳哥</span><small>完整拆解 →</small></a></h2>
         <nav aria-label="弗曳哥镜头精选">{shots}</nav>
       </section>
       {_examples()}

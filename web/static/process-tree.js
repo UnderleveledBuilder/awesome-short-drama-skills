@@ -64,7 +64,7 @@
       const rows = [...branch.querySelectorAll("li")].map(row => {
         const resource = row.dataset.i18nName && Object.keys(resources).find(
           suffix => row.querySelector("a").pathname.endsWith(suffix));
-        const words = [aliases[row.dataset.topic], resources[resource], row.dataset.i18nName]
+        const words = [aliases[row.dataset.topic], resources[resource], row.dataset.i18nName, row.dataset.terms]
           .filter(Boolean).join("|").split("|").filter(Boolean).map(normalize);
         const text = [step, normalize(row.textContent), ...words].join(" ");
         return { row, text, words };

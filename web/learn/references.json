@@ -205,7 +205,7 @@
       "url": "https://www.bilibili.com/video/BV1XggH63EeM/"
     },
     {
-      "source": "Foyege弗曳哥 · 【奥斯卡AI短剧节拍法】 · 00:05–00:18、00:23–00:44",
+      "source": "Foyege弗曳哥 · 节拍课 · 码头开场示例 · 00:05–00:18、00:23–00:44",
       "supports": "对照废墟中提箱走来的人和在岗亭被拦下的女孩，看第二个开场怎样用一次刷卡交代目标和阻碍。",
       "url": "https://www.bilibili.com/video/BV1Re8q6zEqQ/?t=23"
     },
@@ -221,12 +221,12 @@
     },
     {
       "source": "AI新榜 · 对话全球爆火“性转马尔福”AI作者 · 2026-11-11",
-      "supports": "弗曳哥从动漫插画出发，在十几个写实版本中挑选，想让傲娇体现在言行里，避免长相过于锐利。",
+      "supports": "截至采访时，舞会预告在 B 站超过 770 万次播放。作者先用插画选角，再从十几个写实版本里挑出不显凶的一张脸。",
       "url": "https://www.newrank.cn/article/detail/34841"
     },
     {
-      "source": "凤凰网科技 · 对话“性转马尔福”AI短剧作者Foyege · 2026-11-25",
-      "supports": "他让发型配合服装，换造型后五官有变化，就补做几版脸部和发型参考。",
+      "source": "凤凰网科技 · 弗曳哥谈马尔芙系列的制作 · 2026-11-25",
+      "supports": "作者谈 Seedance 2.5、换装后补做发型和脸部参考，以及单集积分开销和早期制作周期。",
       "url": "https://original.ifeng.com/c/8yKwxTVO2B3"
     },
     {
@@ -267,6 +267,11 @@
     {
       "source": "即梦 · Seed3D 3.0 与多模型实战 · 用截图做分镜，用录屏参考运镜",
       "supports": "这段演示了在视频生成的全能参考里输入 @，从列表选中素材并写明用途。"
+    },
+    {
+      "source": "澎湃新闻 · 怎么让AI人演戏？ · 2026-12-01",
+      "supports": "弗曳哥谈生成素材的筛选，以及用 AE 等软件在后期处理旋焦。",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34602429"
     }
   ],
   "grok-image-to-video": [
@@ -722,6 +727,91 @@
       "source": "本站实测 · 第一轮《评审体检》",
       "supports": "两位 AI 评审在剧本及人物大纲合计 60 对中只对 39 对的胜平负判断一致，不能用单一评审代替观众。",
       "url": "/evals/round-1/checks/"
+    }
+  ],
+  "cinematic-ai-video": [
+    {
+      "source": "Foyege弗曳哥 · AI视频别再生成“伪人”模型脸了！ · 01:15、01:53–03:48、04:10–05:08",
+      "supports": "01:15 作者字幕更正为 2K。01:53 起按部位写肤质。03:04 是已有角色的调节面板，后面另选角色库的人物做视频。",
+      "url": "https://www.bilibili.com/video/BV1NnhP6PEaR/?t=75"
+    },
+    {
+      "source": "Foyege · 【8K超写实】AI人物超写实皮肤教程 · 03:04、04:50–05:08",
+      "supports": "03:04 看人像设置。04:50 显示 Seedance 2.5 全能参考、720P、5 秒。这些数值只适用于作者的教学演示。",
+      "url": "https://www.youtube.com/watch?v=NZog-5vbTTA&t=290s"
+    }
+  ],
+  "continuous-ai-video": [
+    {
+      "source": "Foyege弗曳哥 · 大难不死的男孩爱上纯血家族的女孩 · 第三集 01:58–02:28、04:25–04:43",
+      "supports": "在雪地里先看到石栏后的马尔芙，再看哈利抬头，结尾又跟着他的视线找到她。",
+      "url": "https://www.bilibili.com/video/BV1bKnw6zEsV/?t=118"
+    },
+    {
+      "source": "Foyege · 第三集 · 01:58–02:28、04:25–04:43",
+      "supports": "两次转焦的镜头和声音按作者发布的第三集计时。",
+      "url": "https://x.com/Foyege24/status/2112476419032809952"
+    },
+    {
+      "source": "阿里云百炼 · 万相2.7-图生视频 · 快速开始、视频续写",
+      "supports": "“快速开始”的木箱示例列出输入视频 2 秒、尾帧图、720P 和总时长 12 秒，提示词将开箱与表情变化分开写。"
+    },
+    {
+      "source": "阿里云百炼 · 万相2.7-图生视频API参考 · 步骤1「请求参数」中的 first_clip、duration、prompt_extend",
+      "supports": "核对首帧与首段视频的素材类型。起始视频可长 2 至 10 秒，按包含开头在内的总时长计费。"
+    },
+    {
+      "source": "Foyege弗曳哥 · 表情、台词、停顿、抢话 · 00:17–00:21",
+      "supports": "00:17–00:21 男声先入，镜头仍在女方脸上。01:57–02:16 说话目的改变后，台词从重复变得流畅。",
+      "url": "https://www.bilibili.com/video/BV1jLug6LEgp/?t=17"
+    }
+  ],
+  "ai-film-budget": [
+    {
+      "source": "凤凰网科技 · 弗曳哥访谈 · 2026-11-25",
+      "url": "https://original.ifeng.com/c/8yKwxTVO2B3",
+      "supports": "作者披露单集积分开销、周期和反复尝试表演的原因。"
+    },
+    {
+      "source": "本站 · Seedance 三条样片的测试记录",
+      "url": "/guides/seedance-multi-shot-tested/",
+      "supports": "费用按测试时的用量与单价估算，未对账。"
+    },
+    {
+      "source": "火山方舟 · 创建视频生成任务 · Seedance-2.5 的 draft、draft_task 和 resolution",
+      "supports": "样片模式只出 480p，选中样片后可用任务编号生成正式视频。"
+    },
+    {
+      "source": "火山方舟 · 模型价格 · 视频生成模型「计费单价」「补充说明」",
+      "supports": "可核对 2.5 有无输入视频的两档单价及样片和正式视频分别计费的规则，三条合计为本站估算。"
+    }
+  ],
+  "ancestra-ai-film": [
+    {
+      "source": "Primordial Soup · ANCESTRA (2025)",
+      "url": "https://www.primordialsoup.ai/projects/ancestra",
+      "supports": "片方列出主创和三维建模、角色设计、场景合成的分工，也说明了需要专门开发的功能。"
+    },
+    {
+      "source": "Google DeepMind · Behind “ANCESTRA” — Motion matched video generation / Blending traditional filmmaking and generative video / Adding generative video to traditional workflows",
+      "supports": "制作团队解释家庭照片、运镜预演、实拍局部合成和鳄鱼蛋镜头的制作方法。"
+    }
+  ],
+  "air-head-ai-film": [
+    {
+      "source": "shy kids · air head 🎈 a sora short",
+      "url": "https://www.youtube.com/watch?v=G4wJ4WeJrz4",
+      "supports": "创作者发布的短片，可对照从牛仔裤到气球的构图变化和旁白节奏。"
+    },
+    {
+      "source": "shy kids · air head 🎈 behind-the-scenes",
+      "url": "https://www.youtube.com/watch?v=KFzXwBZgB88",
+      "supports": "制作团队发布的幕后短片，可对照素材与成片。"
+    },
+    {
+      "source": "fxguide · Actually using SORA — Patrick Cederberg",
+      "url": "https://www.fxguide.com/fxfeatured/actually-using-sora/",
+      "supports": "后期负责人说明竖画幅裁切、气球调色、擦除瑕疵及按旁白挑选素材的过程。"
     }
   ]
 }

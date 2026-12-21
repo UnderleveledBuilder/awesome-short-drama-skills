@@ -1,6 +1,12 @@
 """One case, two reading orders. Forward and return links share the same shot list."""
 from html import escape as esc
+import csv
+import json
+from pathlib import Path
 import re
+
+from creator_templates import _safe
+from locales import LANGS
 
 from case_scenes import SCENES
 from process_tree import FILM, PROCESS
@@ -30,6 +36,9 @@ def diagram(key):
             f'fill="none" stroke="currentColor" stroke-width="1.6">{DIAGRAMS[key]}</svg></span>')
 
 
+COVERS = {HOME: "foyege", "/guides/ancestra-ai-film/": "ancestra", "/guides/air-head-ai-film/": "air-head"}
+
+
 def share(target="", label=None):
     label = label or ("分享这一节" if target else "分享完整案例")
     return (f'<button class="case-share" data-share="{target}" type="button" hidden '
@@ -55,6 +64,8 @@ def evidence(records):
     for key, *_ in SCENES:
         match, = (r["url"] for r in records if SOURCES[key] in r.get("url", ""))
         anchors[match] = "evidence-" + key
+    budget, = (r["url"] for r in records if "original.ifeng.com/" in r.get("url", ""))
+    anchors[budget] = "evidence-budget"
     return anchors
 
 
@@ -67,6 +78,36 @@ DIRECTIONS = {
 }
 
 
+CUES = json.loads((Path(__file__).resolve().parents[1] / "web/learn/ball-cues.json").read_text(encoding="utf-8"))
+
+
+def board():
+    # The browser and the spreadsheet share the same rows, in the same order.
+    columns = "".join(f'<th scope="col">{esc(text)}</th>' for text in CUES[0])
+    rows = ""
+    for time, *details in CUES[1:]:
+        cells = "".join(f'<td data-i18n-field="{esc(label)}">{esc(text)}</td>'
+                        for label, text in zip(CUES[0][1:], details, strict=True))
+        rows += f'<tr><th scope="row">{time}</th>{cells}</tr>'
+    return f"""<h3 id="ball-board">舞会邀约的十五秒分镜表</h3>
+      <p>按作者在 X 发布的预告计时，时间取整。每行记录动作或声音的变化，同一个镜头可以占几行。最后一列为本站建议。</p>
+      <div class="case-actions"><a href="ball-cues.csv" download>下载分镜表 CSV</a>
+        <a href="#evidence-ball">核对原片</a></div>
+      <table class="ball-cues" aria-labelledby="ball-board"><thead><tr>{columns}</tr></thead>
+      <tbody>{rows}</tbody></table>{create()}"""
+
+
+def files(site):
+    if site.extract:
+        return
+    for lang, locale in LANGS.items():
+        folder = site.dist / (locale["prefix"] + HOME).lstrip("/")
+        with (folder / "ball-cues.csv").open("w", encoding="utf-8-sig", newline="") as handle:
+            writer = csv.writer(handle)
+            for row in CUES:
+                writer.writerow([_safe(site.catalog.translate(cell, lang, HOME)) for cell in row])
+
+
 def shot(scene, copy_button):
     key, title, cue, method, prompt, fix, links = scene
     blocks = []
@@ -77,6 +118,8 @@ def shot(scene, copy_button):
                       f'<p id="{target}" class="case-instruction">{esc(text)}</p>')
     short = ('<p>先用精简版试转头，动作自然后再按秒安排。 <a href="#beat">视频提示词</a></p>'
              if key == "turn" else "")
+    if key == "ball":
+        short = '<p><a href="#ball-board">看十五秒分镜表并下载</a></p>'
     steps = ''.join(f'<li><a href="{link}">{esc(name)}</a></li>' for name, link in links)
     return f"""<details class="case-shot" id="scene-{key}">
       <summary>{diagram(key)}<span><b>{esc(title)}</b><small>{esc(cue)}</small></span></summary>
@@ -94,13 +137,23 @@ def shot(scene, copy_button):
 def overview(copy_button, skin_id):
     steps = ''.join(f'<a href="#{key}"><span>{i:02}</span><b>{label}</b><small>{goal}</small></a>'
                     for i, (key, (label, goal, _)) in enumerate(zip(CHAPTERS[:-1], PROCESS, strict=True), 1))
-    shots = ''.join(shot(row, copy_button) for row in SCENES)
-    return f"""<nav class="case-fast">
-      <a href="#shots">经典镜头</a><a href="#workflow">制作流程</a><a href="#lookup">提示词与参数</a>
-      <a href="#sources">参考资料</a><a href="#texture">定画面质感</a>{copy_button(skin_id, "复制肤质提示词")}
+    by_id = {row[0]: shot(row, copy_button) for row in SCENES}
+    originals = by_id["ball"] + by_id["snow"] + by_id["casting"]
+    demos = by_id["turn"] + by_id["blocking"]
+    return f"""<div class="case-facts">
+      <a href="#generate"><small>视频模型</small><b>Seedance 2.5</b></a>
+      <a href="#budget"><small>每集积分折合人民币</small><b>约 500–1,600 元</b></a>
+      <a href="#evidence-budget"><small>早期最快用时</small><b>约一周一集</b></a>
+      </div>
+      <div class="case-notes"><a href="#evidence-budget">据作者 2026 年 11 月自述</a></div>
+      <nav class="case-fast">
+      <a href="#ball-board">舞会分镜表</a><a href="#texture">电影质感</a><a href="#casting">角色设计</a>
+      <a href="#lookup">提示词与参数</a><a href="#workflow">制作流程</a>
+      <a href="#sources">参考资料</a>{copy_button(skin_id, "复制肤质提示词")}
       </nav>
       <div class="case-map">
-        <section id="shots"><h2>按镜头找方法</h2>{shots}</section>
+        <section id="shots"><h2>原片镜头</h2>{originals}
+        <h2>作者另拍的教学示范</h2>{demos}</section>
         <section id="workflow"><h2>按制作流程查</h2>
           <nav>{steps}<a href="#analysis"><span>+</span><b>原片拆解</b><small>两次转焦的区别</small></a></nav>
         </section>
@@ -111,6 +164,11 @@ def overview(copy_button, skin_id):
         <a href="#models">模型参数</a><a href="#casting">角色设计</a>
         <a href="#quality-check">检查换脸</a><a href="/watch/foyege/#methods">按画面问题查</a>
         <a href="#more-cases">其他案例</a><a href="#write">用我的故事创作</a>
+      </nav>
+      <nav class="case-guides">
+        <a href="/guides/cinematic-ai-video/">怎样消除蜡像感</a>
+        <a href="/guides/continuous-ai-video/">几秒素材怎么连成一分钟</a>
+        <a href="/guides/ai-film-budget/">一个人拍片的预算</a>
       </nav>"""
 
 
@@ -150,7 +208,7 @@ def connections(path, body):
     # directly, independently of the input setup chapter in the shot itinerary.
     if path == "/guides/seedance-image-to-video/":
         body = re.sub(r'(<h2 id="shoot">.*?</h2>\s*<p>.*?</p>)',
-                      lambda m: m[0] + f'<nav class="case-trail"><a href="{HOME}#scene-turn">← {esc(SCENES[0][1])}</a>'
+                      lambda m: m[0] + f'<nav class="case-trail"><a href="{HOME}#scene-turn">← {esc(next(row[1] for row in SCENES if row[0] == "turn"))}</a>'
                       f'<a class="case-next" href="{HOME}#first-take">对照三帧查换脸 →</a></nav>', body, flags=re.S)
     if not links:
         return body

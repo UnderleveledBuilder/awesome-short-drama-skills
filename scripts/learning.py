@@ -132,7 +132,7 @@ def route_menu(guides, routes):
 
 def film_shelf(guides, cases):
     more = "".join(f'<li><a href="{guide_url(slug)}">{e(guides[slug]["title"])}</a></li>'
-                   for slug in cases if slug != FIRST_FILM)
+                   for slug in cases if slug not in (FIRST_FILM, *learn_discovery.FEATURED))
     return learn_discovery.render() + (f"<ul>{more}</ul>" if more else "")
 
 
@@ -443,7 +443,7 @@ def quick_answer(guide):
     prompt = guide.get("prompt")
     if not prompt:
         return example_block(guide)
-    title = "安装命令" if prompt.startswith("npx ") else "提示词"
+    title = guide.get("prompt_label") or ("安装命令" if prompt.startswith("npx ") else "提示词")
     return f"""<section class="quick-answer" id="practice">
         <div class="learn-excerpt">
           <div class="learn-row"><h2 id="quick-prompt">{title}</h2>{copy_button("quick-text")}</div>
@@ -465,7 +465,7 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
     body = body.replace("<!-- video-menu -->", workshops.menu())
     cinema = slug == FIRST_FILM
     if cinema:
-        body, links = film_steps(body)
+        body, links = film_steps(body.replace("<!-- ball-cues -->", case_hub.board()))
     else:
         body, links = section_links(body)
     body = excerpts(body, slug)
@@ -519,7 +519,7 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
         elif guide.get("prompt"):
             primary = shortcuts
             # Keep the shot analysis visible on first load, including without JS.
-            expanded = ' open' if slug in ('short-drama-hooks', 'seedance-multi-shot-tested') else ''
+            expanded = ' open' if key in ('cases', 'video') or slug in ('short-drama-hooks', 'seedance-multi-shot-tested') else ''
             body = (quick_answer(guide) + f'<details class="guide-notes" id="notes"{expanded}>'
                     '<summary>详细步骤与依据</summary>' + body + '</details>')
             links = '<li><a href="#quick-prompt">操作与出处</a></li>' + links
@@ -546,13 +546,16 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
             {case_hub.share()}</div>
           {site.h1(lang, fields["title"])}
           <p class="lead">{goal}</p>
+          <div class="case-note"><a href="#evidence-casting">舞会预告在 B 站已超 770 万播放 · 新榜，2026 年 11 月</a></div>
           {case_hub.overview(copy_button, skin)}
         </header>"""
     else:
+        heading = "AI 影片制作教程" if key == "video" and guide.get("prompt_label") else ROUTES[key][1]
         header = f"""<header class="learn-heading">
           <div class="learn-row">
-            <a href="/guides/#{key}">{ROUTES[key][1]}</a>
+            <a href="/guides/#{key}">{heading}</a>
             <time datetime="{updated}">{updated}</time>
+            {case_hub.share() if key == "cases" else ""}
           </div>
           {site.h1(lang, fields["title"])}
           <p class="lead">{goal}</p>
@@ -567,7 +570,7 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
               <nav>{'<a href="#overview">↑ 案例目录</a>' if cinema else ""}{links}
                 <a href="#sources">参考资料</a>
                 <a href="/guides/#process-tree">按制作步骤找问题</a>
-                <a href="/glossary/">短剧术语表</a>
+                <a href="/glossary/">{"影视术语表" if cinema else "短剧术语表"}</a>
               </nav>
             </details>
           </aside>

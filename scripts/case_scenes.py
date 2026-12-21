@@ -72,7 +72,7 @@ SCENES = (
             ("让重响对准动作", "#rushes"),
             ("用黑场藏住身份", "/watch/foyege/#ball"),
             ("逐秒看原片剪法", "#ball"),
-            ("改成短剧开场", "/guides/short-drama-hooks/#part-3"),
+            ("改成影片开场", "/guides/short-drama-hooks/#part-3"),
         ),
     ),
 )

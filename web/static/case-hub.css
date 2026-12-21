@@ -45,7 +45,7 @@
   font-size:var(--fs-14);font-weight:var(--medium);min-height:var(--control-m);
   text-decoration:underline;text-underline-offset:.25em;text-decoration-color:var(--line-strong);
 }
-.learn-heading.case-head .learn-row .case-share, .case-method .learn-copy {
+.learn-heading .learn-row .case-share, .case-method .learn-copy {
   color:var(--paper);background:var(--ink);border-radius:var(--r-control);
   padding-inline:var(--s-4);text-decoration:none;
 }
@@ -74,8 +74,10 @@
   .case-head .learn-row {gap:var(--s-2)}
   .case-head .learn-row time {display:none}
   .case-head .case-save {margin-inline-start:auto}
+  .case-head .learn-row .case-share {padding-inline:var(--s-2)}
+  .case-head .learn-row > a {margin-inline-end:auto}
   .case-head nav.case-fast {padding-inline:var(--s-3);gap:0 var(--s-3)}
-  .case-head .case-fast .learn-copy {margin-inline-start:0}
+  .case-head .case-fast .learn-copy {order:-1;margin-inline-start:0}
   .case-head nav.case-quick {gap:var(--s-1) var(--s-3)}
   .case-map h2 {font-size:var(--fs-18);padding-bottom:var(--s-2)}
   .case-shot summary {gap:var(--s-3);padding-block:var(--s-3)}
@@ -88,4 +90,42 @@
 .film-course .guide-sources li:target {
   background:var(--paper);padding:var(--s-3);
   border-inline-start:var(--s-1) solid var(--ink);
+}
+
+/* Put the interview numbers beside their scope. Keep reference links visible on mobile. */
+.case-head .lead {max-width:62em;margin-bottom:var(--s-2)}
+.case-note, .case-notes {font-size:var(--fs-14);color:var(--slate);line-height:var(--lh-body)}
+.case-note a, .case-notes a {text-underline-offset:.2em;text-decoration-color:var(--line-strong)}
+.case-facts {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:var(--s-4) 0 var(--s-2);
+  padding-block:var(--s-3);border-block:1px solid var(--line-strong);
+}
+.case-facts a {display:flex;flex-direction:column;justify-content:space-between;gap:var(--s-1);text-decoration:none;padding-inline-end:var(--s-3)}
+.case-facts a + a {padding-inline-start:var(--s-4);border-inline-start:1px solid var(--line)}
+.case-facts small {font-size:var(--fs-14);color:var(--slate)}
+.case-facts b {font-size:var(--fs-20);line-height:var(--lh-tight)}
+.case-facts a:hover b {text-decoration:underline}
+.case-head nav.case-fast {margin-top:var(--s-3)}
+.case-head nav.case-guides {margin-top:var(--s-3);gap:var(--s-2) var(--s-6)}
+.case-guides a {padding-block:var(--s-2);text-underline-offset:.25em}
+.case-map .case-shot + h2 {margin-top:var(--s-6)}
+.prose table.ball-cues {table-layout:fixed;display:table;width:100%;min-width:0;font-size:var(--fs-14);line-height:var(--lh-body);margin-bottom:var(--s-4)}
+.prose table.ball-cues :is(td,th) {vertical-align:top;text-align:start;white-space:normal;min-width:0;padding:var(--s-3)}
+.prose table.ball-cues th:first-child {width:8.5em;font-variant-numeric:tabular-nums}
+@media (max-width:1100px) {
+  .prose table.ball-cues, .ball-cues tbody, .ball-cues tr, .ball-cues th, .ball-cues td {display:block}
+  .ball-cues thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .prose table.ball-cues th:first-child {width:100%;background:var(--ink);color:var(--on-ink)}
+  .ball-cues td::before {display:block;content:attr(data-i18n-field);font-weight:var(--medium);color:var(--slate)}
+  .ball-cues tr {margin-bottom:var(--s-3);background:var(--paper)}
+}
+@media (max-width:640px) {
+  .case-facts {margin-top:var(--s-3)}
+  .case-facts a {padding-inline-end:var(--s-2)}
+  .case-facts a + a {padding-inline-start:var(--s-2)}
+  .case-facts a:last-child {padding-inline-end:0}
+  .case-facts b {font-size:var(--fs-16)}
+  .case-facts small, .case-note, .case-notes {font-size:var(--fs-13)}
+  .case-head .lead {font-size:var(--fs-16)}
+  .case-facts:lang(de), .case-facts:lang(pt-BR) {hyphens:auto}
 }

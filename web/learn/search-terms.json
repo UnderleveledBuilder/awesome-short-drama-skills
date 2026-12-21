@@ -1,0 +1,50 @@
+{
+  "foyege-ai-film": {
+    "zh": ["马尔福", "哈利波特", "性转马尔福", "马尔芙大小姐", "女版马尔福", "弗曳哥", "Malfoid"],
+    "en": ["Female Draco Malfoy", "Malfoid", "Fem Malfoy", "Female Malfoy", "Draconia", "Harry Potter AI fan film", "Foyege"],
+    "ja": ["マルフォイ", "女体化マルフォイ", "女性版マルフォイ", "ハリーポッター", "TSマルフォイ", "Malfoid", "Foyege"],
+    "ko": ["여자 말포이", "TS 말포이", "말포이TS", "해리포터", "여자말포이", "Malfoid", "Foyege"],
+    "de": ["Malfoy als Mädchen", "Malfoid", "weiblicher Draco Malfoy", "Harry Potter KI Film", "Foyege"],
+    "pt-BR": ["Malfoid", "versão feminina de Draco Malfoy", "Harry Potter com IA", "Draco Malfoy menina", "Foyege"]
+  },
+  "ancestra-ai-film": {
+    "zh": ["ANCESTRA", "实拍合成", "鳄鱼蛋", "光线匹配"],
+    "en": ["ANCESTRA", "live action", "match camera movement", "crocodile egg"],
+    "ja": ["ANCESTRA", "実写合成", "ワニの卵"],
+    "ko": ["ANCESTRA", "실사 합성", "악어 알"],
+    "de": ["ANCESTRA", "Realfilm", "Kamerafahrt"],
+    "pt-BR": ["ANCESTRA", "filmagem real", "composição"]
+  },
+  "air-head-ai-film": {
+    "zh": ["Air Head", "气球人", "裁切运镜", "角色一致性"],
+    "en": ["Air Head", "balloon head", "shy kids", "character consistency"],
+    "ja": ["Air Head", "風船", "キャラクターの一貫性"],
+    "ko": ["Air Head", "풍선", "캐릭터 일관성"],
+    "de": ["Air Head", "Ballonfigur", "Figurenkontinuität"],
+    "pt-BR": ["Air Head", "balão", "consistência de personagem"]
+  },
+  "cinematic-ai-video": {
+    "zh": ["电影质感", "电影感", "塑料皮肤", "蜡像脸"],
+    "en": ["cinematic AI video", "waxy skin", "plastic skin", "realistic skin prompt"],
+    "ja": ["映画の質感", "肌が不自然", "映画風"],
+    "ko": ["영화 질감", "밀랍 피부", "영화 같은 영상"],
+    "de": ["Kinolook", "Wachshaut", "Filmlook"],
+    "pt-BR": ["visual de cinema", "pele de plástico", "pele de cera"]
+  },
+  "continuous-ai-video": {
+    "zh": ["一分钟", "镜头衔接", "长视频", "视频续拍"],
+    "en": ["one-minute AI video", "long AI video", "join clips", "match cut"],
+    "ja": ["1分", "動画をつなぐ", "長尺動画"],
+    "ko": ["1분", "영상 이어 붙이기", "긴 영상"],
+    "de": ["eine Minute", "Clips verbinden", "KI-Video verlängern"],
+    "pt-BR": ["um minuto", "juntar clipes", "vídeo longo"]
+  },
+  "ai-film-budget": {
+    "zh": ["成本", "单人预算", "拍片费用", "多少钱"],
+    "en": ["budget", "AI film cost", "solo filmmaker"],
+    "ja": ["予算", "制作費", "いくら"],
+    "ko": ["예산", "제작 비용", "1인 제작"],
+    "de": ["kalkulieren", "Filmproduktion Kosten", "Budget"],
+    "pt-BR": ["orçamento", "custo", "quanto custa"]
+  }
+}
