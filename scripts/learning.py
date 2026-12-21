@@ -638,7 +638,7 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
     else:
         if key in ("video", "casting") and not guide.get("prompt"):
             if slug == workshops.HUB:
-                primary = '<a href="#choose">选模型</a><a href="#inputs">首帧与尾帧</a><a href="#samples">看试片</a>'
+                primary = '<a href="#choose">模型参数</a><a href="#inputs">首帧与尾帧</a><a href="#samples">看试片</a>'
             elif key == "casting":
                 primary = ('<a href="#audition">选角提示词</a><a href="#costume">换装</a>'
                            '<a href="#foyege">弗曳哥选角分析</a>')
@@ -657,6 +657,16 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
             primary = shortcuts
             body = '<div id="practice">' + example_block(guide) + '</div>' + body
         links = f'<ol>{links}</ol>'
+    # Put the deliverable beside the first relevant action. Preserve the
+    # existing in-page anchors for people reading a single-scene example.
+    if slug == "seedance-multi-shot-tested":
+        primary = '<a href="cut-times.csv" download>下载 11 个切点的实测表</a>' + primary
+    if slug in ("vertical-drama-script-format", "write-script-with-ai"):
+        primary = '<a href="/templates/vertical-drama-script/">下载一集剧本和分镜模板</a>' + primary
+    if slug == workshops.HUB:
+        primary = '<a href="/tools/video-models/">筛选视频模型</a>' + primary
+    if slug == "ai-script-cost-and-wait":
+        primary += '<a href="/tools/production-cost/">计算制作成本</a>'
     return f"""<article class="learning learn-lesson{" film-course" if cinema else ""}" data-lesson="{e(slug)}">
         <header class="learn-heading">
           <div class="learn-row">
