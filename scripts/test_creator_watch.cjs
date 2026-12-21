@@ -74,3 +74,42 @@ test("eight clickable original clips, matching creator, timestamp and localized 
   }
   assert.deepEqual(errors, []);
 });
+
+test("retired downloads stop before cache lookup and live assets stay outside Functions", async () => {
+  const source = await fs.readFile(path.resolve(__dirname, "../functions/_middleware.js"), "utf8");
+  const { onRequest } = await import("data:text/javascript;base64," + Buffer.from(source).toString("base64"));
+  const routes = JSON.parse(await fs.readFile(path.join(dist, "_routes.json"), "utf8"));
+  assert.deepEqual(routes.include, ["/*"]);
+  const excluded = url => routes.exclude.some(rule => {
+    if (!rule.includes("*")) return rule === url;
+    const [prefix, suffix] = rule.split("*");
+    return url.startsWith(prefix) && url.endsWith(suffix);
+  });
+  const live = await fs.readdir(path.join(dist, "static"), { recursive: true, withFileTypes: true });
+  const published = new Set(live.filter(f => f.isFile()).map(f =>
+    "/static/" + path.relative(path.join(dist, "static"), path.join(f.parentPath, f.name)).split(path.sep).join("/")));
+  assert.ok(published.has("/static/og.png") && published.has("/static/learning.js"));
+  for (const url of published) assert.ok(excluded(url), url);
+  const media = path.resolve(__dirname, "../web/static");
+  const originals = await fs.readdir(media, { recursive: true, withFileTypes: true });
+  let removed = 0, logged = 0;
+  const env = { CRAWL_LOG: { writeDataPoint() { ++logged; } } };
+  for (const entry of originals.filter(f => f.isFile())) {
+    const file = "/static/" + path.relative(media, path.join(entry.parentPath, entry.name)).split(path.sep).join("/");
+    if (published.has(file) || file.endsWith(".js")) continue;
+    ++removed;
+    assert.ok(!excluded(file), file);
+    for (const method of ["GET", "HEAD"]) {
+      const request = new Request(origin + file + "?v=old", { method, headers: { Range: "bytes=0-120" } });
+      const response = await onRequest({ request, env });
+      assert.equal(response.status, 410, file);
+      assert.equal(response.headers.get("Cache-Control"), "no-store");
+    }
+  }
+  assert.ok(removed >= 60);
+  for (const file of ["/static/unknown.png", "/static/rehearsal-guide.pdf", "/static/og.png"]) {
+    const response = await onRequest({request: new Request(origin + file), env, next: () => new Response("asset")});
+    assert.equal(await response.text(), "asset");
+  }
+  assert.equal(logged, 0);
+});
