@@ -32,6 +32,7 @@ from lib import DATA, ROOT, load_meta, load_toml, load_valid, third_party_text
 import build_evals
 from locales import Body, Catalog, LANGS, structured
 import learning
+import case_hub
 import creator_cutlist
 import creator_library
 import creator_templates
@@ -536,6 +537,8 @@ class Site:
         sources = self.sources.setdefault(path, {})
         if lang in sources:
             raise ValueError(f"重复页面 {lang} {path}")
+        if path.startswith(("/guides/", "/watch/", "/templates/")):
+            body = case_hub.connections(path, body)
         sources[lang] = dict(title=title, description=description, crumbs=crumbs, body=body, jsonld=jsonld,
                              lastmod=lastmod or self.d.updated, og_type=og_type, wide=wide)
 
@@ -602,6 +605,13 @@ class Site:
             section = path.split("/")[1]
             extra_assets += (f'<link rel="stylesheet" href="{asset("creator-" + section + ".css")}">'
                              f'<script defer src="{asset("creator-" + section + ".js")}"></script>')
+        if "case-trail" in body or path == case_hub.HOME:
+            extra_assets += f'<link rel="stylesheet" href="{asset("case-hub.css")}">'
+        if path in (case_hub.HOME, "/guides/"):
+            extra_assets += f'<link rel="stylesheet" href="{asset("learn-discovery.css")}">'
+        if path == case_hub.HOME:
+            jsonld[0]["image"] = BASE + "/static/foyege-" + lang.lower() + ".png"
+            extra_assets += f'<script defer src="{asset("case-hub.js")}"></script>'
         head_ld = "".join(ld(x) for x in [*jsonld, crumb_ld] if x)
         og_image = next((x["image"] for x in jsonld if x.get("@type") == "Article" and x.get("image")),
                         BASE + SITE["og_image"])

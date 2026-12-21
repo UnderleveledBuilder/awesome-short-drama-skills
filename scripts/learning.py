@@ -7,6 +7,8 @@ from html import escape as e, unescape
 from pathlib import Path
 
 import creator_library
+import case_hub
+import learn_discovery
 import process_tree
 import workshops
 import references
@@ -129,22 +131,9 @@ def route_menu(guides, routes):
 
 
 def film_shelf(guides, cases):
-    feature, *others = cases
-    demo = ('<a href="/watch/foyege/#skin">写实皮肤怎么写 →</a>' if feature == FIRST_FILM else "")
-    more = "".join(f'<li><a href="{guide_url(s)}">{e(guides[s]["title"])}</a></li>' for s in others)
-    return f"""<section id="cases" class="film-shelf">
-        <h2>{ROUTES["cases"][1]}</h2>
-        <div class="film-lead">
-          <a href="{guide_url(feature)}">
-            <h3>{e(guides[feature]["title"])}</h3>
-          </a>
-          <div class="learn-row">
-            <a href="{guide_url(feature)}">读案例 →</a>
-            {demo}
-          </div>
-        </div>
-        {f"<ul>{more}</ul>" if more else ""}
-      </section>"""
+    more = "".join(f'<li><a href="{guide_url(slug)}">{e(guides[slug]["title"])}</a></li>'
+                   for slug in cases if slug != FIRST_FILM)
+    return learn_discovery.render() + (f"<ul>{more}</ul>" if more else "")
 
 
 def film_related(guides, cases, key):
@@ -263,7 +252,6 @@ def guides_index(site, lang):
     guides, routes = contents()
     title = "AI 影片学习中心"
     cases = routes.get("cases", [])
-    watch = f'<a class="film-jump" href="{guide_url(cases[0])}">弗曳哥 · 电影质感</a>' if cases else ""
     cover = """
         <a class="learn-cover" href="/watch/foyege/#turn">
           <div>
@@ -276,9 +264,11 @@ def guides_index(site, lang):
     body = f"""<div class="learning learn-index">
       <div class="learn-row learn-mast">
         {site.h1(lang, title)}
-        <nav><a href="/watch/foyege/">写实人像技巧</a><a href="/templates/vertical-drama-script/">剧本和分镜模板</a><a href="/tools/">免费创作工具</a>{watch}<a href="#library">全部教程</a><a href="#pick">选 Skill</a></nav>
+        <nav><a href="/watch/foyege/">写实人像技巧</a><a href="/templates/vertical-drama-script/">剧本和分镜模板</a><a href="/tools/">免费创作工具</a><a href="#library">全部教程</a><a href="#pick">选 Skill</a></nav>
       </div>
+      <a class="case-saved" hidden href="{case_hub.HOME}">我的收藏 · 弗曳哥</a>
       <p class="learn-return" hidden>最近查看 <a></a></p>
+      {film_shelf(guides, cases)}
       {process_tree.render()}
       <details class="more-routes">
         <summary>按主题浏览</summary>
@@ -287,7 +277,7 @@ def guides_index(site, lang):
             <h2>按需求查找</h2>
             {route_menu(guides, routes)}
           </section>
-          {film_shelf(guides, cases) if cases else cover}
+          {cover}
         </div>
       </details>
       {tool_picker(site, lang)}
@@ -295,7 +285,7 @@ def guides_index(site, lang):
         <summary>全部教程和资料</summary>
         <div class="learn-columns">
           {catalog(guides, routes)}
-          {resources(site, lang, cover if cases else "")}
+          {resources(site, lang)}
         </div>
       </details>
       {writing_desk(site, lang, "index")}
@@ -374,6 +364,8 @@ def film_steps(body):
     parts = re.split(r'(?=<h2 id=")', body.strip())
     chapters = [re.match(r'<h2 id="([^"]+)">(.*?)</h2>', part).groups()
                 for part in parts if part]
+    if tuple(key for key, _ in chapters) != case_hub.CHAPTERS:
+        raise ValueError("Update the case overview to match the new chapter order")
     sections, tree = [], []
     for i, ((key, title), content) in enumerate(zip(chapters, filter(None, parts), strict=True)):
         items = [f'<li><a href="#{key}">从这一步开始</a></li>']
@@ -389,6 +381,9 @@ def film_steps(body):
             return f'<h3{attrs}>{label}</h3>'
 
         content = re.sub(r'<h3([^>]*)>(.*?)</h3>', topic, content, flags=re.S)
+        content = content.replace("</h2>", "</h2>" + case_hub.actions(key), 1)
+        if key == "blocking":
+            content += case_hub.create()
         number = f"{i + 1:02}" if key != "analysis" else "+"
         tree.append(f"""<details data-step-id="{key}">
             <summary><span>{number}</span><b>{title}</b></summary>
@@ -501,9 +496,11 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
     desk = (f'<details class="guide-editor"><summary>带稿创作</summary>'
             f'{writing_desk(site, lang, slug, draft)}</details>')
     if cinema:
-        primary = ('<a class="btn primary" href="#image-prompt">生图提示词</a>'
-                   '<a href="#beat">视频提示词</a><a href="#models">模型参数</a><a href="#casting">角色设计</a>'
-                   '<a href="#story">制作流程</a>')
+        # Retain the original short link and expose its one-click copy in the overview.
+        skin = re.search(r'id="image-prompt".*?id="(excerpt-\d+)"', body, re.S)[1]
+        body = body.replace(f'id="{skin}"><pre', f'id="{skin}"><pre id="skin-prompt"', 1)
+        body = body.replace(copy_button(skin), copy_button("skin-prompt"), 1)
+        primary = ""
         body = body.replace("<!-- script-desk -->", example_block(guide) + desk, 1)
         desk = ""
     else:
@@ -540,8 +537,19 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
         primary = '<a href="/tools/video-models/">筛选视频模型</a>' + primary
     if slug == "ai-script-cost-and-wait":
         primary += '<a href="/tools/production-cost/">计算制作成本</a>'
-    return f"""<article class="learning learn-lesson{" film-course" if cinema else ""}" data-lesson="{e(slug)}">
-        <header class="learn-heading">
+    header = ""
+    if cinema:
+        header = f"""<header class="learn-heading case-head" id="overview">
+          <div class="learn-row"><a href="/guides/#cases">{ROUTES[key][1]}</a>
+            <time datetime="{updated}">{updated}</time>
+            <button type="button" class="case-save" hidden data-i18n-save="收藏到学习中心" data-i18n-saved="已收藏">收藏到学习中心</button>
+            {case_hub.share()}</div>
+          {site.h1(lang, fields["title"])}
+          <p class="lead">{goal}</p>
+          {case_hub.overview(copy_button, skin)}
+        </header>"""
+    else:
+        header = f"""<header class="learn-heading">
           <div class="learn-row">
             <a href="/guides/#{key}">{ROUTES[key][1]}</a>
             <time datetime="{updated}">{updated}</time>
@@ -549,12 +557,14 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
           {site.h1(lang, fields["title"])}
           <p class="lead">{goal}</p>
           {f'<nav>{primary}</nav>' if primary else ""}
-        </header>
+        </header>"""
+    return f"""<article class="learning learn-lesson{" film-course" if cinema else ""}" data-lesson="{e(slug)}">
+        {header}
         <div class="learn-columns">
           <aside class="learn-toc">
             <details open>
               <summary>{"制作流程与知识点" if cinema else "本页目录"}</summary>
-              <nav>{links}
+              <nav>{'<a href="#overview">↑ 案例目录</a>' if cinema else ""}{links}
                 <a href="#sources">参考资料</a>
                 <a href="/guides/#process-tree">按制作步骤找问题</a>
                 <a href="/glossary/">短剧术语表</a>
@@ -563,12 +573,13 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
           </aside>
           <div class="learn-reading">
             <div class="prose">{body}</div>
+            {case_hub.create() + learn_discovery.further() if cinema else ""}
             {creator_library.links(slug)}
             <p class="updated"><a href="/about/" rel="author"><span translate="no">Awesome Short Drama Skills</span></a></p>
             {references.render(guide["references"])}
             {desk}
             <nav class="learn-neighbors">{neighbor(i - 1, "← 上一篇")}{neighbor(i + 1, "下一篇 →")}</nav>
-            {film_related(guides, routes.get("cases"), key)}
+            {film_related(guides, routes.get("cases"), key) if not cinema else ""}
           </div>
         </div>
       </article>"""

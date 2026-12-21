@@ -1,12 +1,12 @@
 <!--
-title: 弗曳哥的 AI 影片，怎么做出电影质感？
-seo_title: 弗曳哥 Foyege 教程拆解｜写实皮肤、选角和运镜
+title: 弗曳哥 Foyege 的 AI 短片制作全解
+seo_title: 弗曳哥 Foyege AI 影片制作全解析｜五个镜头、提示词与完整流程
 description: 弗曳哥怎样把写实人像做成五秒车窗镜头？从皮肤分区提示词到 Seedance 2.5 参数，再用第三集和舞会预告拆解选角、多人站位、转焦和剪辑。
-crumb: 弗曳哥的 AI 影片质感
+crumb: 弗曳哥 Foyege
 kind: 案例
 route: cases
 updated: 2026-12-21
-goal: 先把脸做对，再让光随转头变化。用一张角色图拆解五秒车窗镜头。
+goal: 车窗转脸和六人绕拍来自弗曳哥的教学。选角、转焦和舞会剪辑取材于马尔芙系列。
 -->
 <h2 id="story">选题 · 观众比主角早知道什么？</h2>
 <h3 id="film">第三集，雪地里还有一个人</h3>
@@ -72,8 +72,6 @@ goal: 先把脸做对，再让光随转头变化。用一张角色图拆解五�
 她从窗外移开目光，先看镜头，头随后转过来。垂眼微笑，右手把头发别到耳后，再抬眼，转回窗外。
 窗光随转头掠过鼻梁和颧骨，脸颊纹理保持连续，头发经过时只遮住局部光线。</pre>
 <p>如果拨发时一只手遮掉了整张脸，先删去拨发，只保留视线和转头，确认人物能从侧面转到正面。需要安排每个动作落在第几秒，直接用<a href="#first-take">五秒动作表</a>。</p>
-<h3 id="models">七种模型的输入方式和参数</h3>
-<!-- video-menu -->
 <h3 id="quality-check">人一动就换脸、发糊，先查哪里？</h3>
 <div class="frame-check" data-frame-check hidden data-i18n-loading="正在读取画面…" data-i18n-error="浏览器无法读取这个文件。请换一条能在本机播放的短视频。">
 <label><strong>对照自己的试拍片段</strong>　选一条视频，在浏览器里截取三个画面。文件只在本机读取。<input type="file" accept="video/*"></label>
@@ -82,6 +80,8 @@ goal: 先把脸做对，再让光随转头变化。用一张角色图拆解五�
 <span>开头<canvas></canvas></span><span>中间<canvas></canvas></span><span>结尾<canvas></canvas></span>
 </div></div>
 <p><strong>开头就糊。</strong>放大原图看眼睫和发际线。原图也糊，换清楚的近脸图。<strong>转到一半换脸。</strong>截出最不像的角度，核对鼻梁和下颌轮廓，支持多图时补这个角度的参考。<strong>只有结尾失控。</strong>把结束朝向写清，必须落在指定构图时选<a href="/guides/image-to-video/#choose">支持尾帧的模式</a>。</p>
+<h3 id="models">七种模型的输入方式和参数</h3>
+<!-- video-menu -->
 <h2 id="assets">角色设计 · 为什么选这张脸？</h2>
 <h3 id="casting">先定人物的反差</h3>
 <p>弗曳哥在新榜采访里说，他先用动漫插画找方向，再比较十几个写实版本，避开一眼就显得凶的长相，把傲娇留给言行。马尔芙要能当面刁难哈利，也要能在楼上默默关注他。</p>

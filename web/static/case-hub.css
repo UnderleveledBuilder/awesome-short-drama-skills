@@ -1,0 +1,86 @@
+/* The overview and the reading rail share the same measure. */
+.learning.learn-lesson .case-head {max-width:none; margin:var(--s-3) 0 var(--s-6)}
+.case-head h1.display {font-size:clamp(var(--fs-28),4vw,var(--fs-display-m));margin-block:var(--s-3)}
+.case-head .learn-row {flex-wrap:wrap}
+.case-head .learn-row time {margin-inline:auto var(--s-3)}
+.case-head .lead {color:var(--slate)}
+.case-map {
+  display:grid; grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);
+  gap:var(--s-4) var(--s-12); margin-block:var(--s-6);
+}
+.case-map h2 {margin:0;padding-bottom:var(--s-3);font-size:var(--fs-20);border-bottom:2px solid var(--ink)}
+.case-head .case-map nav {margin:0;display:block}
+.case-map #workflow a {
+  display:grid;grid-template-columns:var(--s-8) minmax(0,1fr) minmax(0,1.45fr);
+  align-items:baseline;gap:var(--s-2);min-height:44px;
+  padding-block:var(--s-3);border-bottom:1px solid var(--line);text-decoration:none;
+}
+.case-map #workflow a span {color:var(--fog);font-variant-numeric:tabular-nums}
+.case-map #workflow a:hover b, .case-shot summary:hover b {text-decoration:underline;text-underline-offset:.2em}
+.case-map b {font-size:var(--fs-16);font-weight:var(--medium)}
+.case-map small {display:block;font-weight:var(--regular);font-size:var(--fs-14);color:var(--slate)}
+.case-shot {border-bottom:1px solid var(--line-strong)}
+.case-shot summary {
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;
+  gap:var(--s-4);padding-block:var(--s-4);line-height:var(--lh-body);list-style:none;
+}
+.case-shot summary::-webkit-details-marker {display:none}
+.case-shot summary::after {content:"+";font-size:var(--fs-20);color:var(--slate)}
+.case-shot[open] summary::after {content:"−"}
+.case-diagram {
+  width:84px;display:flex;align-items:center;justify-content:center;
+  height:56px;background-color:var(--ink);border-radius:var(--r-control);color:var(--on-ink);
+}
+.case-diagram svg {width:var(--s-16);height:var(--s-12)}
+.case-diagram .accent {stroke:var(--subtitle);stroke-width:2.4}
+.case-method {padding:0 0 var(--s-4);line-height:var(--lh-body)}
+.case-method p {margin:0 0 var(--s-3)}
+.case-method .case-instruction {background:var(--paper);padding:var(--s-4);border-inline-start:3px solid var(--ink)}
+.case-method ol {list-style:decimal-leading-zero;list-style-position:inside;padding:0;font-size:var(--fs-16)}
+.case-method li {border-block-start:1px solid var(--line);padding-block:var(--s-2)}
+.case-method li::marker {color:var(--fog); font-size:var(--fs-14)}
+.case-method a {text-underline-offset:.2em}
+.learning .case-share, .learning .case-save, .case-method .learn-copy, .case-fast .learn-copy {
+  cursor:pointer;color:var(--ink);background:none;padding:var(--s-1) 0;border:none;
+  font-size:var(--fs-14);font-weight:var(--medium);min-height:var(--control-m);
+  text-decoration:underline;text-underline-offset:.25em;text-decoration-color:var(--line-strong);
+}
+.learn-heading.case-head .learn-row .case-share, .case-method .learn-copy {
+  color:var(--paper);background:var(--ink);border-radius:var(--r-control);
+  padding-inline:var(--s-4);text-decoration:none;
+}
+.case-head nav.case-fast, .case-head nav.case-quick, .case-actions, .case-trail, .case-create {
+  display:flex;align-items:center;flex-wrap:wrap;font-size:var(--fs-14);
+  gap:var(--s-1) var(--s-4);line-height:var(--lh-body);
+}
+.case-actions {justify-content:space-between;margin-bottom:var(--s-2)}
+.case-actions a:first-child {margin-inline-end:auto}
+.case-fast, .case-quick {padding-block:var(--s-2);border-block:1px solid var(--line-strong)}
+.case-head nav.case-fast {padding:var(--s-2) var(--s-4);background:var(--ink);color:var(--on-ink);border-radius:var(--r-control)}
+.case-head nav.case-fast a, .case-quick a {display:inline-flex;align-items:center;min-height:var(--control-m);text-decoration:none}
+.case-head nav.case-fast a:hover, .case-quick a:hover {text-decoration:underline}
+.case-head .case-fast a:focus-visible, .case-head .case-fast button:focus-visible {outline-color:var(--subtitle)}
+.case-head .case-fast .learn-copy {margin-left:auto;color:var(--subtitle);text-decoration:none}
+.case-create {font-size:var(--fs-16);padding:var(--s-4);border-radius:var(--r-control);background:var(--paper);margin-bottom:var(--s-4)}
+.case-create b {flex-basis:100%}
+.case-create a {padding-block:var(--s-2)}
+.case-trail {padding-block:var(--s-2);color:var(--slate);border-block:1px solid var(--line);margin-bottom:var(--s-4)}
+.case-trail a {text-decoration:underline;text-underline-offset:.2em;padding-block:var(--s-1)}
+.case-trail span {font-variant-numeric:tabular-nums}
+.case-trail .case-next {margin-inline-start:auto}
+.learning .case-topic {margin-inline-start:var(--s-4);font-size:var(--fs-13);color:var(--slate)}
+@media (max-width:900px) {
+  .case-map {grid-template-columns:minmax(0,1fr);margin-block:var(--s-4)}
+  .case-head .learn-row {gap:var(--s-2)}
+  .case-head .learn-row time {display:none}
+  .case-head .case-save {margin-inline-start:auto}
+  .case-head nav.case-fast {padding-inline:var(--s-3);gap:0 var(--s-3)}
+  .case-head .case-fast .learn-copy {margin-inline-start:0}
+  .case-head nav.case-quick {gap:var(--s-1) var(--s-3)}
+  .case-map h2 {font-size:var(--fs-18);padding-bottom:var(--s-2)}
+  .case-shot summary {gap:var(--s-3);padding-block:var(--s-3)}
+  .case-diagram {width:var(--s-16);height:var(--s-12)}
+  .case-diagram svg {width:var(--s-12)}
+  .case-trail {gap:var(--s-1) var(--s-2)}
+  .case-map #workflow a {grid-template-columns:var(--s-6) minmax(0,1fr) minmax(0,1.35fr)}
+}
