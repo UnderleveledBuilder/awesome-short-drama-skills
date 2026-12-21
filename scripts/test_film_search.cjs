@@ -2,6 +2,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
+const { createHash } = require("node:crypto");
+const { readFile } = require("node:fs/promises");
 const { chromium } = require("playwright");
 const terms = require("../web/learn/search-terms.json");
 const origin = "https://case.test";
@@ -52,7 +54,14 @@ test("Readers can find films by local names, follow a shot and share the full ca
       assert.ok(await page.locator(".guide-sources cite").count());
       if (!cases.includes(slug)) continue;
       const cover = await page.locator('meta[property="og:image"]').getAttribute("content");
-      assert.equal(cover, "https://shortdramaskills.com/static/"+slug.replace("-ai-film","")+"-"+lang.toLowerCase()+".png");
+      const filename = slug.replace("-ai-film","")+"-"+lang.toLowerCase()+".png";
+      const png = await readFile(path.join(dist,"static",filename));
+      const version = createHash("sha1").update(png).digest("hex").slice(0,8);
+      assert.equal(cover, "https://shortdramaskills.com/static/"+filename+"?v="+version);
+      assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute("content"),cover);
+      const schema = await page.locator('script[type="application/ld+json"]').evaluateAll(
+        nodes => nodes.map(node => JSON.parse(node.textContent)).find(data => data["@type"] === "Article"));
+      assert.equal(schema.image,cover);
       await page.locator(".learn-heading [data-share='']").click();
       assert.equal(await page.evaluate(() => window.shared), "https://shortdramaskills.com"+prefix+"/guides/"+slug+"/?utm_source=case-share");
       if (slug !== hub) continue;
