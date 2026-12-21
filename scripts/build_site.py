@@ -591,7 +591,8 @@ class Site:
                            "name": title, "description": description, "url": abs_url(lang, path),
                            "inLanguage": LANGS[lang]["hreflang"]})
         head_ld = "".join(ld(x) for x in [*jsonld, crumb_ld] if x)
-        og_image = BASE + SITE["og_image"]
+        og_image = next((x["image"] for x in jsonld if x.get("@type") == "Article" and x.get("image")),
+                        BASE + SITE["og_image"])
         doc = f"""<!doctype html>
 <html lang="{LANGS[lang]['hreflang']}">
 <head>
@@ -904,7 +905,7 @@ class Site:
         bar = self.write_bar(lang, f"sds-stage-{key}") if key in WRITE_STAGES else ""
         door = self.video_door(lang) if key in VIDEO_STAGES else ""
         body = (self.h1(lang, L(lang, f'短剧{short} Skill：{label}', f'Short drama {short.lower()} skills: {label}'))
-                + f'<p class="lead">{e(lead)}</p>{door}{sections}{bar}')
+                + f'<p class="lead">{e(lead)}</p>{door}{learning.related_reading(learning.STAGE_READING.get(key))}{sections}{bar}')
         title = L(lang, f"短剧{short} Skill 推荐：{len(items)} 个能做{label}的 Claude Code / Codex skill",
                   f"Short drama {short.lower()} skills: {len(items)} agent skills for {label}")
         desc = L(lang, f"{len(items)} 个 AI 短剧 / 漫剧{label} skill，按专项和综合分组、按星数排序，包括 {top}。",
@@ -922,7 +923,8 @@ class Site:
                 for k, label in models.items() if d.in_model(k)]
         body = (self.h1(lang, L(lang, "按视频模型找短剧 skill", "Short drama skills by video model"))
                 + f'<p class="lead">{L(lang, "提示词的写法跟模型绑定：给 Seedance 写的提示词，换到可灵上未必好用。这里只收仓库说明里明确写了适配哪个模型的项目。", "Prompt syntax is tied to the model: a prompt written for Seedance may not work in Kling. Only projects whose README names a model are listed.")}</p>'
-                + self.video_door(lang) + self.tiles(lang, rows))
+                + self.video_door(lang) + self.tiles(lang, rows)
+                + learning.related_reading(("image-to-video", "grok-image-to-video", "runway-image-to-video")))
         self.page(lang, "/model/", title=L(lang, "按视频模型找 AI 短剧 Skill：Seedance、可灵、MiniMax H3", "AI short drama skills by video model: Seedance, Kling, MiniMax H3"),
                   description=L(lang, "按适配的图像 / 视频模型查找 AI 短剧 skill：Seedance / 即梦、MiniMax H3、可灵、通义万相、ComfyUI、Nano Banana、Veo、Sora。",
                                 "Find AI short drama skills by the image or video model they target: Seedance / Jimeng, MiniMax H3, Kling, Wan, ComfyUI, Nano Banana, Veo, Sora."),
@@ -941,6 +943,7 @@ class Site:
                 + (f'<p><a href="{url(lang, learning.guide_url(workshops.CATALOG[key]))}">'
                    f'{L(lang, "用这款模型做图生视频", "Animate a still with this model")} →</a></p>'
                    if key in workshops.CATALOG else "")
+                + (learning.related_reading(("what-is-seedance", "seedance-multi-shot-tested")) if key == "seedance" else "")
                 + self.video_door(lang, key, "" if key in VIDEO_TARGETS else label)
                 + f'<div id="model-skills">{self.entries(items, lang)}</div>')
         title = L(lang, f"{label} 短剧 Skill：{len(items)} 个适配 {label} 的分镜和提示词 skill",
@@ -959,7 +962,8 @@ class Site:
                 for k, g in d.groups.items() if d.in_group(k)]
         body = (self.h1(lang, L(lang, "按类型找短剧 skill", "Short drama skills by type"))
                 + f'<p class="lead">{L(lang, "每个项目只归入一个类型：全流程、编剧、分镜和视觉、上游拆解、编剧基本功、去 AI 味，另附可自行部署的开源平台。", "Each project belongs to exactly one type: full pipelines, screenwriting, storyboards and visuals, upstream breakdown, fundamentals, de-AI, plus self-hostable open-source platforms.")}</p>'
-                + self.tiles(lang, rows))
+                + self.tiles(lang, rows)
+                + learning.related_reading(("what-is-an-agent", "what-is-an-agent-skill", "what-is-a-short-drama-skill")))
         self.page(lang, "/type/", title=L(lang, "按类型找 AI 短剧 Skill", "AI short drama skills by type"),
                   description=L(lang, "全流程、编剧、分镜与视频提示词、IP 评估、编剧基本功、去 AI 味和开源平台，按类型浏览全部 AI 短剧 skill。",
                                 "Browse every AI short drama skill by type: full pipelines, screenwriting, storyboards and prompts, IP evaluation, fundamentals, de-AI and open-source platforms."),
@@ -1158,6 +1162,7 @@ class Site:
 <p class="lead">{e(summary)}</p>
 {note}
 {overview}
+{learning.related_reading(learning.SKILL_READING.get(s["repo"].lower()))}
 {facts_html}
 <div class="actions"><a class="btn primary" href="https://github.com/{e(s['repo'])}">{L(lang, '在 GitHub 查看', 'View on GitHub')}</a><a class="btn" href="{issue}">{L(lang, '信息有误？提交更正', 'Report an error')}</a></div>
 {about}
@@ -1269,6 +1274,9 @@ class Site:
             refs = library[0][slug.rsplit("/", 1)[-1]]["references"]
             jsonld[0]["citation"] = [ref["source"] for ref in refs]
             page = learning.lesson(self, lang, slug, fields, body, library)
+            still = re.search(r'<img [^>]*src="(/static/[-a-z0-9]+\.(?:png|webp|jpg))"', page)
+            if still:
+                jsonld[0]["image"] = BASE + still[1]
         self.page(lang, path, title=fields.get("seo_title", fields["title"]), description=fields["description"],
                   body=page, crumbs=crumbs + [(fields.get("crumb", fields["title"]), path)], jsonld=jsonld,
                   lastmod=updated, og_type="article", wide=guide)
@@ -1279,7 +1287,8 @@ class Site:
         lead_end = body.find("</p>")
         if lead_end >= 0:
             lead_end += len("</p>")
-            body = body[:lead_end] + self.evals_door(lang) + body[lead_end:]
+            more = learning.related_reading(("does-a-skill-help", "ai-script-cost-and-wait"))
+            body = body[:lead_end] + self.evals_door(lang) + more + body[lead_end:]
         start = body.find('<h2 id="round-1">')
         end = body.find("</ol>", start) if start >= 0 else -1
         if end < 0:

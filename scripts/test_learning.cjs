@@ -370,3 +370,31 @@ test("every language shows the evidence outside hidden notes and film steps", as
     }
   }
 });
+
+test("localized production and skill pages link directly to the matching guide", async (t) => {
+  const page = await open(t);
+  for (const [lang] of locales) {
+    for (const [source, target] of [
+      ["stage/storyboard", "seedance-multi-shot-tested"],
+      ["stage/prompt", "seedance-prompt-guide"],
+      ["model", "grok-image-to-video"],
+      ["model/seedance", "what-is-seedance"],
+      ["type", "what-is-an-agent-skill"],
+      ["evals", "does-a-skill-help"],
+      ["skills/zenstory-ai/drama-skills", "write-script-with-ai"],
+    ]) {
+      await page.goto(prefix(lang) + "/" + source + "/");
+      const link = page.locator('.related-guides a[href$="/guides/' + target + '/"]');
+      assert.equal(await link.count(), 1);
+      assert.equal(await link.evaluate(a => a.href), prefix(lang) + "/guides/" + target + "/");
+      assert.ok((await link.innerText()).trim());
+    }
+    await page.goto(prefix(lang) + "/guides/character-design/");
+    const article = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes =>
+      nodes.map(n => JSON.parse(n.textContent)).find(obj => obj["@type"] === "Article"));
+    assert.equal(article.image, await page.locator('meta[property="og:image"]').getAttribute("content"));
+    assert.ok(article.image.endsWith("/drummer-cast.png"));
+    assert.ok(await page.locator('main img[src="/static/drummer-cast.png"]').count());
+    assert.equal(article.dateModified, await page.locator(".learn-heading time").getAttribute("datetime"));
+  }
+});
