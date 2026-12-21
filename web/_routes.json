@@ -1,5 +1,11 @@
 {
   "version": 1,
   "include": ["/*"],
-  "exclude": ["/static/*"]
+  "exclude": [
+    "/static/fonts/*",
+    "/static/*.css",
+    "/static/*.js",
+    "/static/favicon.svg",
+    "/static/og.png"
+  ]
 }

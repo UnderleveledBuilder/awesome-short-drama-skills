@@ -1,7 +1,7 @@
 // 访问日志：每个页面请求写一行到 Workers Analytics Engine（绑定名 CRAWL_LOG，数据集 shortdrama_crawl）。
 // 爬虫记 UA 和 IP，用来对照各家公布的 IP 段验真；真人只记页面、来源网站、utm_source、国家和网络运营商（ASN），
 // 不记 IP、不放 cookie。运营商用来把数据中心来的浏览器 UA 爬虫从真人里分出来。
-// 没绑定数据集或写入出错时照常返回页面。/static/* 不经过这里（见 web/_routes.json）。
+// 没绑定数据集或写入出错时照常返回页面。当前的静态文件由 web/_routes.json 排除。下线素材不经过日志。
 // 字段顺序由 ~/openclaw/products/geoseo 的 collect.py 读取，改动要两边一起改。
 
 // [UA 里的名字, 公司, 类别]。类别：search 搜索索引；train 训练；user 用户提问时 AI 来读页面。先匹配的先算。
@@ -37,6 +37,11 @@ for (const prefix of ["", "/en", "/ja", "/ko", "/de", "/pt-br"]) {
   }
 }
 
+// Old URLs can still be edge cache hits after the source assets leave the build.
+// End these requests before Pages' static asset lookup. Live assets bypass this
+// middleware via _routes.json. Never log requests for files under /static/.
+const RETIRED = /^\/static\/(?:(?:previews\/)?(?:drummer-[\w-]+|rehearsal(?:-[\w-]+)?)\.(?:mp4|png|txt|webp|vtt)|rain-(?:a|b|c|start)\.png|(?:blocking|learning(?:\.rain)?)\.svg)$/;
+
 // 和 web/_headers 一致。_headers 不一定作用于经过 Functions 的响应，这里补上。
 const HEADERS = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" };
 
@@ -60,6 +65,12 @@ function refHost(ref, host) {
 export async function onRequest(context) {
   const { request, env } = context;
   const url = new URL(request.url);
+  if (url.pathname.startsWith("/static/")) {
+    if (RETIRED.test(url.pathname)) {
+      return new Response(null, { status: 410, headers: { ...HEADERS, "Cache-Control": "no-store" } });
+    }
+    return context.next();
+  }
   const to = REDIRECTS[url.pathname];
   let res = to ? Response.redirect(new URL(to, url.origin).toString(), 301) : await context.next();
   res = new Response(res.body, res);
