@@ -679,7 +679,7 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
           </aside>
           <div class="learn-reading">
             <div class="prose">{body}</div>
-            <p class="updated"><a href="/about/" rel="author" translate="no">Awesome Short Drama Skills</a></p>
+            <p class="updated"><a href="/about/" rel="author"><span translate="no">Awesome Short Drama Skills</span></a></p>
             {references.render(guide["references"])}
             {desk}
             <nav class="learn-neighbors">{neighbor(i - 1, "← 上一篇")}{neighbor(i + 1, "下一篇 →")}</nav>
