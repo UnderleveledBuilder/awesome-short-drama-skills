@@ -354,3 +354,19 @@ test("phone readers can copy the first answer and open older deep links in every
     assert.ok(await p.locator(".guide-notes").evaluate((el) => el.open));
   }
 });
+
+test("every language shows the evidence outside hidden notes and film steps", async (t) => {
+  const p = await open(t);
+  for (const [lang] of locales) {
+    for (const slug of ["foyege-ai-film", "write-script-with-ai", "seedance-image-to-video"]) {
+      await p.goto(prefix(lang) + "/guides/" + slug + "/#sources");
+      const refs = p.locator(".guide-sources");
+      assert.equal(await p.locator("#sources").count(), 1);
+      assert.ok(await refs.isVisible());
+      assert.ok(await refs.locator("cite").count() > 0);
+      assert.ok(await refs.locator("li p").first().innerText());
+      assert.equal(await p.locator("details .guide-sources, .film-step .guide-sources").count(), 0);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+  }
+});

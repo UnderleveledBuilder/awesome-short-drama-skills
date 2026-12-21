@@ -85,7 +85,7 @@ class TranslationTests(unittest.TestCase):
         content.mkdir(parents=True)
         (self.root / "static").symlink_to(site.WEB / "static", target_is_directory=True)
         source = content / "guides__new-lesson.html"
-        source.write_text("<!--\ntitle: 测试课程\ndescription: 练习描述\n-->\n<p>一句台词</p>", encoding="utf-8")
+        source.write_text("<!--\ntitle: 测试课程\ndescription: 说明\nreference: 编辑部 · 访谈记录 | 台词的原始语境。\n-->\n<p>一句台词</p>", encoding="utf-8")
         (content / "manual.html").write_text("<!--\ntitle: 新说明\ndescription: 说明页\n-->\n<p>新文章</p>", encoding="utf-8")
         data = SimpleNamespace(skills=[], samples=[], index={}, indexed=[], ignored=[], updated="2026-10-17")
         with patch.object(site, "WEB", self.root), patch.object(site.learning, "WEB", self.root):
@@ -98,6 +98,7 @@ class TranslationTests(unittest.TestCase):
             sample.catalog.save_missing(self.root / "work")
             queue = json.loads((self.root / "work/de.json").read_text(encoding="utf-8"))
             self.assertEqual(queue["新文章"], "/manual/")
+            self.assertEqual(queue["台词的原始语境。"], "/guides/new-lesson/")
             self.assertEqual(queue["一句台词"], "/guides/new-lesson/")
             for lang, item in LANGS.items():
                 route = "/guides/new-lesson/"
@@ -158,7 +159,9 @@ class FilmLessons(unittest.TestCase):
         demonstrations = text.split('id="watch"', 1)[1].split('</p>', 1)[0]
         self.assertEqual(set(re.findall(r'href="#([^"]+)"', demonstrations)),
                          {"skin", "opening", "layout", "performance", "sound"})
-        self.assertIn("00:15", text.split('id="opening"', 1)[1].split('</h2>', 1)[0])
+        opening = text.split('id="opening"', 1)[1].split('</h2>', 1)[0]
+        for marker in ("BV1Re8q6zEqQ", "00:05", "00:18", "00:23", "00:38", "00:43"):
+            self.assertIn(marker, opening)
         for moment in (173, 184, 228, 290):
             self.assertIn(f"NZog-5vbTTA&amp;t={moment}s", text)
         for control in ("自然融合", "氛围强化", "自然肤质", "颗粒质感", "标准清晰"):

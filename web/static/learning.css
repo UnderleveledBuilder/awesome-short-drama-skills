@@ -711,3 +711,17 @@
   .learn-reading .prose h2 { font-size: var(--fs-20); }
   .learn-lesson .learn-heading .learn-row { gap: var(--s-2); }
 }
+
+/* Keep evidence visible when the longer walkthrough or script editor is closed. */
+.guide-sources {
+  border-top: 1px solid currentColor;
+  margin-block: var(--s-5);
+  padding-block-start: var(--s-3);
+  overflow-wrap: anywhere;
+}
+.guide-sources h2 { margin: 0 0 var(--s-3); font-size: var(--fs-20); }
+.guide-sources ol { padding-inline-start: 1.6em; margin: 0; }
+.guide-sources li { margin-block: var(--s-3); line-height: var(--lh-body); }
+.guide-sources cite { font-style: normal; font-weight: var(--medium); }
+.guide-sources p { margin: var(--s-1) 0; font-size: var(--fs-16); }
+.guide-sources a { text-decoration: underline; text-underline-offset: .2em; }
