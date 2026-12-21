@@ -131,7 +131,7 @@ def structured(value, translate, lang, base, field=None):
         # The publisher is a single organisation and sample scripts are originally in English.
         if value.get("@type") == "Organization":
             return value
-        return {k: (v if k == "inLanguage" and value.get("@type") == "CreativeWork"
+        return {k: (v if k == "inLanguage" and value.get("@type") in ("CreativeWork", "VideoObject")
                     else structured(v, translate, lang, base, k)) for k, v in value.items()}
     if isinstance(value, (tuple, list)):
         return [structured(v, translate, lang, base, field) for v in value]

@@ -12,6 +12,8 @@
 
 ✍️ **不想自己装，直接写剧本**：[dramawriter](https://write.shortdramaskills.com/?from=gh-drama) 是本清单维护者做的网站。你写一句话，下面「写剧本装哪个」里的 zenstory、山音、jtydhr88 三个 skill 各写一份方案，你盲选，选完才揭晓是谁写的。方案、全剧骨架、人物和分集大纲前 5 集免费，往后按积分付费。它不影响收录和排名。
 
+[一集剧本与分镜模板](https://shortdramaskills.com/templates/vertical-drama-script/) · [15 秒成片和五镜原片](https://shortdramaskills.com/watch/rehearsal/) · [预算、时长和接戏工具](https://shortdramaskills.com/tools/)
+
 ## 写剧本装哪个
 
 第一轮实测（2026-10-18）：10 个剧本 skill 和一个不装 skill 的对照组，各写 3 次同一道开放题，由两位 AI 评审（Opus 和 GPT）盲比。评审按交给 AI 从头拍成片来评，特效、群戏、场景多都不扣分。下面 4 个的剧本和人物大纲，两位评审都判三次全赢对照组：

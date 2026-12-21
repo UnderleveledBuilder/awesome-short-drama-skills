@@ -6,6 +6,7 @@ import re
 from html import escape as e, unescape
 from pathlib import Path
 
+import creator_library
 import process_tree
 import workshops
 import references
@@ -397,7 +398,7 @@ def guides_index(site, lang):
     body = f"""<div class="learning learn-index">
       <div class="learn-row learn-mast">
         {site.h1(lang, title)}
-        <nav><a href="/guides/foyege-ai-film/#film">看 15 秒成片</a><a href="/guides/foyege-ai-film/#story">制作流程</a>{watch}<a href="#library">全部教程</a><a href="#pick">选工具</a></nav>
+        <nav><a href="/watch/rehearsal/">看 15 秒成片</a><a href="/templates/vertical-drama-script/">剧本和分镜模板</a><a href="/tools/">免费创作工具</a>{watch}<a href="#library">全部教程</a><a href="#pick">选 Skill</a></nav>
       </div>
       <p class="learn-return" hidden>最近查看 <a></a></p>
       {process_tree.render()}
@@ -423,7 +424,7 @@ def guides_index(site, lang):
     </div>"""
     site.page(lang, "/guides/", title="AI 短剧制作教程：剧本、分镜与图生视频",
               description="从剧本到剪辑，按制作步骤查教程。看 15 秒成片，下载首帧和原片，按视频模型复制提示词。",
-              lastmod=max((g.get("updated", "") for g in guides.values()), default=""),
+              lastmod=max(["2026-12-21", *(g.get("updated", "") for g in guides.values())]),
               body=body, crumbs=[("教程", "/guides/")], wide=True)
 
 
@@ -679,6 +680,7 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
           </aside>
           <div class="learn-reading">
             <div class="prose">{body}</div>
+            {creator_library.links(slug)}
             <p class="updated"><a href="/about/" rel="author"><span translate="no">Awesome Short Drama Skills</span></a></p>
             {references.render(guide["references"])}
             {desk}

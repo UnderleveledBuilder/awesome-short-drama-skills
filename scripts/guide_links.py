@@ -30,7 +30,8 @@ class GuideLinks(HTMLParser):
 
 
 def check_guides(directory):
-    for page in directory.glob("**/guides/**/*.html"):
+    for page in (page for root in ("guides", "tools", "watch", "templates")
+                 for page in directory.glob(f"**/{root}/**/*.html")):
         parsed = GuideLinks()
         parsed.feed(page.read_text(encoding="utf-8"))
         parsed.close()

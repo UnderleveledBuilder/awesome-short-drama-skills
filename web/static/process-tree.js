@@ -42,6 +42,14 @@
     cost: "预算|成本|费用|账单|cost|budget|費用|비용|kosten|custo",
     income: "赚钱|收益|变现|发行|monetization|income|収益|수익|einnahmen|receita",
   };
+  const resources = {
+    "/production-cost/": "成本计算器|预算|budget calculator|cost calculator|制作費|料金計算|제작비 계산기|Kostenrechner|calculadora de custos",
+    "/shot-duration/": "时长计算器|镜头时长|shot duration calculator|timecode|尺計算|컷 길이 계산기|Zeitrechner|calculadora de duração",
+    "/character-continuity/": "角色一致性|接戏|穿帮|character continuity checklist|つながり|연속성|Anschlussfehler|continuidade",
+    "/video-models/": "模型对比|模型比较|视频模型对比|model comparison|compare models|モデル比較|모델 비교|Modellvergleich|comparar modelos",
+    "/rehearsal/": "对比|同步试片|首尾帧对比|样片|成片|切点|comparison|compare clips|footage|比較|비교|Vergleich|comparação|Grok",
+    "/vertical-drama-script/": "剧本模板|分镜模板|下载|script template|shot list|台本例|대본|Drehbuchvorlage|modelo de roteiro",
+  };
   const normalize = value => value.normalize("NFKC").toLowerCase().normalize("NFD")
     .replace(/\p{M}/gu, "").normalize("NFC").replace(/[\p{P}\s]+/gu, " ").trim();
 
@@ -54,7 +62,10 @@
     branches: [...section.querySelectorAll("details")].map(branch => {
       const step = normalize(branch.querySelector("summary").innerText);
       const rows = [...branch.querySelectorAll("li")].map(row => {
-        const words = (aliases[row.dataset.topic] || "").split("|").filter(Boolean).map(normalize);
+        const resource = row.dataset.i18nName && Object.keys(resources).find(
+          suffix => row.querySelector("a").pathname.endsWith(suffix));
+        const words = [aliases[row.dataset.topic], resources[resource], row.dataset.i18nName]
+          .filter(Boolean).join("|").split("|").filter(Boolean).map(normalize);
         const text = [step, normalize(row.textContent), ...words].join(" ");
         return { row, text, words };
       });

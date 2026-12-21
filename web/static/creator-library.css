@@ -1,0 +1,26 @@
+.creator-next { display:flex; flex-wrap:wrap; gap:var(--s-3) var(--s-6); margin-block:var(--s-6); font-size:var(--fs-16); font-weight:var(--medium) }
+.creator-next a { text-underline-offset:.2em }
+.creator-shelf { margin:var(--s-8) auto var(--s-16); max-width:64rem; overflow-wrap:anywhere }
+.creator-shelf h1 { margin-bottom:var(--s-3) }
+.creator-shelf .lead { margin-bottom:var(--s-6) }
+.creator-shelf ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; border-top:2px solid var(--ink) }
+.creator-shelf li { margin:0; border-bottom:1px solid var(--line-strong) }
+.creator-shelf li:nth-child(odd) { border-right:1px solid var(--line-strong) }
+.creator-shelf li a, .creator-demo { color:var(--ink); text-decoration:none; display:flex; align-items:baseline; gap:var(--s-4); padding:var(--s-6) var(--s-4); height:100% }
+.creator-shelf li span { color:var(--fog); font:var(--fs-14) var(--font-code) }
+.creator-shelf b { margin-inline-start:auto }
+.creator-shelf strong { font-size:var(--fs-20); line-height:1.2 }
+.creator-shelf a p { margin:var(--s-2) 0 0; color:var(--slate); font-size:var(--fs-16) }
+.creator-shelf section { margin-block:var(--s-8); display:grid; gap:var(--s-4); grid-template-columns:1fr 1fr }
+.creator-shelf h2 { grid-column:1/-1; margin:0 }
+.creator-demo { align-items:center; background:var(--paper); padding:var(--s-4) }
+.creator-demo img, .creator-paper { width:31%; height:auto; aspect-ratio:16/10; flex:none; object-fit:cover }
+.creator-paper { padding:6px 12px; font:12px/1.18 var(--font-code); background:repeating-linear-gradient(0deg,var(--screen),var(--screen) 13px,var(--line) 14px) }
+.creator-shelf li a:hover,.creator-demo:hover { background:var(--ink); color:var(--subtitle) }
+.creator-shelf a:hover :is(span:not(.creator-paper),p) { color:var(--on-ink) }
+@media(max-width:750px){
+ .creator-shelf ol,.creator-shelf section { grid-template-columns:1fr }
+ .creator-shelf li:nth-child(odd) { border-right:0 }
+ .creator-shelf li a { padding:var(--s-4) 0 }
+ .creator-shelf li a:hover { padding-inline:var(--s-2) }
+}
