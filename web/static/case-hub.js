@@ -1,6 +1,6 @@
 // A shared link never inherits a search, a reader's place, or a text fragment.
 (() => {
-  const root = document.querySelector(".film-course");
+  const root = document.querySelector(".learn-lesson");
   if (!root) return;
   const canonical = document.querySelector('link[rel="canonical"]').href;
   const heading = root.querySelector("h1").textContent;
@@ -13,7 +13,7 @@
     bookmark.setAttribute("aria-pressed", String(on));
     bookmark.textContent = on ? bookmark.dataset.i18nSaved : bookmark.dataset.i18nSave;
   }
-  try {
+  if (bookmark) try {
     saved();
     bookmark.hidden = false;
     bookmark.onclick = () => {

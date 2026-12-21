@@ -68,6 +68,7 @@ PROCESS = (
     )),
     ("调色和导出", "从成片检查到发布", (
         ("短片怎么导出，交片前怎么检查？", FILM, "delivery", "delivery"),
+        ("怎么让 AI 人像有电影质感？", "cinematic-ai-video", "plan", "texture"),
         ("看弗曳哥第三集雪地戏", FILM, "film", "delivery"),
         ("不同镜头的颜色怎么统一？", FILM, "grade", "grade"),
         ("上传 YouTube 用什么编码和帧率？", FILM, "export", "delivery"),
@@ -76,6 +77,7 @@ PROCESS = (
 
 REFERENCE = (
     ("模板和免费工具", "剧本、分镜、预算与接戏", (
+        ("一个人做 AI 短片，时间和费用怎么算？", "ai-film-budget", "plan", "cost"),
         ("看原作怎么写动作，下载剧本和分镜模板", "/templates/vertical-drama-script/", "", "script"),
         ("如何计算整部 AI 短剧制作成本？", "/tools/production-cost/", "", "cost"),
         ("怎么排每个镜头的起止时间？", "/tools/shot-duration/", "", "board"),
@@ -83,10 +85,14 @@ REFERENCE = (
         ("怎样查前后镜头的角色、服装和道具穿帮？", "/tools/character-continuity/", "", "casting"),
         ("第三集两次转焦，各让观众看见了什么？", "/watch/foyege/", "compare", "motion"),
     )),
-    ("影片拆解", "弗曳哥的原片与教学", (
+    ("影片拆解", "作品与幕后", (
+        ("《哈利·波特》女版马尔福的 AI 影片怎么拍？", FILM, "overview", "film"),
+        ("《Air Head》怎样拍出气球主角？", "air-head-ai-film", "plan", "casting"),
+        ("《ANCESTRA》实拍与 AI 镜头怎样衔接？", "ancestra-ai-film", "plan", "motion"),
         ("弗曳哥的马尔芙为什么让人想追？", "character-design", "foyege", "foyege"),
         ("弗曳哥演示时，哪些设置能看清？", FILM, "watch", "film"),
         ("第三集的两次转焦分别让谁看见了马尔芙？", FILM, "snow", "film"),
+        ("几秒的 AI 视频怎么剪成一场连贯的戏？", "continuous-ai-video", "plan", "motion"),
         ("舞会预告最后一只手留下什么悬念？", FILM, "ball", "film"),
         ("一个新鲜设定，怎么变成能追下去的故事？", FILM, "story", "film"),
     )),
@@ -133,6 +139,8 @@ def _branch(label, outcome, questions, number=""):
         path = slug if slug.startswith("/") else f"/guides/{slug}/"
         target = f"{path}#{anchor}" if anchor else path
         name = f' data-i18n-name="{escape(TITLES[slug])}"' if slug in TITLES else ""
+        if (slug == FILM and anchor == "overview") or (slug != FILM and anchor == "plan"):
+            name += f' data-search-slug="{escape(slug)}"'
         rows.append(f'<li data-topic="{key}"{name}><a href="{target}">{tag}{escape(question)}</a></li>')
     prefix = f'<span class="pt-number" aria-hidden="true">{number}</span>' if number else ""
     return (f'<details><summary>{prefix}<strong>{escape(label)}</strong>'

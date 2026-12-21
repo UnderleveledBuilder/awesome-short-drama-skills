@@ -119,7 +119,7 @@
       if (box.id === "draft" && !root.dataset.lesson && /^(sds-home-material|sds-video-[a-z0-9-]{1,30})$/.test(source)) {
         url.searchParams.set("from", source);
       }
-      if (root.classList.contains("film-course") &&
+      if (root.querySelector(".learn-heading .case-share") &&
           new URLSearchParams(location.search).get("utm_source") === "case-share") {
         url.searchParams.set("from", url.searchParams.get("from") + "-share");
       }
@@ -414,7 +414,7 @@
   const items = library.map((row) => ({
     row, text: normalize([
       row.querySelector(".learn-item-title").textContent, row.querySelector(".learn-outcome").textContent,
-      row.dataset.guide.replaceAll("-", " "), goals.get(row.dataset.route), row.dataset.sections,
+      row.dataset.guide.replaceAll("-", " "), goals.get(row.dataset.route), row.dataset.sections, row.dataset.terms,
     ].join(" ")),
     kind: row.closest("section").id,
   }));

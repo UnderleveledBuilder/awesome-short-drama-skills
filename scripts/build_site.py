@@ -33,6 +33,7 @@ import build_evals
 from locales import Body, Catalog, LANGS, structured
 import learning
 import case_hub
+import guide_search
 import creator_cutlist
 import creator_library
 import creator_templates
@@ -558,6 +559,7 @@ class Site:
                 body = parsed[source].render(translate, lang, BASE, WRITE_URL)
                 if path == "/guides/":
                     body = learning.index_headings(body, self.sources, lang, translate)
+                    body = guide_search.annotate(body, lang)
                 self.shell(lang, path, title=title, description=translate(page["description"]),
                            crumbs=[(translate(name), link) for name, link in page["crumbs"]],
                            body=body,
@@ -605,16 +607,24 @@ class Site:
             section = path.split("/")[1]
             extra_assets += (f'<link rel="stylesheet" href="{asset("creator-" + section + ".css")}">'
                              f'<script defer src="{asset("creator-" + section + ".js")}"></script>')
-        if "case-trail" in body or path == case_hub.HOME:
+        if "case-trail" in body or "data-share=" in body:
             extra_assets += f'<link rel="stylesheet" href="{asset("case-hub.css")}">'
         if path in (case_hub.HOME, "/guides/"):
             extra_assets += f'<link rel="stylesheet" href="{asset("learn-discovery.css")}">'
-        if path == case_hub.HOME:
-            jsonld[0]["image"] = BASE + "/static/foyege-" + lang.lower() + ".png"
+        if path in case_hub.COVERS:
+            jsonld[0]["image"] = f"{BASE}/static/{case_hub.COVERS[path]}-{lang.lower()}.png"
+        if "data-share=" in body:
             extra_assets += f'<script defer src="{asset("case-hub.js")}"></script>'
         head_ld = "".join(ld(x) for x in [*jsonld, crumb_ld] if x)
         og_image = next((x["image"] for x in jsonld if x.get("@type") == "Article" and x.get("image")),
                         BASE + SITE["og_image"])
+        cover_meta = f'''<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(title)}">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(description)}">
+<meta name="twitter:image" content="{og_image}">
+<meta name="twitter:image:alt" content="{e(title)}">''' if path in case_hub.COVERS else ""
         doc = f"""<!doctype html>
 <html lang="{LANGS[lang]['hreflang']}">
 <head>
@@ -632,6 +642,7 @@ class Site:
 <meta property="og:image" content="{og_image}">
 <meta property="og:locale" content="{LANGS[lang]['locale']}">
 <meta name="twitter:card" content="summary_large_image">
+{cover_meta}
 <meta name="theme-color" content="#f1f3f4">
 {VERIFY_META}<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{self.css}">
@@ -811,7 +822,7 @@ class Site:
                        f'<b>{L(lang, "学习中心", "Learning center")} →</b>'
                        f'<span>{L(lang, "从第一场戏开始，照着例子写剧本、拆分镜，或先看模型盲测。", "Write your first scene, plan your shots or compare models in blind tests.")}</span></a></aside>')
         if learning.FIRST_FILM in learning.contents()[0]:
-            feature = L(lang, "影片拆解 · 弗曳哥", "Film breakdown · Foyege")
+            feature = "《哈利·波特》女版马尔福 · AI 影片拆解"
             intro_links = intro_links.removesuffix("</aside>") + (
                 f'<a class="learn-feature" href="{url(lang, learning.guide_url(learning.FIRST_FILM))}">{feature} →</a></aside>')
         intro_links = intro_links.removesuffix("</aside>") + (
@@ -1529,6 +1540,7 @@ class Site:
             self.render_pages()
             creator_templates.files(self)
             creator_cutlist.files(self)
+            case_hub.files(self)
             self.not_found()
             self.data_json()
             self.llms()
@@ -1536,6 +1548,7 @@ class Site:
                 self.catalog.save_missing(extract)
                 return
             self.catalog.check()
+            guide_search.check_titles(self.titles)
             check_referrers(self.dist)
             check_guides(self.dist)
             self.sitemap()
