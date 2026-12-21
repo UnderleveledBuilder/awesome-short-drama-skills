@@ -8,6 +8,7 @@ from pathlib import Path
 
 import process_tree
 import workshops
+import references
 
 WEB = Path(__file__).resolve().parents[1] / "web"
 
@@ -50,11 +51,13 @@ def contents():
     """Keep old articles and new daily how-to entries in the same directory."""
     source = WEB / "learn" / "lessons.json"
     snippets = json.loads(source.read_text(encoding="utf-8")) if source.exists() else {}
+    citations = references.catalog(WEB)
     guides = {}
     for item in sorted((WEB / "content" / "zh").glob("guides__*.html")):
         slug = item.stem.removeprefix("guides__")
         head, _, _body = item.read_text(encoding="utf-8").partition("-->")
         fields = {a.strip(): b.strip() for a, b in (line.split(":", 1) for line in head.splitlines() if ":" in line)}
+        fields["references"] = references.collect(citations, slug, head)
         category = {"入门": "basics", "实测": "tested", "案例": "films"}.get(fields.get("kind"), "skills")
         if fields.get("route") == "cases":
             category = "films"
@@ -549,9 +552,9 @@ def quick_answer(guide):
       </section>"""
 
 
-def lesson(site, lang, slug, fields, body):
+def lesson(site, lang, slug, fields, body, guides_and_routes=None):
     slug = slug.rsplit("/", 1)[-1]
-    guides, routes = contents()
+    guides, routes = guides_and_routes or contents()
     guide = guides[slug]
     key = next(k for k, group in routes.items() if slug in group)
     group = routes[key]
@@ -639,6 +642,7 @@ def lesson(site, lang, slug, fields, body):
             <details open>
               <summary>{"制作流程与知识点" if cinema else "本页目录"}</summary>
               <nav>{links}
+                <a href="#sources">参考资料</a>
                 <a href="/guides/#process-tree">按制作步骤找问题</a>
                 <a href="/glossary/">短剧术语表</a>
               </nav>
@@ -646,6 +650,7 @@ def lesson(site, lang, slug, fields, body):
           </aside>
           <div class="learn-reading">
             <div class="prose">{body}</div>
+            {references.render(guide["references"])}
             {desk}
             <nav class="learn-neighbors">{neighbor(i - 1, "← 上一篇")}{neighbor(i + 1, "下一篇 →")}</nav>
             {film_related(guides, routes.get("cases"), key)}

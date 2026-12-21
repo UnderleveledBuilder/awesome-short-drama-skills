@@ -1265,7 +1265,10 @@ class Site:
                 f'<p class="updated">{L(lang, "更新于", "Updated")} {updated}</p></article>')
         guide = slug.startswith("guides/")
         if guide:
-            page = learning.lesson(self, lang, slug, fields, body)
+            library = learning.contents()
+            refs = library[0][slug.rsplit("/", 1)[-1]]["references"]
+            jsonld[0]["citation"] = [ref["source"] for ref in refs]
+            page = learning.lesson(self, lang, slug, fields, body, library)
         self.page(lang, path, title=fields.get("seo_title", fields["title"]), description=fields["description"],
                   body=page, crumbs=crumbs + [(fields.get("crumb", fields["title"]), path)], jsonld=jsonld,
                   lastmod=updated, og_type="article", wide=guide)
