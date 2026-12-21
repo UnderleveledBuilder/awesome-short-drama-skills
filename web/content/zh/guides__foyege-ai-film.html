@@ -5,7 +5,7 @@ description: 从窗光和肤质提示词到五镜剪辑。下载首帧、视频�
 crumb: 弗曳哥的 AI 影片质感
 kind: 案例
 route: cases
-updated: 2026-12-20
+updated: 2026-12-21
 goal: 底图写光线和肤质，视频写动作和时间。
 -->
 <h2 id="story">选题 · 给两个人一个只能由一方拿走的机会</h2>
@@ -53,7 +53,7 @@ goal: 底图写光线和肤质，视频写动作和时间。
 <p>文生图选横屏 16:9。按人物和构图、光源方向、皮肤细节的顺序写。换人物时保留光线和材质这两段。</p>
 <p><a href="/static/drummer-night.txt" download>实际生图英文原文</a> · <a href="#film">15 秒成片</a> · <a href="#rushes">五镜素材与剪法</a></p>
 <h3 id="beat">图生视频提示词 · 5 秒抬眼</h3>
-<p>把<a href="/static/drummer-night.png" download>雨夜底图</a>放到首帧。固定机位，只写动作、方向和停顿。<a href="#models">各型号的输入位置和时长</a></p>
+<p>固定机位，用雨夜底图作首帧。提示词只写动作、方向和停顿。 <a href="/static/drummer-night.png" download>下载首帧 · 低头</a> · <a href="#models">各型号的输入位置和时长</a></p>
 <pre data-render>固定近景，一镜到底。0 到 1 秒低头读手机。1 到 3 秒眼睛先抬向画面左侧雨窗，下巴轻抬。3 到 5 秒视线停在窗外。双唇闭合，手机和肩膀不动，构图、光线和焦点保持稳定。只有雨声。</pre>
 <p>试光看左窗。正片人物在左侧，看右边的搭档，改用<a href="#first-take">第三镜首帧和动作稿</a>。</p>
 <figure class="finish-frame"><a href="/static/drummer-night.png" download><img src="/static/drummer-night.png" width="1672" height="941" fetchpriority="high" alt="雨夜排练厅，左侧窗光落在女鼓手脸上，右侧几根短发被暖灯照亮。"></a><figcaption>左侧大窗定明暗，右后台灯只照发梢。<a href="/static/drummer-night.png" download>下载写实底图 PNG</a> · <a href="#light">正面补光对比</a> · <a href="#motion">两条生成视频</a></figcaption></figure>
@@ -137,7 +137,7 @@ goal: 底图写光线和肤质，视频写动作和时间。
 <span id="part-8" aria-hidden="true"></span>
 <h3 id="first-take">第 3 镜 · 看向搭档，收住笑意，留 4 秒</h3>
 <p><a href="/guides/image-to-video/#choose">按型号查生成时长</a>。正片视线向右。</p>
-<p><strong>只有一个框。</strong>把<a href="/static/rehearsal-3.png" download>正片低头首帧</a>放到起始图位置，按<a href="/guides/image-to-video/#shoot">本型号的拍法</a>输入动作。可以先对照<a href="/static/rehearsal-3.mp4" download>本次生成的原片</a>。</p>
+<p><strong>只有一个框。</strong>先下载她低头看手机的首帧，放到起始图位置。按你选的型号填写动作指令，再与原片对照。 <a href="/static/rehearsal-3.png" download>正片低头首帧</a> · <a href="/guides/image-to-video/#shoot">本型号的拍法</a> · <a href="/static/rehearsal-3.mp4" download>本次生成的原片</a></p>
 <p><strong>用即梦 Seedance 2.5 全能参考。</strong>先传鼓手 A，再传空房间 C。只在这条路线用下面的合并复制。粘贴后选中“图 1”，键入 @ 选 A。把“图 2”同样换成 C。看见两个素材标签后，选横屏 16:9，生成 5 秒，剪出前 4 秒。先核对用量，只做一条。</p>
 <pre data-shot>图 1 只定鼓手的脸和服装，图 2 只定房间和光线。只有鼓手一人入画，搭档始终在画外。两人争一个巡演名额，搭档刚说自己落选。固定近景，眼平，从肩头拍到头顶，眼睛上方留一点空，右侧留出她看向搭档的地方。鼓手 A 刚读到自己入选，又怕搭档看出她高兴。第 1 秒眼睛还停在下方，憋着的气呼出去，肩膀落下一点。第 2 秒嘴角刚抬起。第 3 秒她察觉右边有人在看，先动眼睛再抬头。到第 4 秒她抿回笑，余下时间保持向右的视线。全程没有台词，头不转向镜头。</pre>
 <p>先笑再看向搭档。两种动作混在一起时，去掉抬头，只保留眼睛向右和嘴角收起。</p>

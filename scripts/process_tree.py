@@ -2,6 +2,7 @@
 from html import escape
 
 from workshops import MODELS
+from creator_tools import TOOLS
 
 FILM = "foyege-ai-film"
 
@@ -74,6 +75,14 @@ PROCESS = (
 )
 
 REFERENCE = (
+    ("模板和免费工具", "剧本、分镜、预算与接戏", (
+        ("一整集竖屏短剧怎么写？下载剧本范文和空白模板", "/templates/vertical-drama-script/", "", "script"),
+        ("如何计算整部 AI 短剧制作成本？", "/tools/production-cost/", "", "cost"),
+        ("怎么排每个镜头的起止时间？", "/tools/shot-duration/", "", "board"),
+        ("怎么按首尾帧、角色参考、续写筛选模型？", "/tools/video-models/", "", "motion"),
+        ("怎样查前后镜头的角色、服装和道具穿帮？", "/tools/character-continuity/", "", "casting"),
+        ("只给首帧和加尾帧，结果差在哪？看同步试片", "/watch/rehearsal/", "compare", "motion"),
+    )),
     ("影片拆解", "弗曳哥的原片与教学", (
         ("弗曳哥的马尔芙为什么让人想追？", "character-design", "foyege", "foyege"),
         ("弗曳哥演示时，哪些设置能看清？", FILM, "watch", "film"),
@@ -111,12 +120,20 @@ REFERENCE = (
 )
 
 
+TITLES = {f"/tools/{slug}/": title for slug, title, *_ in TOOLS}
+TITLES["/templates/vertical-drama-script/"] = "竖屏短剧剧本模板"
+TITLES["/watch/rehearsal/"] = "雨夜排练厅"
+
+
 def _branch(label, outcome, questions, number=""):
     rows = []
     for question, slug, part, key in questions:
         anchor = f"part-{part}" if isinstance(part, int) else part
         tag = '<small>示例</small>' if number and not rows else ""
-        rows.append(f'<li data-topic="{key}"><a href="/guides/{slug}/#{anchor}">{tag}{escape(question)}</a></li>')
+        path = slug if slug.startswith("/") else f"/guides/{slug}/"
+        target = f"{path}#{anchor}" if anchor else path
+        name = f' data-i18n-name="{escape(TITLES[slug])}"' if slug in TITLES else ""
+        rows.append(f'<li data-topic="{key}"{name}><a href="{target}">{tag}{escape(question)}</a></li>')
     prefix = f'<span class="pt-number" aria-hidden="true">{number}</span>' if number else ""
     return (f'<details><summary>{prefix}<strong>{escape(label)}</strong>'
             f'<span class="pt-result">{escape(outcome)}</span></summary>'

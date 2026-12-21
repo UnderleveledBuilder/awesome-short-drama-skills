@@ -32,6 +32,10 @@ from lib import DATA, ROOT, load_meta, load_toml, load_valid, third_party_text
 import build_evals
 from locales import Body, Catalog, LANGS, structured
 import learning
+import creator_library
+import creator_templates
+import creator_tools
+import creator_watch
 import workshops
 from guide_links import check_guides
 
@@ -590,9 +594,20 @@ class Site:
             jsonld.append({"@context": "https://schema.org", "@type": "CollectionPage" if path == "/guides/" else "WebPage",
                            "name": title, "description": description, "url": abs_url(lang, path),
                            "inLanguage": LANGS[lang]["hreflang"]})
+        creator = path.startswith(("/tools/", "/templates/", "/watch/"))
+        extra_assets = ""
+        if creator or path.startswith("/guides/"):
+            body = creator_library.previews(body)
+            extra_assets = f'<link rel="stylesheet" href="{asset("creator-library.css")}">'
+        if creator and path != creator_library.HUB and not self.extract:
+            section = path.split("/")[1]
+            extra_assets += (f'<link rel="stylesheet" href="{asset("creator-" + section + ".css")}">'
+                             f'<script defer src="{asset("creator-" + section + ".js")}"></script>')
         head_ld = "".join(ld(x) for x in [*jsonld, crumb_ld] if x)
         og_image = next((x["image"] for x in jsonld if x.get("@type") == "Article" and x.get("image")),
                         BASE + SITE["og_image"])
+        if path == creator_library.WATCH:
+            og_image = next(x["thumbnailUrl"] for x in jsonld if x.get("@type") == "VideoObject")
         doc = f"""<!doctype html>
 <html lang="{LANGS[lang]['hreflang']}">
 <head>
@@ -615,6 +630,8 @@ class Site:
 <link rel="stylesheet" href="{self.css}">
 <script src="{self.language_js}" defer></script>
 {self.learning_assets if path.startswith("/guides/") else ""}
+{extra_assets}
+{self.workshop_assets if path == creator_library.WATCH else ""}
 {self.process_assets if path == "/guides/" else ""}
 {self.frame_assets if path == "/guides/foyege-ai-film/" else ""}
 {self.workshop_assets if path.startswith("/guides/") and path.split("/")[2] in (*workshops.LESSONS, workshops.CAST, learning.FIRST_FILM) else ""}
@@ -791,6 +808,8 @@ class Site:
             feature = L(lang, "影片拆解 · 弗曳哥", "Film breakdown · Foyege")
             intro_links = intro_links.removesuffix("</aside>") + (
                 f'<a class="learn-feature" href="{url(lang, learning.guide_url(learning.FIRST_FILM))}">{feature} →</a></aside>')
+        intro_links = intro_links.removesuffix("</aside>") + (
+            f'<a class="learn-feature" href="{url(lang, "/tools/")}">{L(lang, "免费创作工具", "Free production tools")} →</a></aside>')
         body = body.replace('<div class="hero-intro">', intro_links + '<div class="hero-intro">', 1)
         if lang == "zh" and d.samples:
             cards = "".join(f'<li><a href="/samples/{e(s["slug"])}/" lang="en" translate="no">{e(s["title"])}</a></li>'
@@ -1495,6 +1514,7 @@ class Site:
             }
             self.pages_build()
             self.render_pages()
+            creator_templates.files(self)
             self.not_found()
             self.data_json()
             self.llms()
@@ -1533,6 +1553,10 @@ class Site:
                 self.repo(lang, s)
             if lang == "zh":
                 learning.guides_index(self, lang)
+                creator_library.page(self)
+                creator_tools.pages(self)
+                creator_templates.pages(self)
+                creator_watch.pages(self)
             self.content_pages(lang)
         for s in d.samples:
             self.sample(s)

@@ -33,6 +33,19 @@ async function open(t) {
   return page;
 }
 
+async function verifyStill(img, width) {
+  const decoded = await img.evaluate(async el => {
+    await el.decode();
+    const original = new Image();
+    original.src = el.src;
+    await original.decode();
+    return {src: el.src, selected: el.currentSrc, originalWidth: original.naturalWidth, rendered: el.naturalWidth};
+  });
+  assert.equal(decoded.originalWidth, 1672);
+  assert.equal(decoded.selected, decoded.src.replace("/static/", "/static/previews/").replace(".png", "-" + width + ".webp"));
+  assert.ok(decoded.rendered > 0);
+}
+
 test("each locale finds the storyboard route, excerpt and model-specific tools", async (t) => {
   const p = await open(t);
   for (const [lang, word] of locales) {
@@ -179,7 +192,7 @@ test("guided mode keeps a continuous route, with optional close reading at the e
   const course = home + "/guides/foyege-ai-film/";
   await p.goto(course);
   await p.locator('.film-step:visible #texture').waitFor();
-  assert.ok(await p.locator(".finish-frame img").evaluate(img => img.naturalWidth === 1672));
+  await verifyStill(p.locator(".finish-frame img"), 960);
   await p.locator(".frame-before input").check();
   assert.ok(await p.locator(".window-light").isVisible());
   assert.ok(!await p.locator(".flat-light").isVisible());
@@ -250,7 +263,7 @@ test("localized casting and model branches open the requested prompt or settings
     await p.locator(".audition summary").nth(1).click();
     assert.ok(await p.locator(".audition details[open] p").isVisible(), lang);
     assert.equal(await p.locator(".audition details").count(), 3);
-    assert.equal(await p.locator(".casting-board img").evaluate(im => im.naturalWidth), 1672);
+    await verifyStill(p.locator(".casting-board img"), 480);
     assert.equal(new URL(p.url()).pathname, new URL(base + "character-design/").pathname);
     await p.goto(base);
     for (const name of names) {
@@ -401,5 +414,42 @@ test("localized production and skill pages link directly to the matching guide",
     assert.equal(article.dateModified, await page.locator(".learn-heading time").getAttribute("datetime"));
     assert.equal(await page.locator('.learn-reading a[rel="author"]').evaluate(a => a.href),
       prefix(lang) + "/about/");
+  }
+});
+
+test("search by a tool heading or common comparison terms and continue the episode", async t => {
+  const p = await open(t);
+  for (const [lang] of locales) {
+    const base = prefix(lang);
+    await p.goto(base + "/tools/");
+    const tools = await p.locator(".creator-shelf ol a").evaluateAll(as =>
+      as.map(a => [a.href, a.querySelector("strong").textContent]));
+    assert.equal(tools.length, 4);
+    await p.goto(base + "/guides/");
+    const search = p.locator(".pt-search input");
+    for (const [url, heading] of tools) {
+      await search.fill(heading);
+      const hrefs = await p.locator(".pt-reference a:visible").evaluateAll(as => as.map(a => a.href));
+      assert.ok(hrefs.includes(url), heading);
+    }
+    if (lang === "zh" || lang === "en") {
+      await search.fill(lang === "zh" ? "对比" : "comparison");
+      assert.ok(await p.locator('.pt-reference a[href$="/watch/rehearsal/#compare"]').isVisible());
+      await search.fill(lang === "zh" ? "计算器" : "calculator");
+      assert.ok(await p.locator('.pt-reference a[href$="/tools/production-cost/"]').isVisible());
+    }
+    await p.goto(base + "/guides/grok-image-to-video/#start");
+    const single = await p.locator("#start + p").innerText();
+    assert.match(single, /\bimage_to_video\b/);
+    assert.match(single, /\bimage\b/);
+    assert.doesNotMatch(single, /Pause once at both|Halte bei|다음 두 장면|Pause uma vez em cada trecho/);
+    const pair = await p.locator("#start + p + p").innerText();
+    for (const field of ["reference_to_video", "first_frame", "last_frame"]) {
+      assert.ok(pair.includes(field) && !pair.includes(field + "and"), lang + " " + field);
+    }
+    await p.goto(base + "/templates/vertical-drama-script/");
+    await p.locator('#storyboard a[href*="shot-duration"]').click();
+    assert.equal(p.url(), base + "/tools/shot-duration/?example=episode");
+    assert.equal(await p.locator('input[name="duration"]').count(), 12);
   }
 });
