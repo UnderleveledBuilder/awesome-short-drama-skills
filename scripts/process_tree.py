@@ -1,0 +1,127 @@
+"""Direct links to the work, separate from definitions, tools and evidence."""
+from html import escape
+
+FILM = "foyege-ai-film"
+
+# (label, deliverable, [(question, article, section, optional search vocabulary)])
+# Numbers refer to the article's existing part-N anchors. The film uses named
+# anchors so rearranging the lessons doesn't break links to individual shots.
+PROCESS = (
+    ("定选题", "一张选题卡", (
+        ("两人争一个巡演名额，哪一刻最值得拍？", FILM, "story", "pitch"),
+        ("谁想要什么，谁挡着他？", "how-to-pick-short-drama-topic", 2, "pitch"),
+        ("这部剧写给谁看？", "how-to-pick-short-drama-topic", 3, ""),
+        ("一个点子撑得起几十集吗？", "how-to-pick-short-drama-topic", 5, "series"),
+    )),
+    ("写剧本", "一场能拍的戏", (
+        ("怎样把鼓手藏起笑意写成动作和台词？", FILM, "practice", "script"),
+        ("怎么把故事铺成 60 集大纲？", "60-episode-outline-tested", 8, "series"),
+        ("开头三秒怎么留住人？", "short-drama-hooks", 3, "hook"),
+        ("场次、动作和台词按什么格式写？", "vertical-drama-script-format", 7, "script"),
+        ("怎么让 AI 先给几个方向再动笔？", "write-script-with-ai", 3, "pitch"),
+        ("集尾停在哪儿，观众想看下一集？", "short-drama-hooks", 4, "hook"),
+        ("交稿前怎么查出人物和情节矛盾？", "common-ai-script-problems", 8, "script"),
+    )),
+    ("拆分镜", "标好秒数的镜头表", (
+        ("一场 15 秒的戏怎么拆成五个镜头？", FILM, "shot-lab", "board"),
+        ("镜头究竟该怎么动", FILM, "camera-move", "camera"),
+        ("每个镜头的景别、动作和台词怎么写？", "seedance-prompt-guide", 4, "board"),
+        ("按秒写分镜，有可以照填的模板吗？", "seedance-prompt-guide", 7, "board"),
+    )),
+    ("定画面质感", "一张能试拍的写实底图", (
+        ("怎样让排练厅的画面有电影感？", FILM, "texture", "texture"),
+        ("皮肤像蜡像，哪些参数值得试？", FILM, "skin", "skin"),
+        ("画面太平，怎么用光影拉开层次？", FILM, "light", "light"),
+        ("写实底图的提示词怎么写？", FILM, "image-prompt", "image"),
+    )),
+    ("准备人物和场景", "角色参考图、场景图和站位图", (
+        ("两位乐手和排练厅的参考图在哪儿下载？", FILM, "assets", "reference"),
+        ("换个镜头，怎样让人看起来还是同一个？", FILM, "identity", "identity"),
+        ("同一个房间，换个角度怎么保持一致？", FILM, "location", "location"),
+        ("两个人坐哪边，镜头摆在哪儿？", FILM, "blocking", "blocking"),
+        ("Seedance 拦了人脸参考图，怎么查原因？", "seedance-face-rules-tested", 4, "face"),
+    )),
+    ("生成视频", "五段能剪到一起的素材", (
+        ("鼓手收住笑的四秒，怎么试拍？", FILM, "first-take", "generate"),
+        ("图生视频怎么写动作提示词？", FILM, "motion", "motion"),
+        ("五个镜头分别用什么提示词？", FILM, "generate", "generate"),
+        ("人物一动就换脸、画面发糊，先查哪里？", FILM, "quality-check", "quality"),
+        ("表情僵硬，怎么让眼神先动？", FILM, "performance", "performance"),
+        ("连续切镜后，道具和人物为什么错位？", "seedance-multi-shot-tested", 4, "blocking"),
+    )),
+    ("剪画面和声音", "一段声画接得上的戏", (
+        ("“我没选上”的尾音怎么留到下一镜？", FILM, "editing", "editing"),
+        ("人声听不清，雨声断了怎么接？", FILM, "mix", "editing"),
+        ("剪掉一个反应镜头，会少看见什么？", FILM, "shot-lab", "editing"),
+    )),
+    ("调色和导出", "一部 15 秒的完整短片", (
+        ("短片怎么导出，交片前怎么检查？", FILM, "delivery", "delivery"),
+        ("不同镜头的颜色怎么统一？", FILM, "grade", "grade"),
+        ("交片用什么分辨率和帧率？", FILM, "export", "delivery"),
+    )),
+)
+
+REFERENCE = (
+    ("影片拆解", "弗曳哥的原片与教学", (
+        ("弗曳哥演示时，哪些设置能看清？", FILM, "watch", "film"),
+        ("雪地戏为什么要转两次焦？", FILM, "snow", "film"),
+        ("舞会预告最后一只手留下什么悬念？", FILM, "ball", "film"),
+        ("一个新鲜设定，怎么变成能追下去的故事？", FILM, "story", "film"),
+    )),
+    ("基础概念", "短剧、智能体和 Skill", (
+        ("从剧本到上线要经过哪几步？", "what-is-ai-short-drama", 2, "workflow"),
+        ("智能体和聊天框有什么区别？", "what-is-an-agent", 2, "agent"),
+        ("一个 Skill 文件夹里有什么？", "what-is-an-agent-skill", 2, ""),
+        ("短剧 Skill 能替我做哪些事？", "what-is-a-short-drama-skill", 2, ""),
+    )),
+    ("选工具和安装", "视频模型与 Skill", (
+        ("Seedance 的几个版本差在哪儿？", "what-is-seedance", 2, ""),
+        ("怎么按视频模型选 Skill？", "how-to-choose", 2, ""),
+        ("怎么查许可证能不能商用？", "how-to-choose", 5, ""),
+        ("怎么用一行命令安装 Skill？", "install", 2, "install"),
+        ("千问、豆包里怎么手动装？", "install", 4, "install"),
+    )),
+    ("盲测和成本", "原稿对比、账单和用时", (
+        ("写剧本该选哪个模型？", "best-ai-model-for-short-drama-scripts", 8, "model"),
+        ("写到第一集，每一步花多少钱？", "ai-script-cost-and-wait", 2, "cost"),
+        ("每一步要等多久？", "ai-script-cost-and-wait", 3, "cost"),
+        ("一次问完和分三轮聊，哪种更好？", "ways-to-ask-ai-for-a-script", 3, ""),
+        ("让 AI 定选题，装 Skill 有用吗？", "ai-topic-skills-tested", 2, ""),
+        ("把 Skill 贴进聊天框和装进智能体差多少？", "does-a-skill-help", 4, "agent"),
+    )),
+    ("发行与收入", "分账、卖稿和接单", (
+        ("平台分账有什么门槛？", "can-ai-short-drama-make-money", 2, "income"),
+        ("写完剧本能卖给谁？", "can-ai-short-drama-make-money", 3, "income"),
+        ("接制作单要算哪些成本？", "can-ai-short-drama-make-money", 4, "income"),
+        ("给海外竖屏剧平台供稿有哪些路？", "can-ai-short-drama-make-money", 5, "income"),
+    )),
+)
+
+
+def _branch(label, outcome, questions, number=""):
+    rows = []
+    for question, slug, part, key in questions:
+        anchor = f"part-{part}" if isinstance(part, int) else part
+        tag = '<small>跟拍</small>' if number and not rows else ""
+        rows.append(f'<li data-topic="{key}"><a href="/guides/{slug}/#{anchor}">{tag}{escape(question)}</a></li>')
+    prefix = f'<span class="pt-number" aria-hidden="true">{number}</span>' if number else ""
+    return (f'<details><summary>{prefix}<strong>{escape(label)}</strong>'
+            f'<span class="pt-result">{escape(outcome)}</span></summary>'
+            f'<ul>{"".join(rows)}</ul></details>')
+
+
+def render():
+    work = "".join(_branch(*step, f"{i:02}") for i, step in enumerate(PROCESS, 1))
+    reference = "".join(_branch(*group) for group in REFERENCE)
+    return f"""<div id="process-tree" class="process-tree">
+      <form class="pt-search" role="search" aria-label="按制作问题查找" hidden>
+        <input type="search" aria-label="搜索制作问题" placeholder="搜问题，比如皮肤像蜡像、画面糊、分镜" autocomplete="off">
+        <span role="status" aria-live="polite"><span class="pt-count"></span></span>
+        <button type="reset">清空</button>
+      </form>
+      <p class="pt-empty" role="status" hidden>没找到相关问题。换个关键词，或清空搜索查看全部步骤。</p>
+      <div class="pt-columns">
+        <section class="pt-work"><h2>制作流程<small>跟拍 15 秒短片《雨夜排练厅》</small></h2>{work}</section>
+        <section class="pt-reference"><h2>资料库</h2>{reference}</section>
+      </div>
+    </div>"""

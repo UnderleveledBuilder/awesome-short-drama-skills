@@ -21,6 +21,17 @@
     if (hasDraft()) window.addEventListener("beforeunload", protectDraft);
     else window.removeEventListener("beforeunload", protectDraft);
   }
+  function focusDesk(box) {
+    const focus = () => {
+      desk.scrollIntoView();
+      box.focus({preventScroll: true});
+    };
+    // In the film course the editor lives in the screenplay step.
+    if (desk.closest(".film-step[hidden]")) {
+      window.addEventListener("hashchange", focus, {once: true});
+      location.hash = "write";
+    } else focus();
+  }
   function leave(url) {
     // Explicit transfer or confirmed language switch: avoid a second, generic prompt.
     // Re-arm on pageshow (back/forward) or if this navigation is interrupted.
@@ -38,7 +49,8 @@
     else {
       if (!activeBox().value) modes.find((r) => id(r.value).value).checked = true;
       updateDesk();
-      activeBox().focus();
+      if (desk.closest(".film-step[hidden]")) focusDesk(activeBox());
+      else activeBox().focus();
     }
   });
   // Keep the receiving app's contract/material.ts (looksWritten) in sync. Short
@@ -124,8 +136,7 @@
       const end = box.value.length;
       box.setRangeText((end ? "\n\n" : "") + text, end, end, "end");
       updateDesk();
-      desk.scrollIntoView();
-      box.focus({preventScroll: true});
+      focusDesk(box);
     });
   }
   for (const button of all("[data-copy]")) {
@@ -161,9 +172,151 @@
     });
   }
 
+  // Progressive enhancement of the course's native disclosures and fragment links.
+  function filmCourse(toc, mobile) {
+    const steps = all(".film-step");
+    const landing = steps.find((step) => step.dataset.chapter === "texture") || steps[0];
+    const groups = all(".film-tree [data-step-id]");
+    const search = toc.querySelector('input[type="search"]');
+    const empty = toc.querySelector("[data-tree-empty]");
+    const label = document.createElement("span");
+    toc.querySelector("summary").append(label);
+    const fold = (s) => s.normalize("NFKD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+    // A reader may know a symptom, but not the name of the technique.
+    const terms = {
+      texture: "画质 电影感 电影质感 画面质感 cinematic Filmlook",
+      skin: "蜡像 蜡脸 磨皮 毛孔 塑料感 塑料皮肤 waxy Hautstruktur 蝋人形 밀랍 cera",
+      light: "打光 布光 光线 光影 光比 lighting 照明 조명 Beleuchtung iluminação",
+      "image-prompt": "生图 文生图 图片提示词 photorealistic",
+      motion: "图生视频 动作提示词 image-to-video",
+      "quality-check": "换脸 变脸 崩脸 脸崩 模糊 发糊 画面糊 闪烁 blur flicker ぼやけ 흐릿 unscharf desfocado",
+      "shot-lab": "分镜 故事板 storyboard 絵コンテ 콘티 decupagem",
+      "camera-move": "运镜 镜头运动 推镜头 拉远 Kamerabewegung",
+      performance: "僵硬 眼神 微表情 acting",
+      editing: "剪辑 剪片 音效 音频 声音",
+      grade: "调色 色差 色温 grading",
+    };
+    const topics = groups.map((group) => {
+      const links = Array.from(group.querySelectorAll("a"));
+      const headings = links.map((link) => id(link.hash.slice(1)));
+      const title = Array.from(group.querySelector("summary").children, (el) => el.textContent.trim()).join(" ");
+      // Index each heading up to the next one. A match in the article should
+      // land at its own section, not the chapter intro or the adjacent pager.
+      const items = links.map((link, index) => {
+        const heading = headings[index];
+        const range = document.createRange();
+        const step = heading.closest(".film-step");
+        range.selectNodeContents(step);
+        range.setStartBefore(heading);
+        const end = headings[index + 1] || step.querySelector(".step-pager");
+        if (end) range.setEndBefore(end);
+        const aliases = terms[heading.id]?.split(" ").map(fold) || [];
+        const name = fold([index ? "" : title, link.textContent, heading.id.replaceAll("-", " ")].join(" "));
+        const text = fold([title, range].join(" "));
+        return {link, heading, name, text, aliases};
+      });
+      return {group, items, title};
+    });
+    let active, previous, opened;
+    function filter() {
+      const query = fold(search.value).trim();
+      const words = query.split(/\s+/);
+      if (query && !opened) opened = new Set(groups.filter((g) => g.open));
+      // Prefer the lesson about the term to passing mentions in other steps.
+      const matches = (item, body) => words.every((word) => item.name.includes(word) ||
+        item.aliases.some((alias) => word.includes(alias)) || (body && item.text.includes(word)));
+      const useBody = !topics.some(({items}) => items.some((item) => matches(item, false)));
+      for (const {group, items} of topics) {
+        for (const item of items) item.link.closest("li").hidden = !matches(item, useBody);
+        group.hidden = !group.querySelector("li:not([hidden])");
+        group.open = query ? !group.hidden : opened?.has(group) ?? group.open;
+      }
+      if (!query) opened = null;
+      empty.hidden = groups.some((group) => !group.hidden);
+    }
+    search.hidden = false;
+    search.addEventListener("input", filter);
+    search.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.isComposing && search.value.trim()) {
+        toc.querySelector("details:not([hidden]) li:not([hidden]) a")?.click();
+      }
+    });
+    toc.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || event.isComposing) return;
+      event.preventDefault();
+      if (search.value) {
+        search.value = "";
+        filter();
+        search.focus();
+      } else if (mobile.matches) {
+        toc.open = false;
+        toc.querySelector("summary").focus();
+      }
+    });
+
+    // On a phone, opening the index should reveal the whole route first.
+    toc.addEventListener("toggle", () => {
+      if (mobile.matches && toc.open) toc.scrollIntoView();
+    });
+    for (const group of groups) {
+      group.addEventListener("toggle", () => {
+        if (mobile.matches && toc.open && group.open && !opened) {
+          group.querySelector("a").scrollIntoView({block: "nearest"});
+        }
+      });
+    }
+    function layoutGroups() {
+      for (const group of groups) group.open = !mobile.matches && group === active.group;
+    }
+    function mark() {
+      // A short final section cannot always scroll all the way up.
+      const end = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight;
+      const item = active.items.filter(({heading}) => heading.getBoundingClientRect().top < (end ? innerHeight : 100)).at(-1);
+      const selected = (item || active.items[0]).link;
+      if (previous === selected) return;
+      previous?.removeAttribute("aria-current");
+      selected.setAttribute("aria-current", "location");
+      previous = selected;
+      // Store the heading ID only. Never collect searches, URL parameters or text.
+      try { localStorage.setItem(position(lesson), selected.hash); } catch {}
+    }
+    function reveal(event) {
+      const target = id(location.hash.slice(1));
+      const step = target?.closest(".film-step") || (target?.closest("#practice") ? steps.at(-1) : landing);
+      for (const section of steps) section.hidden = section !== step;
+      active = topics.find(({group}) => group.dataset.stepId === step.dataset.chapter);
+      label.textContent = active.title;
+      if (opened) {
+        search.value = "";
+        filter();
+      }
+      for (const group of groups) group.classList.toggle("is-active", group === active.group);
+      layoutGroups();
+      if (mobile.matches) toc.open = false;
+      // The browser cannot follow a fragment while its chapter is hidden.
+      if (target && !target.hidden && root.contains(target)) {
+        if (event && target.matches("h2, h3")) {
+          target.tabIndex = -1;
+          target.focus({preventScroll: true});
+        }
+        target.scrollIntoView();
+      }
+      mark();
+    }
+    toc.addEventListener("click", (event) => {
+      const link = event.target.closest("a");
+      if (link && link.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey) reveal(event);
+    });
+    reveal();
+    mobile.addEventListener("change", () => { if (!opened) layoutGroups(); });
+    window.addEventListener("hashchange", reveal);
+    window.addEventListener("scroll", mark, {passive: true});
+  }
+
   const lesson = root.dataset.lesson;
   const prefix = "sds.guides.";
   const last = prefix + "last";
+  const position = (slug) => prefix + "topic." + slug;
   const completed = (slug) => prefix + "done." + slug;
   const done = one(".learn-complete input");
   const library = all("[data-guide]");
@@ -182,6 +335,8 @@
         if (slug === recent) {
           const resume = one(".learn-return a");
           resume.href = item.querySelector("a").href;
+          const topic = localStorage.getItem(position(slug));
+          if (topic && /^#[a-z0-9-]+$/.test(topic)) resume.hash = topic;
           resume.textContent = item.querySelector(".learn-item-title").textContent;
           one(".learn-return").hidden = false;
         }
@@ -214,7 +369,8 @@
     const layout = () => { toc.open = !mobile.matches; };
     layout();
     mobile.addEventListener("change", layout);
-    const entries = all(".learn-toc a").filter((link) => link.hash);
+    if (one(".film-tree")) return filmCourse(toc, mobile);
+    const entries = all('.learn-toc a[href^="#"]').filter((link) => id(link.hash.slice(1)));
     toc.addEventListener("click", (event) => {
       if (mobile.matches && event.target.closest("a")) toc.open = false;
     });
@@ -512,7 +668,10 @@
     annotate();
     compare(Number(scrub.value) / 10, "both");
   });
-  window.addEventListener("hashchange", seek);
+  window.addEventListener("hashchange", () => {
+    if (lab.closest(".film-step[hidden]")) stop();
+    else seek();
+  });
   window.addEventListener("pagehide", stop);
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
   select(0);

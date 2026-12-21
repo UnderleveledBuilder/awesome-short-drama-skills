@@ -153,9 +153,27 @@ class FilmLessons(unittest.TestCase):
             self.assertIn(anchor, ids)
         self.assertIn('href="/static/blocking.svg" download', text)
         self.assertTrue((site.WEB / "static" / "blocking.svg").is_file())
-        demonstrations = text.split('id="watch"', 1)[1].split('id="snow"', 1)[0]
-        self.assertGreaterEqual(len(set(re.findall(r'learn[?]lesson=([a-f0-9-]+)', demonstrations))), 5)
-        self.assertIn("00:15", demonstrations)
+        # Each demonstration now opens the matching part of the lesson on-site.
+        demonstrations = text.split('id="watch"', 1)[1].split('</p>', 1)[0]
+        self.assertEqual(set(re.findall(r'href="#([^"]+)"', demonstrations)),
+                         {"skin", "opening", "layout", "performance", "sound"})
+        self.assertIn("00:15", text.split('id="opening"', 1)[1].split('</h2>', 1)[0])
+        for moment in (173, 184, 228, 290):
+            self.assertIn(f"NZog-5vbTTA&amp;t={moment}s", text)
+        for control in ("自然融合", "氛围强化", "自然肤质", "颗粒质感", "标准清晰"):
+            self.assertIn(control, text)
+        for name in ("drummer-night", "drummer-flat"):
+            png = (site.WEB / f"static/{name}.png").read_bytes()
+            self.assertTrue(png.startswith(b"\x89PNG"))
+            self.assertEqual([int.from_bytes(png[i:i + 4], "big") for i in (16, 20)], [1672, 941])
+        self.assertTrue((site.WEB / "static/drummer-night.txt").read_text().strip())
+        steps, branches = lesson.film_steps(text.split("-->", 1)[1].replace("<!-- shot-lab -->", lesson.shot_lab()))
+        chapters = ["story", "practice", "blocking", "texture", "assets", "generate", "editing", "delivery", "analysis"]
+        self.assertEqual(re.findall(r'data-chapter="(.*?)"', steps), chapters)
+        self.assertEqual(re.findall(r'data-step-id="(.*?)"', branches), chapters)
+        for leaf in re.findall(r'href="#([^"]+)"', branches):
+            self.assertEqual(steps.count(f'id="{leaf}"'), 1)
+        self.assertEqual(text.count("<pre data-render"), 2)
         parts = lesson.excerpts(text, slug)
         combined = re.findall(r'data-copy="(excerpt-\d+) (excerpt-\d+)"', parts)
         self.assertEqual(len(combined), len(lesson.SHOTS))

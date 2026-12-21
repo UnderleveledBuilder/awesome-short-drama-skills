@@ -37,6 +37,7 @@ test("each locale finds the storyboard route, excerpt and model-specific tools",
   const p = await open(t);
   for (const [lang, word] of locales) {
     await p.goto(prefix(lang) + "/guides/");
+    await p.locator(".article-list > summary").click();
     const search = p.locator(".learn-filter input");
     const slugs = await p.locator("#storyboard [data-step]").evaluateAll((links) => links.map((a) => a.dataset.step));
     assert.ok(slugs.length >= 3);
@@ -72,6 +73,7 @@ test("each locale finds the storyboard route, excerpt and model-specific tools",
     await p.locator("#draft").fill("");
   }
   await p.goto(home + "/en/guides/");
+  await p.locator('.learn-mast a[href="#library"]').click();
   await p.locator(".learn-filter input").fill("manual install");
   assert.ok(await p.locator('[data-guide="install"]').isVisible());
 });
@@ -137,4 +139,100 @@ test("draft handoff preserves text, adds a marker only when necessary and never 
   await p.locator("#draft").fill("INNEN. CAFÉ\nBleib.");
   await p.locator('[data-mode="draft"] a').click();
   assert.equal(decodeURIComponent(new URL(p.url()).hash), "#idea=△\nINNEN. CAFÉ\nBleib.");
+});
+
+test("the production tree links directly to a useful step in each language", async (t) => {
+  const p = await open(t);
+  const queries = ["皮肤像蜡像", "waxy", "肌の質感", "밀랍", "Wachshaut", "pele de cera"];
+  for (const [index, [lang]] of locales.entries()) {
+    const start = prefix(lang) + "/guides/";
+    await p.goto(start);
+    assert.equal(await p.locator(".pt-work details").count(), 8);
+    assert.equal(await p.locator(".process-tree details[open]").count(), 0);
+    assert.equal(await p.locator(".pt-work li small").count(), 8);
+    await p.locator(".pt-search input").fill(queries[index]);
+    const skin = p.locator('.pt-work a[href$="#skin"]');
+    assert.ok(await skin.isVisible(), lang);
+    await skin.click();
+    assert.equal(p.url(), start + "foyege-ai-film/#skin");
+    await p.locator('#skin:visible').waitFor();
+    assert.equal(await p.locator(".film-step:visible").count(), 1);
+    assert.ok(await p.locator("#texture").isVisible());
+    assert.equal(await p.locator(".film-tree details").count(), 9);
+    assert.equal(await p.locator("pre[data-render]").count(), 2);
+    assert.equal(await p.locator(".learn-excerpt:has(pre[data-render]) .learn-edit").count(), 0);
+    await p.locator(".learn-toc > details > summary").click();
+    await p.locator('.film-tree [data-step-id="generate"] > summary').click();
+    await p.locator('.film-tree a[href="#first-take"]').click();
+    await p.locator("#first-take:visible").waitFor();
+    assert.equal(await p.locator('[data-copy*=" "]').count(), 5);
+    await p.goBack();
+    await p.locator("#skin:visible").waitFor();
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), lang);
+  }
+});
+
+test("guided mode keeps a continuous route, with optional close reading at the end", async (t) => {
+  const p = await open(t);
+  await p.setViewportSize({width: 1280, height: 900});
+  const course = home + "/guides/foyege-ai-film/";
+  await p.goto(course);
+  await p.locator('.film-step:visible #texture').waitFor();
+  assert.ok(await p.locator(".finish-frame img").evaluate(img => img.naturalWidth === 1672));
+  await p.locator(".frame-before input").check();
+  assert.ok(await p.locator(".window-light").isVisible());
+  assert.ok(!await p.locator(".flat-light").isVisible());
+  await p.locator('.learn-heading a[href="#story"]').click();
+  for (const key of ["story", "practice", "blocking", "texture", "assets", "generate", "editing", "delivery", "analysis"]) {
+    const step = p.locator('.film-step[data-chapter="' + key + '"]:visible');
+    await step.waitFor();
+    assert.equal(await p.locator(".film-step:visible").count(), 1);
+    if (key === "practice") assert.ok(await p.locator("#example").isVisible());
+    if (key === "blocking") assert.ok(await p.locator("#shot-lab").isVisible());
+    if (key === "delivery") assert.ok(await p.locator("#export").isVisible());
+    if (key !== "analysis") await step.locator(".step-pager a").last().click();
+  }
+  await p.goto(home + "/guides/#cases");
+  assert.ok(await p.locator("#cases").isVisible());
+  await p.goto(home + "/guides/#library");
+  assert.ok(await p.locator(".learn-filter input").isVisible());
+});
+
+test("check a local video by comparing the start, middle and end without uploading it", async (t) => {
+  const p = await open(t);
+  await p.goto(home + "/guides/foyege-ai-film/#quality-check");
+  const requests = [];
+  p.on("request", req => { if (req.method() !== "GET") requests.push(req.url()); });
+  const file = await p.evaluate(async () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 120;
+    canvas.height = 80;
+    const context = canvas.getContext("2d");
+    const stream = canvas.captureStream(24);
+    const media = new MediaRecorder(stream, {mimeType:"video/webm"});
+    const parts = [];
+    media.ondataavailable = e => parts.push(e.data);
+    const done = new Promise(resolve => { media.onstop = resolve; });
+    media.start();
+    for (const color of ["red", "lime", "blue"]) {
+      for (let i = 0; i < 6; ++i) {
+        context.fillStyle = color;
+        context.fillRect(0, 0, 120, 80);
+        await new Promise(r => setTimeout(r, 50));
+      }
+    }
+    media.stop();
+    await done;
+    stream.getTracks().forEach(track => track.stop());
+    return Array.from(new Uint8Array(await new Blob(parts).arrayBuffer()));
+  });
+  const field = p.locator(".frame-check input");
+  await field.setInputFiles({name: "sample.webm", mimeType: "video/webm", buffer: Buffer.from(file)});
+  await p.locator(".frame-results:visible").waitFor();
+  const colors = await p.locator(".frame-results canvas").evaluateAll(frames => frames.map(canvas => {
+    const values = [...canvas.getContext("2d").getImageData(0, 0, 1, 1).data].slice(0, 3);
+    return values.indexOf(Math.max(...values));
+  }));
+  assert.deepEqual(colors, [0, 1, 2]);
+  assert.deepEqual(requests, []);
 });

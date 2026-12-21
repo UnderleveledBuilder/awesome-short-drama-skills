@@ -6,6 +6,8 @@ import re
 from html import escape as e, unescape
 from pathlib import Path
 
+import process_tree
+
 WEB = Path(__file__).resolve().parents[1] / "web"
 
 # A guide belongs to a single reading order, independent of its editorial type.
@@ -176,7 +178,7 @@ def shot_lab():
           <figcaption><b>{name}</b><p>{alt}</p><p>{tip}</p></figcaption>
         </figure>""")
     return f"""<section class="film-lab">
-      <h2 id="shot-lab">镜头图解 · 雨夜排练厅</h2>
+      <h3 id="shot-lab">镜头图解 · 雨夜排练厅</h3>
       <p>两位乐手争一个巡演名额。怎么让观众看见她先庆幸，再体谅搭档？下面是本站画的原创练习，时间只对应这五幅分镜。</p>
       <div class="film-board">
         <div class="film-tabs" hidden>
@@ -211,8 +213,9 @@ def film_shelf(guides, cases):
     image = ""
     demo = ""
     if feature == FIRST_FILM:
-        image = film_art("wide", "原创分镜。雨夜排练厅里，两名乐手隔桌而坐。")
-        demo = f'<a href="{guide_url(feature, "shot-lab")}">试一试镜头图解 →</a>'
+        image = ('<img src="/static/drummer-night.png" width="1672" height="941" loading="lazy" '
+                 'alt="雨夜排练厅，左侧窗光落在女鼓手脸上，右侧几根短发被暖灯照亮。">')
+        demo = f'<a href="{guide_url(feature, "texture")}">学做写实近景 →</a>'
     more = "".join(f'<li><a href="{guide_url(s)}">{e(guides[s]["title"])}</a></li>' for s in others)
     return f"""<section id="cases" class="film-shelf">
         <h2>{ROUTES["cases"][1]}</h2>
@@ -345,9 +348,9 @@ def index_headings(body, sources, lang, translate):
 
 def guides_index(site, lang):
     guides, routes = contents()
-    title = "AI 短剧学习中心"
+    title = "AI 影片学习中心"
     cases = routes.get("cases", [])
-    watch = '<a class="film-jump" href="#cases">影片拆解</a>' if cases else ""
+    watch = f'<a class="film-jump" href="{guide_url(cases[0])}">弗曳哥 · 电影质感</a>' if cases else ""
     cover = f"""
         <a class="learn-cover" href="{guide_url("vertical-drama-script-format", "part-1")}">
           {storyboard()}
@@ -361,25 +364,32 @@ def guides_index(site, lang):
     body = f"""<div class="learning learn-index">
       <div class="learn-row learn-mast">
         {site.h1(lang, title)}
-        <nav><a href="#library">找教程</a>{watch}<a href="#resources">查资料</a><a href="#pick">选工具</a><a href="#write">开始创作</a></nav>
+        <nav><a href="/guides/foyege-ai-film/#story">从第一步跟拍</a>{watch}<a href="#library">全部教程</a><a href="#pick">选工具</a></nav>
       </div>
       <p class="learn-return" hidden>上次读到 <a></a></p>
-      <div class="learn-feature">
-        <section>
-          <h2>从哪儿开始？</h2>
-          {route_menu(guides, routes)}
-        </section>
-        {film_shelf(guides, cases) if cases else cover}
-      </div>
+      {process_tree.render()}
+      <details class="more-routes">
+        <summary>按文章和学习路线浏览</summary>
+        <div class="learn-feature">
+          <section>
+            <h2>从哪儿开始？</h2>
+            {route_menu(guides, routes)}
+          </section>
+          {film_shelf(guides, cases) if cases else cover}
+        </div>
+      </details>
       {tool_picker(site, lang)}
-      <div class="learn-columns">
-        {catalog(guides, routes)}
-        {resources(site, lang, cover if cases else "")}
-      </div>
+      <details class="more-routes article-list">
+        <summary>全部教程和资料</summary>
+        <div class="learn-columns">
+          {catalog(guides, routes)}
+          {resources(site, lang, cover if cases else "")}
+        </div>
+      </details>
       {writing_desk(site, lang, "index")}
     </div>"""
     site.page(lang, "/guides/", title=f"{title} | 剧本、分镜、模型实测与 Skill 教程",
-              description="手里只有个点子、已有剧本想拆分镜，还是正在挑工具？选一条适合你的路线，先读示范，马上就能动手写。",
+              description="从选题、剧本、分镜、写实底图、人物与场景、图生视频到剪辑和导出，跟拍一部 15 秒短片，或按制作问题查找教程。",
               body=body, crumbs=[("教程", "/guides/")], wide=True)
 
 
@@ -446,6 +456,41 @@ def section_links(body):
     return body, "".join(links)
 
 
+def film_steps(body):
+    """Keep each step and its section links in the static HTML, including without JS."""
+    parts = re.split(r'(?=<h2 id=")', body.strip())
+    chapters = [re.match(r'<h2 id="([^"]+)">(.*?)</h2>', part).groups()
+                for part in parts if part]
+    sections, tree = [], []
+    for i, ((key, title), content) in enumerate(zip(chapters, filter(None, parts), strict=True)):
+        items = [f'<li><a href="#{key}">从这一步开始</a></li>']
+
+        def topic(match):
+            attrs, label = match.groups()
+            old = re.search(r'\bid="([^"]+)"', attrs)
+            anchor = old[1] if old else f"{key}-{len(items)}"
+            if not old:
+                attrs += f' id="{anchor}"'
+            label_text = e(unescape(re.sub("<[^>]+>", "", label)))
+            items.append(f'<li><a href="#{anchor}">{label_text}</a></li>')
+            return f'<h3{attrs}>{label}</h3>'
+
+        content = re.sub(r'<h3([^>]*)>(.*?)</h3>', topic, content, flags=re.S)
+        number = f"{i + 1:02}" if key != "analysis" else "+"
+        tree.append(f"""<details data-step-id="{key}">
+            <summary><span>{number}</span><b>{title}</b></summary>
+            <ol>{"".join(items)}</ol></details>""")
+        back = f'<a href="#{chapters[i-1][0]}">← {chapters[i-1][1]}</a>' if i else ""
+        ahead = (f'<a href="#{chapters[i+1][0]}">{chapters[i+1][1]} →</a>'
+                 if i + 1 < len(chapters) else '<a href="/guides/">回到制作流程 →</a>')
+        sections.append(f"""<section class="film-step" data-chapter="{key}">{content}
+            <nav class="step-pager">{back}{ahead}</nav></section>""")
+    links = f"""<input type="search" aria-label="搜索本课" placeholder="搜蜡脸、换脸、运镜" hidden>
+        <p data-tree-empty role="status" hidden>没找到，换个词试试。</p>
+        <div class="film-tree">{"".join(tree)}</div>"""
+    return "\n".join(sections), links
+
+
 def excerpts(body, slug):
     shared = None
 
@@ -456,9 +501,9 @@ def excerpts(body, slug):
         editable = slug in ("vertical-drama-script-format", "short-drama-hooks", "write-script-with-ai")
         together = ""
         if match[1] == "pre":
-            if slug == FIRST_FILM:
-                editable = True
             attrs = match[0].partition(">")[0]
+            if slug == FIRST_FILM:
+                editable = "data-render" not in attrs
             if "data-shared" in attrs:
                 shared = target
             if "data-shot" in attrs and shared:
@@ -500,22 +545,18 @@ def lesson(site, lang, slug, fields, body):
     i = group.index(slug)
     goal = e(guide.get("goal") or fields["description"])
     updated = e(fields.get("updated") or site.d.updated)
-    if slug == FIRST_FILM:
-        marker = "<!-- shot-lab -->"
-        if marker in body:
-            body = body.replace(marker, shot_lab(), 1)
-        else:
-            # A lead paragraph need not be the only thing in a future introduction.
-            first = body.find("<h2")
-            first = first if first >= 0 else len(body)
-            body = body[:first] + shot_lab() + body[first:]
-    body, links = section_links(body)
+    cinema = slug == FIRST_FILM
+    if cinema:
+        body = body.replace("<!-- shot-lab -->", shot_lab(), 1)
+        body, links = film_steps(body)
+    else:
+        body, links = section_links(body)
     body = excerpts(body, slug)
     if slug == "vertical-drama-script-format":
         body = body.replace('</h2>', f"""</h2>
           <figure>{storyboard()}<figcaption>分镜示意 · 先看人，再切到钥匙。</figcaption></figure>""", 1)
     draft = key in ("storyboard", "cases") or slug in ("vertical-drama-script-format", "common-ai-script-problems")
-    shortcuts = '<a href="#shot-lab">镜头图解</a>' if slug == FIRST_FILM else ""
+    shortcuts = ""
     for rows in RESOURCES.values():
         for label, target, n in rows:
             if target == slug:
@@ -534,7 +575,19 @@ def lesson(site, lang, slug, fields, body):
             return '<a href="/guides/seedance-prompt-guide/#part-7">按秒拆分镜头 →</a>'
         return f'<a href="/guides/#{key}"><small>返回学习路线</small>{ROUTES[key][1]}</a>'
 
-    return f"""<article class="learning learn-lesson" data-lesson="{e(slug)}">
+    practice = exercise(guide) + writing_desk(site, lang, slug, draft)
+    if cinema:
+        primary = ('<a class="btn primary" href="#motion">试拍 5 秒</a><a href="#skin">查肤质参数</a>'
+                   '<a href="#quality-check">排查画面问题</a><a href="#story">从第一步跟拍</a>')
+        body = body.replace("<!-- script-desk -->", practice, 1)
+        practice = ""
+    else:
+        primary = (f'<a class="btn primary" href="#practice">动手练习 ↓</a>{shortcuts}'
+                   '<a href="#write">开始创作</a>')
+        links = f'<ol>{links}</ol><a href="#practice">动手练习</a><a href="#write">开始创作</a>'
+        practice = f'<section id="practice"><h2>动手练习</h2>{practice}</section>'
+
+    return f"""<article class="learning learn-lesson{" film-course" if cinema else ""}" data-lesson="{e(slug)}">
         <header class="learn-heading">
           <div class="learn-row">
             <a href="/guides/#{key}">{ROUTES[key][1]}</a>
@@ -543,27 +596,21 @@ def lesson(site, lang, slug, fields, body):
           </div>
           {site.h1(lang, fields["title"])}
           <p class="lead">{goal}</p>
-          <nav><a class="btn primary" href="#practice">动手练习 ↓</a>{shortcuts}
-            <a href="#write">开始创作</a></nav>
+          <nav>{primary}</nav>
         </header>
         <div class="learn-columns">
           <aside class="learn-toc">
             <details open>
-              <summary>本课目录</summary>
-              <nav><ol>{links}</ol>
-                <a href="#practice">动手练习</a>
-                <a href="#write">开始创作</a>
+              <summary>{"制作流程与知识点" if cinema else "本课目录"}</summary>
+              <nav>{links}
+                <a href="/guides/#process-tree">按制作步骤找问题</a>
                 <a href="/glossary/">短剧术语表</a>
               </nav>
             </details>
           </aside>
           <div class="learn-reading">
             <div class="prose">{body}</div>
-            <section id="practice">
-              <h2>动手练习</h2>
-              {exercise(guide)}
-              {writing_desk(site, lang, slug, draft)}
-            </section>
+            {practice}
             <label class="learn-complete" hidden>
               <input type="checkbox"> 我完成了这课 <small>进度只保存在本机</small>
             </label>
