@@ -559,3 +559,127 @@
   line-height: var(--lh-tight);
 }
 .reaction-time time { color: var(--on-ink-slate); font-variant-numeric: tabular-nums; }
+
+/* Film course. The tree is an index of real fragment links, also without JS. */
+.film-lead > a > img, .film-course :is(.finish-frame, .frame-before) img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.wrap:has(.film-course) > .crumbs { margin-top: var(--s-3); }
+.film-course .learn-heading { max-width: none; margin: var(--s-3) 0 var(--s-4); }
+.film-course .learn-heading h1.display { margin: var(--s-2) 0; }
+.film-course .learn-heading .lead { font-size: var(--fs-16); margin: 0; }
+.film-course .learn-heading nav { margin-top: var(--s-2); gap: var(--s-1) var(--s-4); }
+.film-course .learn-heading nav a { display: inline-flex; align-items: center; min-height: var(--control-m); }
+.film-course .learn-toc { grid-column: 1; }
+.film-course .learn-toc summary { line-height: var(--lh-tight); }
+.film-course .learn-toc > details > summary span { display: none; }
+.film-course .learn-toc :focus-visible { outline-offset: -2px; }
+.film-course .learn-toc nav > input {
+  width: 100%;
+  min-height: var(--control-m);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
+  padding: var(--s-2) var(--s-3);
+  margin-bottom: var(--s-2);
+  font-size: var(--fs-16);
+  background: var(--paper);
+  color: var(--ink);
+}
+.film-course .learn-toc nav > input::placeholder { color: var(--fog); }
+.film-course .film-tree details { border-top: 1px solid var(--line); }
+.film-tree summary {
+  display: grid;
+  grid-template-columns: var(--s-6) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-2);
+  list-style: none;
+}
+.film-tree summary::-webkit-details-marker { display: none; }
+.film-tree summary b { font-weight: var(--medium); }
+.film-tree summary span { text-align: center; color: var(--fog); font-size: var(--fs-14); font-variant-numeric: tabular-nums; }
+.film-tree summary::after { content: "+"; font-weight: var(--regular); color: var(--slate); font-size: var(--fs-18); }
+.film-tree details[open] summary::after { content: "−"; }
+.film-tree summary:hover b { text-decoration: underline; text-underline-offset: var(--s-1); }
+.film-tree .is-active summary span { background: var(--ink); color: var(--subtitle); border-radius: var(--r-control); }
+.film-course .film-tree ol {
+  border: none;
+  margin-left: var(--s-3);
+  padding: 0 0 var(--s-3);
+  list-style: none;
+}
+.film-tree li {
+  display: grid;
+  grid-template-columns: var(--s-3) minmax(0, 1fr);
+  align-items: center;
+  border-left: 1px solid var(--line-strong);
+}
+.film-tree li::before { content: ""; border-top: 1px solid var(--line-strong); }
+.film-course .film-tree a[aria-current] {
+  text-decoration: none;
+  background: var(--paper);
+  border-radius: var(--r-control);
+  font-weight: var(--medium);
+}
+.film-course .film-tree a[aria-current]:lang(zh) { font-weight: var(--zh-heavy); }
+.film-course .film-step > h2:first-child, .film-course h2#practice { margin-top: 0; padding: 0; border: none; }
+.film-course .learn-reading .prose { padding-top: var(--s-4); }
+.film-course .learn-reading .learn-desk h2 { margin: 0; padding: 0; border: none; font-size: var(--fs-20); }
+.film-course .finish-frame { margin: var(--s-3) 0 var(--s-1); }
+.film-course .finish-frame > a { display: block; }
+.film-course .finish-frame figcaption { color: var(--slate); font-size: var(--fs-14); }
+.film-course .frame-before { margin-bottom: var(--s-4); }
+.film-course .frame-before summary { padding-block: var(--s-2); color: var(--ink); }
+.film-course .step-pager {
+  display: flex;
+  gap: var(--s-4);
+  margin-top: var(--s-8);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line-strong);
+}
+.film-course .step-pager a { max-width: 50%; min-height: var(--control-m); }
+.film-course .step-pager a:last-child { margin-left: auto; text-align: end; }
+@media (min-width: 901px) {
+  .film-course .learn-columns { grid-template-columns: minmax(260px, 27%) minmax(0, 1fr); gap: var(--s-12); }
+  .film-course .learn-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(auto, 32%);
+    column-gap: var(--s-4);
+    align-items: center;
+  }
+  .film-course .learn-heading .learn-row, .film-course .learn-heading .lead { grid-column: 1 / -1; }
+  .film-course .learn-heading nav { grid-area: 2 / 2; justify-content: end; margin: 0; }
+  .film-course .learn-toc { top: var(--s-3); max-height: calc(100dvh - var(--s-6)); }
+  .film-course .learn-toc nav > input { position: sticky; top: 0; padding-block: var(--s-1); }
+  .film-course .learn-toc summary { padding-block: var(--s-2); }
+  .film-course .film-tree summary::after { font-size: var(--fs-16); }
+  .film-course .film-tree a { padding-block: var(--s-1); min-height: var(--control-s); }
+}
+@media (max-width: 900px) {
+  .film-course .learn-heading nav { column-gap: var(--s-3); }
+  .film-course .learn-heading nav .btn { padding-inline: var(--s-3); }
+  .film-course .learn-toc details[open] { max-height: none; overflow: visible; }
+  .film-course.learn-ready .learn-toc > details { border: none; }
+  .film-course.learn-ready .learn-toc > details > summary {
+    color: var(--on-ink);
+    background: var(--ink);
+    padding: var(--s-3);
+    font-size: var(--fs-14);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .film-course.learn-ready .learn-toc > details > summary:focus-visible { outline-color: var(--subtitle); }
+  .film-course.learn-ready .learn-toc > details > summary span {
+    display: inline;
+    margin-left: var(--s-3);
+    color: var(--subtitle);
+  }
+  .film-course.learn-ready .learn-toc nav { padding-top: var(--s-2); }
+  .film-course.learn-ready .film-tree { max-height: min(68dvh, 100dvh - var(--s-16) * 3); overflow-y: auto; }
+  .film-course .film-tree a { display: flex; align-items: center; min-height: var(--control-m); }
+  .film-course .film-step > h2:first-child { font-size: var(--fs-20); }
+}

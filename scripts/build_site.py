@@ -32,6 +32,7 @@ from lib import DATA, ROOT, load_meta, load_toml, load_valid, third_party_text
 import build_evals
 from locales import Body, Catalog, LANGS, structured
 import learning
+from guide_links import check_guides
 
 WEB = ROOT / "web"
 DIST = WEB / "dist"
@@ -358,6 +359,10 @@ class Site:
         self.pages = []
         self.titles = {}
         self.language_js = asset("language.js")
+        self.frame_assets = (f'<link rel="stylesheet" href="{asset("frame-check.css")}">\n'
+                             f'<script src="{asset("frame-check.js")}" defer></script>')
+        self.process_assets = (f'<link rel="stylesheet" href="{asset("process-tree.css")}">\n'
+                               f'<script src="{asset("process-tree.js")}" defer></script>')
         self.learning_assets = (f'<link rel="stylesheet" href="{asset("learning.css")}">\n'
                                 f'<script src="{asset("learning.js")}" defer></script>')
         self.css = asset("style.css")
@@ -606,6 +611,8 @@ class Site:
 <link rel="stylesheet" href="{self.css}">
 <script src="{self.language_js}" defer></script>
 {self.learning_assets if path.startswith("/guides/") else ""}
+{self.process_assets if path == "/guides/" else ""}
+{self.frame_assets if path == "/guides/foyege-ai-film/" else ""}
 {f'<script src="{self.js}" defer></script>' if "data-write " in body else ""}
 <link rel="alternate" type="application/json" href="/data.json" title="Awesome Short Drama Skills data">
 {head_ld}
@@ -1477,6 +1484,7 @@ class Site:
                 return
             self.catalog.check()
             check_referrers(self.dist)
+            check_guides(self.dist)
             self.sitemap()
             previous = Path(scratch) / "previous"
             if DIST.exists():

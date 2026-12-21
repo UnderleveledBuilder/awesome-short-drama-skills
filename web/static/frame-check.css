@@ -1,0 +1,37 @@
+.frame-check {
+  padding: var(--s-4);
+  margin-block: var(--s-4);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  font-size: var(--fs-16);
+}
+.frame-check input { display: block; max-width: 100%; margin-block: var(--s-2); }
+.frame-check input::file-selector-button {
+  background: var(--ink);
+  color: var(--paper);
+  padding: var(--s-2) var(--s-3);
+  cursor: pointer;
+  border: 0;
+  border-radius: var(--r-control);
+  font: inherit;
+}
+.frame-results:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: var(--s-2);
+}
+.frame-results canvas { display: block; width: 100%; }
+.frame-results span { color: var(--slate); font-size: var(--fs-14); }
+@media (max-width: 560px) {
+  .frame-results:not([hidden]) { grid-template-columns: minmax(0,1fr); }
+}
+.frame-before label { cursor: pointer; display: block; margin-bottom: var(--s-2); }
+.frame-before input { accent-color: var(--ink); }
+.frame-before .window-light,
+.frame-before:has(input:checked) .flat-light { display: none; }
+.frame-before:has(input:checked) .window-light { display: block; }
+@supports not selector(:has(input:checked)) {
+  .frame-before label { display: none; }
+  .frame-before .window-light { display: block; }
+}
