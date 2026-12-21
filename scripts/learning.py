@@ -660,7 +660,7 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
         <header class="learn-heading">
           <div class="learn-row">
             <a href="/guides/#{key}">{ROUTES[key][1]}</a>
-            <span><a href="/about/" translate="no">Awesome Short Drama Skills</a> · <time datetime="{updated}">{updated}</time></span>
+            <time datetime="{updated}">{updated}</time>
           </div>
           {site.h1(lang, fields["title"])}
           <p class="lead">{goal}</p>
@@ -679,6 +679,7 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
           </aside>
           <div class="learn-reading">
             <div class="prose">{body}</div>
+            <p class="updated"><a href="/about/" rel="author" translate="no">Awesome Short Drama Skills</a></p>
             {references.render(guide["references"])}
             {desk}
             <nav class="learn-neighbors">{neighbor(i - 1, "← 上一篇")}{neighbor(i + 1, "下一篇 →")}</nav>
