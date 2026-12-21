@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-14",
+  "fetched_at": "2026-12-21",
   "repos": {
     "0xsline/short-drama": {
       "branch": "main",
@@ -16,7 +16,7 @@
       "branch": "main",
       "skills": [
         {
-          "description": "AI 动画单元剧：定好一组原创动画角色（比如胖仓鼠和长腊肠犬），以后每集说一句主题，就写出 15 秒 / 30 秒 / 1 分钟的无台词动作喜剧剧本，自动拼出角色设定图、宫格故事板和即梦 Seedance 视频提示词（参考图编号、宫格数、每格秒数自动对齐），用户在即梦画布里出图出视频，再检查成片、改单个情节、记录已拍内容、拼合集。用户说「做一个像呱呱历险记那样的 AI 动画号」「AI 动画短剧」「动画单元剧」「出一集 XX 和 XX」「故事板直出」「九宫格分镜做动画」，或者要改已有一集的剧情、镜头、提示词时使用。Make a recurring-character AI animated c…",
+          "description": "创作可连载的原创动画短剧。适用于一句话扩写剧本、换角色或改故事、角色三视图和表情、空景道具、宫格故事板、逐镜引用与对白、分段生成和原声拼接。支持 ImageGen 出图、即梦画布、Renoise MCP、Seedance、MiniMax 海螺、MAGI-2、OpenRouter 视频与独立配音。Use for recurring animated stories, storyboards, multi-shot prompts, silent comedies and timed dubbing.",
           "name": "ai-anime-series",
           "path": "SKILL.md"
         }
@@ -299,7 +299,7 @@
       "branch": "main",
       "skills": [
         {
-          "description": "按用户当前要的产物创建或检查短剧、漫剧、人物与场景资产、剧本、对白、钩子、分镜、图片提示词、H3 文戏武戏提示词；阶段可跳过，只加载当前任务需要的文件。关键词：短剧、漫剧、分镜、文戏、武戏、必杀技、降龙十八掌、H3 提示词、多参考 Ref2VA、首尾帧。",
+          "description": "按用户当前要的产物创建或检查短剧、漫剧、人物与场景资产、剧本、对白、钩子、分镜、图片提示词、H3 文戏武戏提示词；阶段可跳过，只加载当前任务需要的文件。关键词：短剧、漫剧、分镜、文戏、武戏、必杀技、降龙十八掌、H3 提示词、多参考 Ref2VA、首尾帧、战力分档、走位、改片、门派发力、属性材质、H3 运镜执行。",
           "name": "ai-short-drama",
           "path": "SKILL.md"
         }
@@ -329,9 +329,14 @@
           "description": "读取不同题材剧本，默认以《繁花》摄影为主，并按叙事需要选择其他导演的代表镜头手法，拆场、推导资产、设计分镜并制作 Blender 白模预演。按剧情语义转译风、重逢等意境为可播放的调度与镜头。用于剧本生成白模、导演风格分镜与镜头感优化，无需预先提供资产清单。摄影方法来自参考研习并独立实现。",
           "name": "cinematic-whitebox",
           "path": "SKILL.md"
+        },
+        {
+          "description": "读取不同题材剧本，默认以《繁花》摄影为主，并按叙事需要选择其他导演的代表镜头手法，拆场、推导资产、设计分镜并制作 Blender 白模预演。按剧情语义转译风、重逢等意境为可播放的调度与镜头。用于剧本生成白模、导演风格分镜与镜头感优化，无需预先提供资产清单。摄影方法来自参考研习并独立实现。",
+          "name": "cinematic-whitebox",
+          "path": "skills/cinematic-whitebox/SKILL.md"
         }
       ],
-      "total": 1
+      "total": 2
     },
     "EVZheng-Lab/ad-asset-bible": {
       "branch": "main",
@@ -1817,22 +1822,12 @@
       "branch": "main",
       "skills": [
         {
-          "description": "从剧本到成片一条龙，三个入口。①剧本创作：手上没本子，按「无限轮回宇宙」写——世界篇→全剧大纲→逐集剧本→Word，17+12 道质量门脚本硬校验；②漫剧创作：手上有本子，直接盘资产、出角色设定板（固定版式）、出分镜组表、站位预演＋六项审核、写提示词、Vidu 出片；③符创作：把运镜、动作这类本事压成一张 16:9 能力卡。另有商业线（卖货 / 门店 / 企业宣传）走同一套干法。单组时长按渠道（Vidu 16 / H3·即梦2.0 15 / 即梦2.5 固定 30 / Wan3 4–30）、镜数按节奏、单镜不低于 1.2 秒；分镜表只写「这一组用谁」，pn 由脚本绑定并四方对账；设定图整张直…",
-          "name": "vidu-skill",
+          "description": "用于 Vidu AI Studio 写短剧、无限轮回世界篇、漫剧分镜、带货短剧和剧情电商对标复刻、门店宣传、企业视频、做符和立谱、剪映草稿与字幕。说“盘资产”“先别生图”“人物设定板数据和音色卡”“排分镜组表”“站位预演”“资产绑定”“写提示词”“做作业单、对账”“能交就交”“Vidu 出片、查询或下载”时使用。支持独立离线交付和完整制片。",
+          "name": "vidu-ai-studio",
           "path": "SKILL.md"
-        },
-        {
-          "description": "剪映 (JianYing) AI自动化剪辑的高级封装 API (JyWrapper)，提供开箱即用的 Python 接口，支持录屏、素材导入、字幕生成、Web 动效合成及项目导出。全面适配 MacOS (Apple Silicon/Intel) 与 Windows，支持 v5.9+ (draft_info.json) 架构、工程自修复、智能配音字幕及录屏变焦。",
-          "name": "jianying-editor",
-          "path": "jianying-editor/SKILL.md"
-        },
-        {
-          "description": "给一个视频链接或整段分享文案就下载到本地（默认 720p MP4、优先 H.264，横屏竖屏都自动选对档位）。覆盖视频号、抖音、快手、小红书、B站、YouTube、TikTok、X 等上千站点。下载完如果这条片是剧情演绎类，还能把它还原成正式剧本（分集 / 场次 / 人物 / △ 动作 / 原文台词）。当用户发来视频链接并说「下载 / 存下来 / 扒下来 / 保存这个视频 / 存到本地」，或要求指定清晰度、只要音频、附带字幕、下载整个合集、先看有哪些清晰度，或者说「把这条视频转成剧本 / 转写剧本 / 扒台词 / 还原成分镜脚本」时使用。",
-          "name": "video-download",
-          "path": "tools/video-download/SKILL.md"
         }
       ],
-      "total": 3
+      "total": 1
     },
     "ZzzAloong/fight-scene-director": {
       "branch": "main",
@@ -2705,7 +2700,7 @@
           "path": "skills/kling-ai-generate-image/SKILL.md"
         },
         {
-          "description": "Write Kling AI / 可灵 video prompts and storyboards, prepare video settings including HDR for approval, and submit authorized text-to-video, image-to-video, omni reference, keyframe, or motion-control requests in Claude Code.",
+          "description": "Write Kling AI / 可灵 video prompts and storyboards, prepare video settings including HDR for approval, and submit authorized text-to-video, image-to-video, 480p-to-1080p draft upgrade (draft_to_final_video), omni reference (including video modification), keyframe, or motion-control requests in Claud…",
           "name": "kling-ai-generate-video",
           "path": "skills/kling-ai-generate-video/SKILL.md"
         },
@@ -2731,7 +2726,7 @@
           "path": "skills/kling-ai-generate-image/SKILL.md"
         },
         {
-          "description": "Write Kling AI / 可灵 video prompts and storyboards, prepare video settings including HDR for approval, and submit authorized text-to-video, image-to-video, omni reference, keyframe, or motion-control requests through the Kling AI MCP.",
+          "description": "Write Kling AI / 可灵 video prompts and storyboards, prepare video settings including HDR for approval, and submit authorized text-to-video, image-to-video, 480p-to-1080p draft upgrade (draft_to_final_video), omni reference (including video modification), keyframe, or motion-control requests through…",
           "name": "kling-ai-generate-video",
           "path": "skills/kling-ai-generate-video/SKILL.md"
         },
@@ -2747,7 +2742,7 @@
       "branch": "main",
       "skills": [
         {
-          "description": "可灵 AI（Kling）官方 CLI 的使用技能：从远端目录查找并加载创作工作流、生成图片、视频和音频、使用可复用 Element 主体和动作控制。CLI 通过 MCP 服务与可灵交互： 调用 text_to_image / image_to_image / text_to_video / image_to_video / omni_ref_video / motion_control / text_to_audio / audio_edit（模型与参数规格由 who_am_i 动态声明）， 返回 generationId 后用 query_tasks 轮询，完成后按作品类型交付图像、视频或…",
+          "description": "可灵 AI（Kling）官方 Plugin CLI（kling-plugin）的使用技能：从远端目录查找并加载创作工作流、生成图片、视频和音频、4.5 Preview 生成与样片转正片、使用可复用 Element 主体和动作控制。通过官方插件内置 CLI（kling-plugin，直连 /mcp/plugin）与可灵交互： 调用 text_to_image / image_to_image / text_to_video / image_to_video / omni_ref_video / draft_to_final_video / motion_control / text_to_au…",
           "name": "kling-cli",
           "path": "SKILL.md"
         }
@@ -3053,7 +3048,7 @@
           "path": "script-generator/SKILL.md"
         },
         {
-          "description": "爆款编剧skill（飞书版）。把一句口述、零散画面、大纲或对标作品发展成可演的中文Markdown剧本。以《The Coffee Break Screenwriter》方法卡构思人物、因果反转、对白与场景质感，支持直接成稿、共创、续写、定点修改、评估及参考片研究。可选飞书协作，定稿及采用修订同步同一项目。",
+          "description": "爆款编剧skill（飞书版）。把一句口述、零散画面、大纲或对标作品发展成可演的中文Markdown剧本。用《The Coffee Break Screenwriter》方法卡构思人物与反转，细写对白、表演、场景质感和调度，支持直接成稿、共创、续写、定点修改、评估及参考片研究。可选飞书协作，定稿及采用修订同步同一项目。",
           "name": "viral-screenwriter",
           "path": "viral-screenwriter/SKILL.md"
         }
@@ -3392,6 +3387,11 @@
           "path": "skills/dialogue-and-audio/SKILL.md"
         },
         {
+          "description": "Edit footage that already exists: transcript-first cuts, a written edit plan, local render checks, short-form repurposing, style presets, and code-rendered motion. Use for interviews, talks, demos, screen recordings, and long videos that need shorter cuts.",
+          "name": "editing-existing-footage",
+          "path": "skills/editing-existing-footage/SKILL.md"
+        },
+        {
           "description": "Translate a finished shot-brief into per-model instructions for Muse, Gemini/Veo, Sora, Kling, Runway, Pika, Luma, and Hailuo. Constraint sheets, prompt quirks, and what to verify. Use after the prompt is written, before generating.",
           "name": "model-adapters",
           "path": "skills/model-adapters/SKILL.md"
@@ -3417,7 +3417,7 @@
           "path": "skills/video-qa/SKILL.md"
         }
       ],
-      "total": 9
+      "total": 10
     },
     "wddxh/ShortVideoDirector": {
       "branch": "main",
