@@ -7,6 +7,7 @@ from html import escape as e, unescape
 from pathlib import Path
 
 import process_tree
+import workshops
 
 WEB = Path(__file__).resolve().parents[1] / "web"
 
@@ -25,7 +26,9 @@ ROUTES = {
         "install", "does-a-skill-help")),
     "production": ("我刚接触短剧", "了解制作和发行", (
         "what-is-ai-short-drama", "what-is-seedance", "can-ai-short-drama-make-money")),
-    # A separate shelf, also exported in llms.txt. Do not count it among the six paths.
+    "casting": ("我要设计角色", "选角、定妆和换装", (workshops.CAST,)),
+    "video": ("我要生成视频", "按模型学图生视频", workshops.LESSONS),
+    # The case shelf is separate from the reading routes.
     "cases": ("影片拆解", "顶级 AI 影片拆解", ()),
 }
 CATEGORIES = {"basics": "入门", "tested": "实测", "skills": "Skill 指南", "films": "案例"}
@@ -545,6 +548,7 @@ def lesson(site, lang, slug, fields, body):
     i = group.index(slug)
     goal = e(guide.get("goal") or fields["description"])
     updated = e(fields.get("updated") or site.d.updated)
+    body = workshops.render(body)
     cinema = slug == FIRST_FILM
     if cinema:
         body = body.replace("<!-- shot-lab -->", shot_lab(), 1)
@@ -555,7 +559,7 @@ def lesson(site, lang, slug, fields, body):
     if slug == "vertical-drama-script-format":
         body = body.replace('</h2>', f"""</h2>
           <figure>{storyboard()}<figcaption>分镜示意 · 先看人，再切到钥匙。</figcaption></figure>""", 1)
-    draft = key in ("storyboard", "cases") or slug in ("vertical-drama-script-format", "common-ai-script-problems")
+    draft = key in ("storyboard", "cases", "video", "casting") or slug in ("vertical-drama-script-format", "common-ai-script-problems")
     shortcuts = ""
     for rows in RESOURCES.values():
         for label, target, n in rows:
@@ -569,6 +573,10 @@ def lesson(site, lang, slug, fields, body):
             other = group[index]
             text = guides[other].get("crumb") or guides[other]["title"]
             return f'<a href="{guide_url(other)}"><small>{label}</small>{e(text)}</a>'
+        if key in ("video", "casting"):
+            if index < 0:
+                return '<a href="/guides/#process-tree">← 返回制作流程</a>'
+            return '<a href="/guides/foyege-ai-film/#first-take">回到雨夜戏拍第三镜 →</a>'
         if key == "cases":
             if index < 0:
                 return '<a href="/guides/#cases">← 返回影片拆解</a>'
@@ -577,13 +585,23 @@ def lesson(site, lang, slug, fields, body):
 
     practice = exercise(guide) + writing_desk(site, lang, slug, draft)
     if cinema:
-        primary = ('<a class="btn primary" href="#motion">试拍 5 秒</a><a href="#skin">查肤质参数</a>'
-                   '<a href="#quality-check">排查画面问题</a><a href="#story">从第一步跟拍</a>')
+        primary = ('<a class="btn primary" href="#models">按模型拍视频</a><a href="#motion">看试片</a><a href="#casting">选角和造型</a><a href="#skin">肤质</a>'
+                   '<a href="#quality-check">排错</a><a href="#story">从第一步跟拍</a>')
         body = body.replace("<!-- script-desk -->", practice, 1)
         practice = ""
     else:
         primary = (f'<a class="btn primary" href="#practice">动手练习 ↓</a>{shortcuts}'
                    '<a href="#write">开始创作</a>')
+        if key in ("video", "casting"):
+            start = {"video": "#start", "casting": "#audition"}[key]
+            if slug == workshops.HUB:
+                start = "#choose"
+            elif slug == "grok-image-to-video":
+                start = "#compare"
+            secondary = ('<a href="#samples">看试片</a>' if slug == workshops.HUB else
+                         '<a href="/guides/image-to-video/#choose">按视频模型找教程</a>')
+            primary = (f'<a class="btn primary" href="{start}">开始操作</a>{secondary}'
+                       '<a href="/guides/foyege-ai-film/#quality-check">检查成片</a>')
         links = f'<ol>{links}</ol><a href="#practice">动手练习</a><a href="#write">开始创作</a>'
         practice = f'<section id="practice"><h2>动手练习</h2>{practice}</section>'
 

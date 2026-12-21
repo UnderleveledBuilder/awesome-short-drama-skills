@@ -184,6 +184,8 @@
     const fold = (s) => s.normalize("NFKD").replace(/\p{Diacritic}/gu, "").toLowerCase();
     // A reader may know a symptom, but not the name of the technique.
     const terms = {
+      casting: "角色设计 角色形象设计 人物形象 试镜 选角 定妆 造型 人设 马尔芙 character design casting wardrobe",
+      models: "模型 图生视频 即梦 seedance 可灵 kling 万相 wan 海螺 hailuo minimax grok veo runway 选模型",
       texture: "画质 电影感 电影质感 画面质感 cinematic Filmlook",
       skin: "蜡像 蜡脸 磨皮 毛孔 塑料感 塑料皮肤 waxy Hautstruktur 蝋人形 밀랍 cera",
       light: "打光 布光 光线 光影 光比 lighting 照明 조명 Beleuchtung iluminação",
@@ -397,6 +399,8 @@
   const normalize = (s) => s.normalize("NFKC").toLowerCase();
   // Search terms, not display labels. A term typed in another language also works.
   const aliases = {
+    video: "图生视频 视频生成 image-to-video image to video",
+    casting: "角色设计 人物形象 选角 casting character design wardrobe",
     storyboard: "storyboard storyboards storyboarding shot list shotlist decupagem roteiro visual " +
       "分镜 分鏡 分镜脚本 分鏡腳本 故事板 絵コンテ ストーリーボード 스토리보드 스토리 보드 콘티",
   };

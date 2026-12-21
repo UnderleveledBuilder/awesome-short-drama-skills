@@ -1,0 +1,28 @@
+<!--
+title: 用 Flow 的 Veo 3.1 Lite 拍一条可剪的近景
+seo_title: 用 Flow 的 Veo 3.1 Lite 拍一条可剪的近景 | AI 影片学习中心
+description: 在 Flow 里区别 Frames 和 Ingredients，分别用首帧和首尾帧拍鼓手抬眼。Veo 3.1 Lite 没有 5 秒档，示范如何把 6 秒剪成 5 秒。
+crumb: 用 Flow 的 Veo 3.1 Lite 拍一条可剪的近景
+kind: 教程
+route: video
+updated: 2026-12-20
+goal: 这场戏只留 5 秒。选 6 秒生成，给结尾留一秒可以剪掉的停顿。
+exercise: 先只放首帧。若结尾的眼神必须落在窗上，再做一版首尾帧。
+check: 比较两版时，停在剪辑点而非文件最后一帧。第 5 秒的目光已经到位了吗？
+-->
+<h2 id="start">找对 Frames 的两个输入框</h2>
+<!-- frame-kit -->
+<ol>
+<li>电脑上打开 Flow，新建项目或进已有项目。用普通提示框，关闭 Agent。点击当前模型名称，选 Video，再选 Frames。看到 Add start frame 后，把鼓手低头的图拖进去。</li>
+<li>第一版让 Add end frame 空着。模型选 Veo 3.1 Lite，选横向 16:9、720p、1 条。这个入口的帧模式提供 4、6、8 秒，选 6 秒。</li>
+<li>贴下方动作提示。按 Generate 前再看一次型号和预计扣点。如果界面提示换成 Omni Flash，先退回检查模式，切换模型会改变可用选项。</li>
+</ol>
+<h2 id="prompt">把需要的结尾提前到第三秒</h2>
+<pre data-render>连续的固定近景。第一秒她低头看手机。眼睛先转向画面左侧带雨滴的窗，下巴再抬起一点。到第三秒时视线已经停在窗外，之后保持这个姿势到片尾。房间里只有安静的雨声。嘴唇闭合，呼吸很轻。</pre>
+<p>如果总是看向镜头，把抬眼的尾帧拖到 Add end frame。只指定两个端点后，动作稿可以短一些。尾图约束的是整段最后一刻，不能保证想剪掉的那一秒里什么都不发生。</p>
+<pre data-render>固定机位。视线从手机移向左窗，头跟着轻抬，动作在前半段完成。后半段安静停住，雨声延续。</pre>
+<h2 id="trim">六秒里留下哪五秒？</h2>
+<p>鼠标移到片段上，选 More → Add to Scene。在 Scenebuilder 拖片尾手柄。要精确卡点，也可从 More → Download 下载原片，在剪辑软件里从第 5 秒切开。若人物到第 6 秒才看向窗外，保留片尾，改剪开头那一秒。</p>
+<h2 id="ingredients">同一人换景时再考虑 Ingredients</h2>
+<p>要以这张图开场就用 Frames。想把同一位鼓手放到舞台上，才考虑 Ingredients 里的角色参考。看清当前界面实际提供的模型，素材模式和帧模式的可用型号可能不同。若仍要用这一档 Veo，可以先做好舞台静帧再回来。</p>
+<p class="workshop-source">依据 Google Flow 帮助中心的创建视频、模型功能表和场景剪辑说明。这里讲的是 Flow 网页入口。本站未在 Veo 渲染本镜。</p>

@@ -6,7 +6,9 @@ COMPETITORS = (
     "atlascloud.ai", "capcut.com", "dreamina.com", "finaldraft.com",
     "kapwing.com", "screenweaver.ai", "seed.bytedance.com", "studiobinder.com",
     "wavespeed.ai", "vibeshot.club", "libtv.com", "libtv.ai", "liblib.art", "laper.ai",
-    "volcengine.com", "byteplus.com", "openrouter.ai", "klingai.com", "jimeng.jianying.com", "runwayml.com", "pika.art",
+    "volcengine.com", "byteplus.com", "openrouter.ai", "klingai.com", "kling.ai", "jimeng.jianying.com",
+    "runwayml.com", "pika.art", "hailuoai.video", "minimax.io", "minimaxi.com", "tongyi.aliyun.com",
+    "bailian.console.aliyun.com", "wan.video", "flow.google.com", "labs.google", "grok.com", "fal.ai",
 )
 
 

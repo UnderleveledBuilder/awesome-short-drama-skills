@@ -1,0 +1,30 @@
+<!--
+title: 图生视频怎么选模型？同一张图，七条实操路线
+seo_title: 图生视频怎么选模型？同一张图，七条实操路线 | AI 影片学习中心
+description: 从雨夜鼓手的三张素材出发，分清首帧、尾帧和人物参考。按手里的视频模型查看操作、时长、动作提示和失败修正。含两条实拍样片。
+crumb: 图生视频怎么选模型？同一张图，七条实操路线
+kind: 教程
+route: video
+updated: 2026-12-20
+goal: 先看你手里有什么，再点你正在用的型号。我们要拍同一件事，鼓手从手机抬眼看向窗外，剪进片子的部分留 5 秒。
+exercise: 先决定第一帧必须长什么样、最后一帧要接什么、可以多拍几秒。选一个你已有权限的入口，只试一条。
+check: 第一帧和参考人物有没有放反？时长用的是模型能生成的数，还是你希望剪出来的数？
+-->
+<h2 id="choose">手里已经有模型，直接选操作页</h2>
+<!-- video-menu -->
+<p>这七条路线都用同一张图。Grok 有两段本站实际生成的视频。其他六家依据公开操作页、参数表或作者演示编写，页面会说明核验到了哪一步。先确认自己的入口是否有对应版本，再看用点。不同服务的点数不能直接比较。</p>
+<h2 id="inputs">拿哪张图，放进哪个框？</h2>
+<!-- frame-kit -->
+<p><a href="/static/drummer-portrait.png" download>只想要同一个人，下载定妆照</a>。这张图用来告诉模型她长什么样。工具只有一个图生视频框时，用带房间的低头图。希望换个机位仍是她，先用定妆照画好新角度，再让那一张动起来。</p>
+<p><a href="/static/drummer-up.txt" download>下载这次改尾帧的英文原文</a>。先把低头图另存一份，给生图工具改姿势。检查手机和窗框有没有一起挪动，再把两张图交给视频模型。</p>
+<h2 id="task">还没选工具，按镜头任务挑</h2>
+<ul>
+<li><strong>一张照片直接出 5 秒。</strong>看<a href="/guides/runway-image-to-video/#start">Runway Gen-4.5</a>或<a href="/guides/kling-image-to-video/#start">可灵 VIDEO 3.0</a>。只练单镜，先别叠加角色和动作素材。</li>
+<li><strong>下一镜切窗外，眼睛必须先看过去。</strong>准备结束图，看<a href="/guides/seedance-image-to-video/#start">即梦首尾帧</a>、<a href="/guides/hailuo-image-to-video/#h3">海螺 H3</a>。有 Veo 3.1 Lite 则<a href="/guides/veo-image-to-video/#trim">先生成 6 秒再剪</a>。</li>
+<li><strong>人物、背景分别来自两张图。</strong>可用<a href="/guides/seedance-image-to-video/#reference">全能参考分配素材</a>或<a href="/guides/kling-image-to-video/#element">Omni 绑定角色</a>。要固定第一帧，先合成一张包含人物与场景的照片更直观。</li>
+<li><strong>已经有满意的开头，只想接下去。</strong>看<a href="/guides/wan-image-to-video/#continue">万相的片段续写</a>。只剩几帧不好看，先剪到下一镜，别为这几帧重拍整段。</li>
+</ul>
+<p>找 Sora 旧教程？OpenAI 已停止 Sora 网页和应用服务。把手头已保存的首帧和镜头说明带到上面的可用入口，重新选时长和素材模式。</p>
+<h2 id="samples">用同一段文字，两条片子有什么不同？</h2>
+<!-- two-takes -->
+<p><a href="/guides/grok-image-to-video/#prompt">核对真实动作稿和时长</a>　<a href="/guides/foyege-ai-film/#quality-check">用自己的视频检查三个画面</a>　<a href="/guides/foyege-ai-film/#first-take">回到雨夜戏拍第三镜</a></p>

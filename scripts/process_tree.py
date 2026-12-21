@@ -1,6 +1,8 @@
 """Direct links to the work, separate from definitions, tools and evidence."""
 from html import escape
 
+from workshops import MODELS
+
 FILM = "foyege-ai-film"
 
 # (label, deliverable, [(question, article, section, optional search vocabulary)])
@@ -34,8 +36,13 @@ PROCESS = (
         ("画面太平，怎么用光影拉开层次？", FILM, "light", "light"),
         ("写实底图的提示词怎么写？", FILM, "image-prompt", "image"),
     )),
-    ("准备人物和场景", "角色参考图、场景图和站位图", (
-        ("两位乐手和排练厅的参考图在哪儿下载？", FILM, "assets", "reference"),
+    ("角色设计与场景", "试镜、定妆、场景和站位图", (
+        ("怎么定下鼓手和搭档的形象？", FILM, "casting", "casting"),
+        ("为什么弗曳哥先定马尔芙的长相？", "character-design", "foyege", "foyege"),
+        ("同一个角色的三张脸，怎么试镜？", "character-design", "audition", "casting"),
+        ("如何写角色卡和生图提示词？", "character-design", "brief", "casting"),
+        ("换衣服和发型，怎样还认得出来？", "character-design", "costume", "casting"),
+        ("需要哪些人物和场景参考图？", FILM, "assets", "reference"),
         ("换个镜头，怎样让人看起来还是同一个？", FILM, "identity", "identity"),
         ("同一个房间，换个角度怎么保持一致？", FILM, "location", "location"),
         ("两个人坐哪边，镜头摆在哪儿？", FILM, "blocking", "blocking"),
@@ -43,6 +50,9 @@ PROCESS = (
     )),
     ("生成视频", "五段能剪到一起的素材", (
         ("鼓手收住笑的四秒，怎么试拍？", FILM, "first-take", "generate"),
+        ("不同模型怎么用？按素材和镜头选", "image-to-video", "choose", "motion"),
+        *((f"{label} · {goal}", f"{slug}-image-to-video",
+           "compare" if slug == "grok" else "start", slug) for slug, label, goal, _ in MODELS),
         ("图生视频怎么写动作提示词？", FILM, "motion", "motion"),
         ("五个镜头分别用什么提示词？", FILM, "generate", "generate"),
         ("人物一动就换脸、画面发糊，先查哪里？", FILM, "quality-check", "quality"),
@@ -63,6 +73,7 @@ PROCESS = (
 
 REFERENCE = (
     ("影片拆解", "弗曳哥的原片与教学", (
+        ("为什么她看起来并不刻薄？", "character-design", "foyege", "foyege"),
         ("弗曳哥演示时，哪些设置能看清？", FILM, "watch", "film"),
         ("雪地戏为什么要转两次焦？", FILM, "snow", "film"),
         ("舞会预告最后一只手留下什么悬念？", FILM, "ball", "film"),

@@ -236,3 +236,58 @@ test("check a local video by comparing the start, middle and end without uploadi
   assert.deepEqual(colors, [0, 1, 2]);
   assert.deepEqual(requests, []);
 });
+
+test("localized casting and model branches open the actual exercise", async (t) => {
+  const p = await open(t);
+  const names = ["seedance", "kling", "wan", "hailuo", "veo", "runway", "grok"];
+  for (const [lang] of locales) {
+    const base = prefix(lang) + "/guides/";
+    await p.goto(base);
+    const search = p.locator(".pt-search input");
+    await search.fill("casting");
+    await p.locator('.pt-work a[href$="/character-design/#audition"]').click();
+    await p.locator(".audition summary").nth(1).click();
+    assert.ok(await p.locator(".audition details[open] p").isVisible(), lang);
+    assert.equal(await p.locator(".audition details").count(), 3);
+    assert.equal(await p.locator(".casting-board img").evaluate(im => im.naturalWidth), 1672);
+    assert.equal(new URL(p.url()).pathname, new URL(base + "character-design/").pathname);
+    await p.goto(base);
+    for (const name of names) {
+      await search.fill(name);
+      const target = base + name + "-image-to-video/";
+      const link = p.locator('.pt-work a[href*="/' + name + '-image-to-video/"]');
+      assert.ok(await link.isVisible(), lang + " " + name);
+      assert.ok((await link.evaluate(a => a.href)).startsWith(target));
+    }
+    await p.goto(base + "image-to-video/#choose");
+    assert.equal(await p.locator(".workshop-models a").count(), names.length);
+    await p.locator('.workshop-models a[href*="hailuo-"]').click();
+    await p.locator(".frame-kit").waitFor();
+    assert.match(await p.locator("pre[data-render]").first().textContent(), /\[Static shot\]/);
+    assert.equal(await p.locator(".frame-kit [download]").count(), 2);
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+});
+
+test("two genuine motion samples play, stop on matching timestamps and pause on navigation", async (t) => {
+  const p = await open(t);
+  await p.goto(home + "/guides/foyege-ai-film/#motion");
+  await p.locator(".take-actions [data-both]").click();
+  await p.waitForFunction(() => [...document.querySelectorAll(".take-lab video")].every(
+    v => !v.paused && v.currentTime > 0), null, {timeout:5000});
+  for (const time of [1.5, 3, 5]) {
+    await p.locator('.take-actions [data-at="' + time + '"]').click();
+    await p.waitForFunction(target => [...document.querySelectorAll(".take-lab video")].every(
+      v => v.paused && !v.seeking && Math.abs(v.currentTime - target) < 0.06), time, {timeout:5000});
+  }
+  const dimensions = await p.locator(".take-lab video").evaluateAll(
+    list => list.map(v => [v.videoWidth, v.videoHeight, Math.round(v.duration)]));
+  assert.deepEqual(dimensions, [[1264,720,6], [1280,720,5]]);
+  await p.locator(".take-actions [data-both]").click();
+  await p.waitForFunction(() => [...document.querySelectorAll(".take-lab video")].every(
+    v => !v.paused), null, {timeout:5000});
+  await p.locator('.learn-heading a[href="#casting"]').click();
+  await p.locator("#casting:visible").waitFor();
+  assert.ok(await p.locator(".take-lab video").evaluateAll(vs => vs.every(v => v.paused)));
+  assert.equal(await p.locator(".film-step:visible").count(), 1);
+});
