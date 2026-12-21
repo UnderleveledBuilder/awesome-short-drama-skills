@@ -1,33 +1,21 @@
 <!--
-title: Runway Gen-4.5 固定机位图生视频提示词
-seo_title: Runway Gen-4.5 图生视频：固定机位提示词
-description: 用首帧定构图，用文字写一次抬眼。附镜头漂移的排查方法和拍反打镜头时更换首帧的做法。
-crumb: Runway Gen-4.5 固定机位图生视频提示词
+title: Runway Gen-4.5 图生视频提示词与固定机位
+seo_title: Runway Gen-4.5 图生视频怎么让车停住、镜头移动
+description: 看 Runway 官方汽车对照示例，分开写主体运动和相机运动。查 720p 输出、时长、帧率和更换机位的步骤。
+crumb: Runway Gen-4.5 图生视频提示词与固定机位
 kind: 教程
 route: video
-updated: 2026-12-20
-goal: 图片决定开场。提示词写动作和保持不动的参照物，例如窗框始终贴着画面左边。
+updated: 2026-12-21
+goal: 想让车停在原地、相机绕车移动，先检查首图里的车轮拖影和扬尘。它们会让静止的车看起来正在行驶。
 -->
-<h2 id="prompt">5 秒固定近景提示词</h2>
-<pre data-render>固定机位，一条连续近景。窗的左边框始终停在画面左边缘，视野大小不变。她先看手机，目光慢慢移向左边的窗，下巴轻轻抬起，肩膀保持放松。最后停在那里。细小的雨滴滑过玻璃。</pre>
-<h2 id="start">Gen-4.5 · 5 秒，每秒 24 帧</h2>
-<p>Runway 网页 → Apps View → 搜 Gen-4.5，或进入 Video 从左下角选模型。官方列出的门槛是 Standard 或以上。</p>
-<p>将<a href="/static/drummer-night.png" download>低头首帧</a>拖进提示框，等缩略图出现再贴上文。选 Aspect Ratio 16:9、Duration 5 秒、Advanced → FPS 24。用 720p 预览，核对用点后点 Generate。</p>
-<p><strong>要点</strong>　直接写“窗框始终贴着左边缘”，比连写“不要推、不要摇、不要变焦”更具体。人脸和服装已在首图里，动作稿只描述变化。</p>
-<p><a href="#shoot">正片第三镜用另一张首帧，视线朝右。</a></p>
-<!-- frame-kit -->
-<p>画面仍在推近，换掉有运动拖影的首图，删去放大和靠近的描述。雨声在剪辑时单独添加。</p>
-<pre data-render>静止的摄影机。她从手机上抬眼看向左边窗户，头只抬起一点。</pre>
-<h2 id="angle">从窗外反拍，先换首帧</h2>
-<p>Tool → Image → References，上传<a href="/static/drummer-portrait.png" download>鼓手定妆照</a>，用下面的生图提示词画窗外机位。把新图送回 Video → Gen-4.5。直接在室内首帧上写“穿过窗户”，会让镜头移动。</p>
-<pre data-render>保持参考人物的短发、眉形、衬衫和年龄。从夜雨中的窗外向排练厅内看。前景是有几点雨滴的玻璃，人物在玻璃后面朝窗外看。焦点在眼睛，背景是昏暗的暖灯。</pre>
-<p class="workshop-source">依据 Runway 帮助中心的 Gen-4.5 创建指南、图生视频提示指南和 References 换机位示例。操作说明已核对，本站未在 Runway 渲染本镜。</p>
-<h2 id="shoot">正片示例 · 看向右侧搭档，收住笑</h2>
-<div class="take-choice">
-<a href="/static/drummer-night.png" download><img loading="lazy" src="/static/drummer-night.png" alt="" width="1672" height="941"><span>试光 · 看左窗</span></a>
-<a href="/static/rehearsal-3.png" download><img loading="lazy" src="/static/rehearsal-3.png" alt="" width="1672" height="941"><span>正片 · 下载朝右的首帧</span></a>
-</div>
-<p>用 Gen-4.5 的图生视频，16:9、5 秒，Advanced 里选每秒 24 帧。起始图已定好构图，正文只写运动。</p>
-<pre data-render translate="no" lang="en">Locked close-up. She reads in silence. At one second a small smile escapes. At two seconds her eyes move first, then her head turns slightly toward her partner offscreen right. By four seconds her lips press together, the smile gone. She holds that gaze. The frame stays still.</pre>
-<p>取前 4 秒，放在成片第 5 到 9 秒。笑意消失得晚，就把取片区间向后移。</p>
-<p><a href="/static/rehearsal-3.mp4" download>下载 Grok 第三镜原片</a> · <a href="/guides/foyege-ai-film/#first-take">第三镜机位与素材绑定</a> · <a href="/guides/foyege-ai-film/#rushes">五镜素材和剪辑表</a></p>
+<h2 id="prompt">固定机位模板</h2>
+<pre data-render>摄影机固定在原位。【主体】做出【动作】。背景中，【会动的细节】在【怎样变化】。</pre>
+<p>把括号换成自己的动作。背景静止时删去最后一句。想改成环绕拍摄，就把第一句换成相机的移动方向，主体是否运动另写一句。</p>
+<h2 id="start">Gen-4.5 · 用图片确定开场</h2>
+<p>在网页的 Apps View 搜索 Gen-4.5，把首图拖进提示框。画幅默认跟图，改比例后先看人物和关键物品有没有被裁掉。</p>
+<p>Duration 可选 2 至 10 秒，输出 720p。在 Advanced 的 FPS 里选每秒 24 或 25 帧，和同一场戏的其他片段对齐。</p>
+<h2 id="angle">下一镜要换角度</h2>
+<p>要从新机位直接开场，先在图片工具里用 Gen-4 Image References 做出新角度的画面，再把图交给 Gen-4.5 当首帧。想让观众看到相机移动的过程，就保留原首帧，把移动写进动作。</p>
+<h2 id="shoot">Runway 官方对照 · 车停住，相机绕车走</h2>
+<p>《Image to Video Prompting Guide》的问答给了两张汽车图。第一张车后有扬尘，画面有运动拖影。指令要求汽车停着，摄影机从侧面快速绕过。</p>
+<p>第二张削弱了扬尘和拖影，指令保持不变。手册报告第二版达到了预期。检查自己的镜头时，分开看车轮相对地面有没有挪动，以及背景有没有随相机转动。</p>

@@ -1,4 +1,4 @@
-// Offline Chromium acceptance for the watch route. Run after scripts/build_site.py.
+// Offline Chromium checks. Stub the external player, never the chapter navigation.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -6,75 +6,71 @@ const path = require("node:path");
 const { chromium } = require("playwright");
 const dist = process.env.WATCH_DIST || path.resolve(__dirname, "../web/dist");
 const origin = "https://watch.test";
-const slug = "/watch/rehearsal/";
-const film = "#film video";
+const slug = "/watch/foyege/";
+const locales = ["", "/en", "/ja", "/ko", "/pt-br", "/de"];
 
-test("play a film cut, copy its actual prompt and download its timeline", async t => {
+test("legacy film bookmarks redirect permanently in their original language", async () => {
+  const source = await fs.readFile(path.resolve(__dirname, "../functions/_middleware.js"), "utf8");
+  const { onRequest } = await import("data:text/javascript;base64," + Buffer.from(source).toString("base64"));
+  for (const lang of locales) {
+    for (const suffix of ["", "/", "/index.html", "/?t=9"]) {
+      const request = new Request(origin + lang + "/watch/rehearsal" + suffix);
+      const response = await onRequest({ request, env: {} });
+      assert.equal(response.status, 301);
+      assert.equal(response.headers.get("Location"), origin + lang + slug);
+    }
+  }
+});
+
+test("eight clickable original clips, matching creator, timestamp and localized guide", async t => {
   const browser = await chromium.launch();
   t.after(() => browser.close());
   const page = await browser.newPage({viewport: {width: 390, height: 844}});
   page.setDefaultTimeout(6500);
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, "clipboard", {
-      configurable: true, value: {writeText: async value => { window.copiedText = value; }}
-    });
-  });
   const errors = [];
-  page.on("pageerror", e => errors.push(e.message));
+  page.on("pageerror", error => errors.push(error.message));
   await page.route("**/*", route => {
     const url = new URL(route.request().url());
+    if (url.hostname === "www.youtube-nocookie.com") return route.fulfill({body: "", contentType: "text/html"});
     if (url.origin !== origin) return route.abort();
     const file = url.pathname + (url.pathname.endsWith("/") ? "index.html" : "");
     return route.fulfill({path: path.join(dist, file)});
   });
-
-  for (const locale of ["", "/en", "/ja", "/ko", "/pt-br", "/de"]) {
+  for (const locale of locales) {
     await page.goto(origin + locale + slug);
     await page.evaluate(() => document.fonts.ready);
-    const box = await page.locator(film).boundingBox();
+    const frame = page.locator(".watch-view iframe");
+    const box = await frame.boundingBox();
     assert.ok(box.height > 150 && box.y + box.height <= 844, locale);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), locale);
     const ld = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes =>
-      nodes.map(node => JSON.parse(node.textContent)).find(data => data["@type"] === "VideoObject"));
-    assert.equal(ld.duration, "PT15S");
-    assert.equal(ld.inLanguage, "zh-CN");
-    assert.equal(ld.thumbnailUrl, await page.locator('meta[property="og:image"]').getAttribute("content"));
-    assert.equal(new URL(ld.url).pathname, locale + slug);
-    assert.equal(new URL(ld.contentUrl).pathname, await page.locator(film).getAttribute("src"));
-    assert.equal(new URL(ld.thumbnailUrl).pathname, await page.locator(film).getAttribute("poster"));
-    assert.equal(ld.hasPart, undefined);
-    assert.equal(await page.locator(film + " track").count(), 5);
-    assert.deepEqual(await page.locator("#cuts a").evaluateAll(as => as.map(a => a.getAttribute("href"))),
-      [0, 3, 5, 9, 12].map(s => locale + slug + "?t=" + s));
-    assert.equal(await page.locator(".cut-row a[download]").count(), 15);
+      nodes.map(n => JSON.parse(n.textContent)));
+    assert.ok(!ld.some(n => n["@type"] === "VideoObject"));
+    const collection = ld.find(n => n["@type"] === "CollectionPage");
+    assert.equal(collection.inLanguage, await page.locator("html").getAttribute("lang"));
+    assert.equal(new URL(collection.url).pathname, locale + slug);
+    assert.equal(collection.hasPart.length, 4);
+    const rows = page.locator(".watch-list li");
+    assert.equal(await rows.count(), 8);
+    for (const [index, start] of [173, 184, 228, 290, 105, 118, 265, 100].entries()) {
+      const row = rows.nth(index);
+      const href = new URL(await row.locator('a[href*="youtube.com"]').getAttribute("href"));
+      assert.equal(href.searchParams.get("t"), start + "s");
+      assert.ok(collection.hasPart.some(part => new URL(part.url).searchParams.get("v") === href.searchParams.get("v")));
+      assert.ok((await row.locator('a[href*="/guides/"]').getAttribute("href")).startsWith(locale + "/guides/foyege-ai-film/#"));
+      await row.locator("button").click();
+      const active = new URL(await frame.getAttribute("src"));
+      assert.equal(active.origin, "https://www.youtube-nocookie.com");
+      assert.equal(active.pathname, "/embed/" + href.searchParams.get("v"));
+      assert.equal(active.searchParams.get("start"), String(start));
+      assert.equal(active.searchParams.get("autoplay"), "1");
+      assert.equal(await row.locator("button").getAttribute("aria-pressed"), "true");
+      assert.equal(new URL(page.url()).hash, "#" + await row.getAttribute("id"));
+    }
+    await page.goto(origin + locale + slug + "#turn");
+    await page.waitForFunction(() => document.querySelector(".watch-view iframe").src.includes("start=290"));
+    assert.equal(await page.locator(".watch-list li.selected").getAttribute("id"), "turn");
+    assert.equal(await page.locator(".watch-list [download], main video").count(), 0);
   }
-  await page.goto(origin + slug + "?t=999");
-  assert.equal(await page.locator(film).evaluate(v => v.currentTime), 0);
-  await page.goto(origin + slug + "?t=9");
-  await page.waitForFunction(() => {
-    const v = document.querySelector("#film video");
-    return Math.abs(v.currentTime - 9) < .05 && v.readyState >= 2;
-  });
-  await page.locator('#cuts a[data-seek="5"]').click();
-  await page.waitForFunction(() => {
-    const v = document.querySelector("#film video");
-    return v.currentTime >= 5 && v.currentTime < 7 && !v.paused;
-  });
-  assert.equal(new URL(page.url()).search, "?t=5");
-
-  await page.locator("#shot-3 summary").click();
-  await page.locator("#shot-3 [data-copy-shot]").click();
-  const actual = await fs.readFile(path.join(dist, "static/rehearsal-3.txt"), "utf8");
-  assert.equal(await page.evaluate(() => window.copiedText), actual.split("\nVIDEO\n")[1].split("\n\n")[1].trim());
-  const pending = page.waitForEvent("download");
-  await page.locator("[data-cut-sheet]").click();
-  const file = await pending;
-  assert.ok(file.suggestedFilename().endsWith(".csv"));
-  const csv = (await fs.readFile(await file.path(), "utf8")).trim().split(/\r?\n/);
-  assert.equal(csv.length, 6);
-  assert.ok(csv[5].endsWith(",12,15,rehearsal-5.mp4,1.5,5.5,24"));
-  await page.locator('#compare [data-at="1.5"]').click();
-  await page.waitForFunction(() => [...document.querySelectorAll("#compare video")].every(v =>
-    Math.abs(v.currentTime - 1.5) < .05 && v.paused));
   assert.deepEqual(errors, []);
 });

@@ -1,34 +1,22 @@
 <!--
 title: Flow 的 Veo 3.1 Lite 图生视频提示词
-seo_title: Veo 3.1 Lite 图生视频提示词与时长设置
-description: 在 Google Flow 用首尾帧控制视线，用角色参考换场景。拍 6 秒留出停顿，再剪成 5 秒镜头。
+seo_title: Veo 3.1 Lite 图生视频怎么选 Frames 和 Ingredients
+description: 查 Google Flow 首尾帧和素材参考的时长，学会把 6 秒剪成 5 秒。用官方雾街示例看三张参考图怎样组合。
 crumb: Flow 的 Veo 3.1 Lite 图生视频提示词
 kind: 教程
 route: video
-updated: 2026-12-20
-goal: Frames 可选 4、6、8 秒。成片要 5 秒，生成 6 秒，动作在第 3 秒完成。
+updated: 2026-12-21
+goal: 在 Flow 里用 Veo 3.1 Lite，Frames 可选 4、6、8 秒，Ingredients 只有 8 秒。先想清楚图片要决定开场，还是只提供造型。
 -->
-<h2 id="prompt">6 秒固定近景提示词</h2>
-<pre data-render>连续的固定近景。第一秒她低头看手机。眼睛先转向画面左侧带雨滴的窗，下巴再抬起一点。到第三秒时视线已经停在窗外，之后保持这个姿势到片尾。房间里只有安静的雨声。嘴唇闭合，呼吸很轻。</pre>
-<h2 id="start">Frames · 6 秒，720p</h2>
-<p>电脑打开 Flow 项目，在普通提示框关闭 Agent。点模型名称 → Video → Frames，把<a href="/static/drummer-night.png" download>低头图</a>拖到 Add start frame，Add end frame 留空。</p>
-<p>选 Veo 3.1 Lite、16:9、720p、6 秒、1 条。粘贴上文，核对型号和扣点后点 Generate。若界面提示切换到 Omni Flash，先返回核对素材模式。</p>
-<p><strong>要点</strong>　把动作完成时间写进提示词。尾帧只限定第 6 秒的姿势，剪到第 5 秒时人物可能还在抬头。</p>
-<p><a href="#shoot">正片第三镜用另一张首帧，视线朝右。</a></p>
-<!-- frame-kit -->
-<p>人物一直看镜头时，把抬眼图拖到 Add end frame，动作稿改为下面这段。</p>
-<pre data-render>固定机位。视线从手机移向左窗，头跟着轻抬，动作在前半段完成。后半段安静停住，雨声延续。</pre>
-<h2 id="trim">剪成 5 秒</h2>
-<p>移到片段上，选 More → Add to Scene，在 Scenebuilder 拖片尾手柄。也可从 More → Download 下载，在剪辑软件里切掉最后 1 秒。若人物到第 6 秒才看向窗外，保留片尾，剪掉开头 1 秒。</p>
-<h2 id="ingredients">换场景时用 Ingredients</h2>
-<p>要沿用人物、改成舞台背景，可用 Ingredients 的角色参考。可选型号与 Frames 可能不同。要继续用 Veo 3.1 Lite，可以先画舞台首帧，再回 Frames 生成。</p>
-<p class="workshop-source">依据 Google Flow 帮助中心的创建视频、模型功能表和场景剪辑说明。这里讲的是 Flow 网页入口。本站未在 Veo 渲染本镜。</p>
-<h2 id="shoot">正片示例 · 看向右侧搭档，收住笑</h2>
-<div class="take-choice">
-<a href="/static/drummer-night.png" download><img loading="lazy" src="/static/drummer-night.png" alt="" width="1672" height="941"><span>试光 · 看左窗</span></a>
-<a href="/static/rehearsal-3.png" download><img loading="lazy" src="/static/rehearsal-3.png" alt="" width="1672" height="941"><span>正片 · 下载朝右的首帧</span></a>
-</div>
-<p>用 Flow 的 Veo 3.1 Lite。选 Frames，正片图只放开头，选 6 秒。把动作安排在前 4 秒。</p>
-<pre data-render>一条固定近景。头两秒，读消息的她刚刚笑出来。第三秒眼睛先抬向画外右侧，接着头跟上。第四秒抿回笑，余下两秒安静看向右侧。只听见雨点打在玻璃上，全程无人说话。</pre>
-<p>取前 4 秒，放在成片第 5 到 9 秒。笑意消失得晚，就把取片区间向后移。</p>
-<p><a href="/static/rehearsal-3.mp4" download>下载 Grok 第三镜原片</a> · <a href="/guides/foyege-ai-film/#first-take">第三镜机位与素材绑定</a> · <a href="/guides/foyege-ai-film/#rushes">五镜素材和剪辑表</a></p>
+<h2 id="prompt">Frames · 两张图之间怎样过渡</h2>
+<pre data-render>从起始画面开始，【主体】先【动作】，接着【过渡动作】，到达结束画面中的【位置和姿势】。镜头【移动或固定的要求】。</pre>
+<h2 id="start">用首帧或首尾帧生成</h2>
+<p>在 Flow 电脑版项目的普通提示框点模型名，选 Video → Frames。把开场图拖到 Add start frame，有结尾图就拖到 Add end frame。只有首图时，把模板中的结束画面改成要达到的姿势。</p>
+<p>确认型号为 Veo 3.1 Lite。单首帧、首尾帧都能选 4、6、8 秒，标准输出 720p。</p>
+<h2 id="trim">需要 5 秒，怎样保留尾帧</h2>
+<p>先生成 6 秒。把鼠标移到片段上，选 More → Add to Scene。在 Scenebuilder 拖动两端的把手裁剪。结尾构图要接下一镜，就保留最后一帧，从开头找可剪掉的一秒。</p>
+<h2 id="ingredients">同一镜里组合几张图</h2>
+<p>选 Video → Ingredients，把图片拖进提示框，写清每张图提供什么。Veo 3.1 Lite 的这一模式仅支持 8 秒。若看不到 6 秒选项，先检查当前模式。</p>
+<h2 id="shoot">Flow 官方示例 · 人物、熔岩灯和雾街</h2>
+<p>在《Create videos in Google Flow》的视觉参考示例中，三份素材分别是女子、熔岩灯、有雾的街道。文字指定熔岩灯构成女子的躯干，女子沿着雾街行走。</p>
+<p>这个写法交代了灯和人的关系。只列三个名词，灯也可能成为独立的摆件。帮助页用它解释 Ingredients，没有注明具体生成型号。</p>

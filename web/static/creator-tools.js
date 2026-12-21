@@ -55,12 +55,15 @@
 
   function valid() {
     let ok = true;
+    let error = false;
     for (const input of all('input[type="number"]:enabled')) {
       const bad = !input.validity.valid || !Number.isFinite(input.valueAsNumber);
-      input.setAttribute("aria-invalid", String(bad));
+      const invalid = bad && (!input.validity.valueMissing || input.validity.badInput);
+      input.setAttribute("aria-invalid", String(invalid));
+      if (invalid) error = true;
       if (bad) ok = false;
     }
-    find(".ct-error").hidden = ok;
+    find(".ct-error").hidden = !error;
     if (!ok) all("[data-result]").forEach(node => { node.textContent = "—"; });
     return ok;
   }
@@ -215,7 +218,6 @@
     });
     edited();
   }
-  all("[data-i18n-example]").forEach(el => { el.value = el.dataset.i18nExample; });
   if (list && new URLSearchParams(location.search).get("example") === "episode") {
     const rows = all("[data-seconds]", find("#ct-episode").content);
     const shots = rows.map(data => {
@@ -227,7 +229,7 @@
       return row;
     });
     list.replaceChildren(...shots);
-    find("[data-rehearsal]").hidden = true;
+    find("[data-timing]").hidden = true;
     find("[data-episode]").hidden = false;
   }
   const initial = snapshot();

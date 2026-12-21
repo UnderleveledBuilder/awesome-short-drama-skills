@@ -1,36 +1,26 @@
 <!--
 title: 图生视频模型怎么选，提示词怎么写
 seo_title: 图生视频用哪个模型？七种模型的提示词和参数
-description: 按单图、首尾帧、角色参考或片段续写选模型。查看七种工具的输入方式、时长设置和两条 Grok 样片。
+description: 先分清首帧、尾帧和人物参考，再看弗曳哥的车窗转脸演示，以及万相开箱续写、可灵跟拍等官方案例。
 crumb: 图生视频模型怎么选，提示词怎么写
 kind: 教程
 route: video
-updated: 2026-12-20
-goal: 先用首帧定构图，再写动作顺序、结束时间和固定物。要控制结尾姿势，选支持尾帧的型号。
+updated: 2026-12-21
+goal: 想让视频从手里的照片开始，把它放进首帧。只想沿用图中人物，换到新场景，把照片放进人物参考。
 -->
 <h2 id="choose">按型号查提示词和参数</h2>
 <!-- video-menu -->
-<p>Grok 有两段本站实际生成的对照片。其他六种按公开操作页、参数表或作者演示整理。</p>
-<h2 id="task">按镜头需求选模型</h2>
+<h2 id="task">先看手里有什么</h2>
 <ul>
-<li><strong>一张照片出 5 秒。</strong>用<a href="/guides/runway-image-to-video/#prompt">Runway Gen-4.5</a>或<a href="/guides/kling-image-to-video/#prompt">可灵 VIDEO 3.0</a>，固定单镜头。</li>
-<li><strong>下一镜接窗外，人物必须看向窗户。</strong>用<a href="/guides/seedance-image-to-video/#start">即梦首尾帧</a>或<a href="/guides/hailuo-image-to-video/#h3">海螺 H3</a>。用 Veo 3.1 Lite 时，<a href="/guides/veo-image-to-video/#trim">拍 6 秒再剪</a>。</li>
-<li><strong>人物、背景来自两张图。</strong>用<a href="/guides/seedance-image-to-video/#reference">即梦全能参考</a>分别绑定，或在<a href="/guides/kling-image-to-video/#element">可灵 Omni 绑定角色</a>。</li>
-<li><strong>已有可用的前 2 秒。</strong>用<a href="/guides/wan-image-to-video/#continue">万相片段续写</a>保留开头，重做后段。</li>
+<li><strong>只有一张开场图。</strong>看<a href="/guides/runway-image-to-video/#shoot">静止的车怎样配合移动的镜头</a>，或<a href="/guides/grok-image-to-video/#shoot">用单张银河图做延时</a>。</li>
+<li><strong>开头和结尾各有一张图。</strong>用<a href="/guides/seedance-image-to-video/#start">即梦首尾帧</a>或<a href="/guides/hailuo-image-to-video/#h3">海螺里的 MiniMax H3</a>，写出两张图之间的变化。</li>
+<li><strong>人物和场景分开拍的。</strong>看<a href="/guides/veo-image-to-video/#ingredients">Flow 的多图参考</a>。已经有首帧，另想补人物资料，看<a href="/guides/kling-image-to-video/#element">可灵的角色绑定</a>。</li>
+<li><strong>已经拍好开头。</strong>看<a href="/guides/wan-image-to-video/#continue">万相怎样保留前两秒再续拍</a>。</li>
 </ul>
-<h2 id="inputs">首帧、尾帧和定妆照放哪</h2>
-<p>低头图放首帧，抬眼图放尾帧。只有一个图生视频框时，只传低头图。换机位时用<a href="/static/drummer-portrait.png" download>定妆照</a>做人物参考，画出新角度再当首帧。</p>
-<!-- frame-kit -->
-<p>从首图改尾图，只改眼神和下巴，手机和窗框留在原位。<a href="/static/drummer-up.txt" download>下载改尾帧的英文原文</a></p>
-<h2 id="samples">例子 · 低头看手机，抬眼看向左窗</h2>
-<pre data-render>固定近景。第 1 秒低头看手机，第 2 秒视线移向画面左侧的窗户，下巴轻轻跟上。第 3 秒看定窗外，保持到结尾。肩膀和窗框留在原位。</pre>
-<p>上面是中文写法。下面两条 Grok 样片使用<a href="/guides/grok-image-to-video/#prompt">同一段英文原文</a>。<a href="/guides/foyege-ai-film/#quality-check">排查中途变脸</a></p>
-<!-- two-takes -->
-<h2 id="shoot">正片示例 · 看向右侧搭档，收住笑</h2>
-<div class="take-choice">
-<a href="/static/drummer-night.png" download><img loading="lazy" src="/static/drummer-night.png" alt="" width="1672" height="941"><span>试光 · 看左窗</span></a>
-<a href="/static/rehearsal-3.png" download><img loading="lazy" src="/static/rehearsal-3.png" alt="" width="1672" height="941"><span>正片 · 下载朝右的首帧</span></a>
-</div>
-<p>把右图放进首帧框，选<a href="#choose">对应型号</a>的正片提示词。第 2 秒笑，第 3 秒看向右边，第 4 秒抿回笑。</p>
-<p>取前 4 秒，放在成片第 5 到 9 秒。笑意消失得晚，就把取片区间向后移。</p>
-<p><a href="/static/rehearsal-3.mp4" download>下载 Grok 第三镜原片</a> · <a href="/guides/foyege-ai-film/#first-take">第三镜机位与素材绑定</a> · <a href="/guides/foyege-ai-film/#rushes">五镜素材和剪辑表</a></p>
+<h2 id="inputs">同一张照片放在哪个位置</h2>
+<p>放首帧，照片决定开场怎么构图。放尾帧，照片给出结束时的画面。放参考区，写明要借用谁的长相、哪件物品或哪处场景，开头构图可以改变。</p>
+<h2 id="samples">弗曳哥的车窗镜头用了哪种参考</h2>
+<p>看<a href="https://www.youtube.com/watch?v=NZog-5vbTTA&amp;t=228s">弗曳哥的写实皮肤课，03:48</a>，先认出同一角色的不同角度。跳到<a href="https://www.youtube.com/watch?v=NZog-5vbTTA&amp;t=290s">04:50</a>，作者选了全能参考。继续看到 05:08，观察转脸时亮部怎样移动。<a href="/watch/foyege/#skin">看这节课的分段说明</a></p>
+<h2 id="shoot">从人物动作写到镜头动作</h2>
+<p><a href="/guides/kling-image-to-video/#shoot">可灵的办公室跟拍示例</a>让相机在人物停步时一起停下。把两件事写进同一句，回看片段时就能逐次检查。用自己的动作替换括号。</p>
+<pre data-render>【人物】开始【动作】时，镜头【怎样移动】。等到【看得见的动作节点】，镜头【停在哪里或转向哪里】。</pre>

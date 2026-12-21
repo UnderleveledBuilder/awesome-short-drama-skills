@@ -1,35 +1,22 @@
 <!--
 title: 可灵 VIDEO 3.0 和 Omni 图生视频提示词
-seo_title: 可灵 3.0 和 Omni 图生视频提示词
-description: 看普通版与 Omni 分别在哪绑定角色、添加尾帧和关闭多镜头。附 5 秒固定近景提示词与参考图。
+seo_title: 可灵 3.0 和 Omni 图生视频怎么跟拍、绑定角色
+description: 从官方办公室长镜头拆出人物走停和镜头跟停的写法。查普通版单镜头设置、角色绑定和 Omni 首尾帧。
 crumb: 可灵 VIDEO 3.0 和 Omni 图生视频提示词
 kind: 教程
 route: video
-updated: 2026-12-20
-goal: 单镜头关 Multi-Shot。要跨镜头保持同一张脸，在 Omni 绑定角色。
+updated: 2026-12-21
+goal: 想一路跟着同一个人，先关掉 Multi-Shot，再把镜头何时停、何时继续跟写进动作。
 -->
-<h2 id="prompt">5 秒单镜头提示词</h2>
-<pre data-render>一条固定的连续近景。第一秒，鼓手低头看手机。随后她抬眼望向画面左边的窗，下巴跟着抬高一点。最后两秒，她静静地看着那扇窗。手机始终留在左下角，肩膀不动，焦点留在她的眼睛上。</pre>
-<h2 id="start">VIDEO 3.0 · 5 秒，720p</h2>
-<p>可灵国际版 → Generate → Video Generation → VIDEO 3.0。左侧放<a href="/static/drummer-night.png" download>低头首帧</a>，右侧 Add an end frame 留空。</p>
-<p>关闭 Multi-Shot 和 Native Audio。选 720p、5 秒、1 条，画幅可选时用 16:9。粘贴上文，核对用点再点 Generate。雨声在剪辑时加。</p>
-<p><strong>要点</strong>　只写当前镜头内看得见的东西。写“她望向左窗”，别接着描写窗外街景，否则可能提前切镜。只有脖子在转时，改成“瞳孔先从左下移到左窗框中段”。</p>
-<p><a href="#shoot">正片第三镜用另一张首帧，视线朝右。</a></p>
-<!-- frame-kit -->
-<h2 id="omni">Omni · 指定首尾姿势</h2>
-<p>切到 VIDEO 3.0 Omni。低头图指定为 Start Frame，抬眼图指定为 End Frame。仍选 5 秒、720p、单镜头、原生音频关。普通版可用 Add an end frame 加尾图。</p>
-<pre data-render>镜头固定。开头停一拍，视线先移动，下巴再轻轻抬起，移动到结束姿势后停住。发丝自然跟随。双唇闭合，窗框、肩线和手机位置固定。</pre>
-<h2 id="element">换场景后保持同一张脸</h2>
-<p>在 Omni 输入框点 Create Element，上传<a href="/static/drummer-portrait.png" download>单人正面照</a>和同一人的侧脸照。换镜头时，输入 @ 选中这个角色。</p>
-<p>用普通版 VIDEO 3.0 时，点 Bind elements to enhance consistency 绑定首帧里的人物。用首帧定构图，用角色参考保留长相。跟随已有动作视频时再用 Motion Control。</p>
-<p>开头构图就错，检查照片是否放进 Start Frame。转脸后才变样，缩小转头幅度，或补一张同侧人像。</p>
-<p class="workshop-source">依据快手 VIDEO 3.0 发布界面、可灵国际版 VIDEO 3.0 与 Omni 使用指南及单图动画教程。本站未在可灵渲染本镜。</p>
-<h2 id="shoot">正片示例 · 看向右侧搭档，收住笑</h2>
-<div class="take-choice">
-<a href="/static/drummer-night.png" download><img loading="lazy" src="/static/drummer-night.png" alt="" width="1672" height="941"><span>试光 · 看左窗</span></a>
-<a href="/static/rehearsal-3.png" download><img loading="lazy" src="/static/rehearsal-3.png" alt="" width="1672" height="941"><span>正片 · 下载朝右的首帧</span></a>
-</div>
-<p>用 VIDEO 3.0 单镜头的起始图。关闭 Multi-Shot 和 Native Audio，720p、5 秒。Omni 同样指定 Start Frame。</p>
-<pre data-render>固定机位，只有画中人。低头读信 1 秒，嘴角轻轻扬起。第 2 秒结束时眼神向画外右方移动，头跟着轻转。第 4 秒前压下笑意，最后 1 秒看着右侧的同伴。全程保持原图的光线和画幅。</pre>
-<p>取前 4 秒，放在成片第 5 到 9 秒。笑意消失得晚，就把取片区间向后移。</p>
-<p><a href="/static/rehearsal-3.mp4" download>下载 Grok 第三镜原片</a> · <a href="/guides/foyege-ai-film/#first-take">第三镜机位与素材绑定</a> · <a href="/guides/foyege-ai-film/#rushes">五镜素材和剪辑表</a></p>
+<h2 id="prompt">按官方办公室示例拆出的跟拍模板</h2>
+<pre data-render>一镜到底，中景跟拍【人物】。人物从【起点】走向【地点】，镜头同步跟随。人物停下【动作】，镜头同时停住。等到【重新出发的动作】，镜头继续跟随。</pre>
+<h2 id="start">VIDEO 3.0 · 单镜头</h2>
+<p>上传开场图，关闭 Multi-Shot。单镜头也能移动相机。官方计费示例里有一个组合，时长 5 秒，清晰度 720p，关闭 Native Audio。拍长动作时另选合适的时长。</p>
+<h2 id="omni">VIDEO 3.0 Omni · 指定起止画面</h2>
+<p>把开场图放进 Start Frame。结尾也有明确构图，再放一张 End Frame。剪成多个镜头时，可用 Custom Multi-Shot 分别写每段的景别、动作和时长。</p>
+<h2 id="element">角色参考放在哪里</h2>
+<p>普通版 VIDEO 3.0 上传首图后，用 Bind Subject to Enhance Consistency 绑定人物。建角色时可以用同一人物的 2 至 4 张照片。Omni 里可把重复出场的人物或物件设为 Element。</p>
+<p>检查时选一次转身或遮挡，对照前后两帧，看看发型、衣服细节和脸型是否接得上。</p>
+<h2 id="shoot">可灵官方示例 · 从电梯跟到办公桌</h2>
+<p>VIDEO 3.0 指南的办公室长镜头要求相机用中景跟着女职员走。她停下挂包和外套，镜头停住。她继续往前走，镜头跟上。她停下签文件，镜头再停一次。</p>
+<p>回看这段指令，找出每一次停步的原因。给镜头一个看得见的停点，比只写“平稳跟拍”更容易检查。文档没有列出这段跟拍的时长。</p>

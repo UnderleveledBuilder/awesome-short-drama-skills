@@ -1,33 +1,26 @@
 <!--
 title: 海螺 2.3 和 MiniMax H3 图生视频提示词
-seo_title: 海螺 2.3 和 MiniMax H3 图生视频提示词
-description: 海螺 2.3 用单图拍 6 秒，H3 用首尾帧拍 5 秒。附固定机位指令、首尾帧和动作不稳时的调整方法。
+seo_title: 海螺图生视频怎么写运镜，哪个型号能放尾帧
+description: 海螺 2.3 用单张首帧，MiniMax H3 可加尾帧。看官方用同一张街角咖啡馆照片演示推进、环绕、升高和拉远。
 crumb: 海螺 2.3 和 MiniMax H3 图生视频提示词
 kind: 教程
 route: video
-updated: 2026-12-20
-goal: 海螺 2.3 和 2.3-Fast 只接首帧。需要尾帧和原生声音，选 MiniMax H3。
+updated: 2026-12-21
+goal: 海螺 2.3 的菜单虽然叫 Start/End Frame，图生视频只接收首帧。手里有指定的结尾图，可用 MiniMax H3。
 -->
-<h2 id="prompt">海螺 2.3 固定机位提示词</h2>
-<pre data-render>[Static shot] 相机静止。第一秒她低头看左下角的手机。第 1 至 3 秒，视线从手机慢慢移到画面左侧窗户，下巴轻轻抬起。第 3 至 6 秒保持这个眼神。双唇闭合，肩膀不动。窗框留在原地，焦点在近侧眼睛。</pre>
-<h2 id="start">海螺 2.3 · 6 秒，768p</h2>
-<p>海螺国际版 → Image to Video → Start/End Frame → Hailuo 2.3 或 2.3-Fast。把<a href="/static/drummer-night.png" download>低头图</a>放在起始帧，抬眼图仅作对照。</p>
-<p>选 768p、6 秒。粘贴上文，保留开头的英文方括号和运镜指令，核对费用后点 Create。</p>
-<p><strong>要点</strong>　固定镜头里不要再写推镜或摇镜。只留 5 秒时，抬眼完成就剪去末秒。动作太慢，改成“第一秒结束立刻抬眼，第三秒前看定窗外”。</p>
-<p><a href="#shoot">正片第三镜用另一张首帧，视线朝右。</a></p>
-<!-- frame-kit -->
-<h2 id="h3">MiniMax H3 · 首尾帧和原生声音</h2>
-<p>Create → MiniMax H3 → 首尾帧。低头图放开头，抬眼图放结尾。两张都放进 Omni Reference 的 Refs，无法限定起止姿势。</p>
-<p>选 5 秒、16:9。有 768p 可先预览，只显示 2K 时确认扣点。官方操作页和常见问题对低分辨率的开放时间说法不同。</p>
-<pre data-render>固定近景。第一秒低头看手机，接着眼神移向窗外，头轻轻跟上，停在结束画面。全程嘴唇轻合。只能听见细雨落在玻璃上的轻响，室内安静。</pre>
-<p>H3 输出原生立体声。雨声音色不合适就静音换轨。嘴也在动时，把“全程嘴唇轻合”移到提示词开头。</p>
-<p class="workshop-source">依据海螺官方 2.3 操作页与常见问题、运镜指令手册、MiniMax H3 创建说明。本站未在海螺渲染本镜。</p>
-<h2 id="shoot">正片示例 · 看向右侧搭档，收住笑</h2>
-<div class="take-choice">
-<a href="/static/drummer-night.png" download><img loading="lazy" src="/static/drummer-night.png" alt="" width="1672" height="941"><span>试光 · 看左窗</span></a>
-<a href="/static/rehearsal-3.png" download><img loading="lazy" src="/static/rehearsal-3.png" alt="" width="1672" height="941"><span>正片 · 下载朝右的首帧</span></a>
-</div>
-<p>用海螺 2.3，只放起始图。选 768p、6 秒。保留下面的英文运镜指令，后两秒供剪辑。</p>
-<pre data-render>[Static shot] 固定近景，一镜到底。第 1 秒她低头读消息。第 2 秒她忍不住微笑，嘴唇仍然闭着。第 3 秒眼睛先转向画面右边的搭档，头微微跟上。到第 4 秒她收住笑，嘴唇轻抿。余下时间保持向右的视线，只有自然呼吸。</pre>
-<p>取前 4 秒，放在成片第 5 到 9 秒。笑意消失得晚，就把取片区间向后移。</p>
-<p><a href="/static/rehearsal-3.mp4" download>下载 Grok 第三镜原片</a> · <a href="/guides/foyege-ai-film/#first-take">第三镜机位与素材绑定</a> · <a href="/guides/foyege-ai-film/#rushes">五镜素材和剪辑表</a></p>
+<h2 id="prompt">海螺 2.3 固定机位模板</h2>
+<pre data-render>[Static shot] 【主体】从【初始状态】开始【动作】，到【结束状态】停住。【环境中可见的变化】。</pre>
+<p>保留开头的英文运镜指令。把中文括号替换成画面里的动作，环境没有变化就删去最后一项。</p>
+<h2 id="start">海螺 2.3 · 单图起拍</h2>
+<p>在 Image to Video 里选 Start/End Frame，再选 Hailuo 2.3 或 2.3-Fast。放入首图，按需要选时长和清晰度。官方列出的组合包括 768p、6 秒。</p>
+<h2 id="h3">MiniMax H3 · 同时指定起点和终点</h2>
+<p>切换到 MiniMax H3，选首尾帧模式，把两张图依次放在起点和终点。用文字交代中间动作。H3 支持 5 至 15 秒和原生立体声。要借用多个素材里的角色、声音或运镜，另选 Omni Reference。</p>
+<h2 id="shoot">海螺官方运镜课 · 同一间咖啡馆拍四次</h2>
+<p>手册第 3 节用同一张街角照片、同一型号和设置，只改运镜提示。读这四段时，盯住咖啡馆外的红自行车。</p>
+<ul>
+<li><strong>推进。</strong>相机靠近店窗，自行车在画面里掠过的速度比远处建筑快。</li>
+<li><strong>环绕。</strong>自行车保持在中间，背景绕着它换位置。</li>
+<li><strong>升高。</strong>从街面往上升，灯串和屋顶进入画面。</li>
+<li><strong>拉远。</strong>从店窗往后退，街道和两旁建筑露得更多。</li>
+</ul>
+<p>推进让人靠近店窗，环绕让人看清车和街道的位置关系。这组对照演示运镜，手册没有标明四段所用的具体型号。</p>

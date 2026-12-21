@@ -33,19 +33,6 @@ async function open(t) {
   return page;
 }
 
-async function verifyStill(img, width) {
-  const decoded = await img.evaluate(async el => {
-    await el.decode();
-    const original = new Image();
-    original.src = el.src;
-    await original.decode();
-    return {src: el.src, selected: el.currentSrc, originalWidth: original.naturalWidth, rendered: el.naturalWidth};
-  });
-  assert.equal(decoded.originalWidth, 1672);
-  assert.equal(decoded.selected, decoded.src.replace("/static/", "/static/previews/").replace(".png", "-" + width + ".webp"));
-  assert.ok(decoded.rendered > 0);
-}
-
 test("each locale finds the storyboard route, excerpt and model-specific tools", async (t) => {
   const p = await open(t);
   for (const [lang, word] of locales) {
@@ -62,9 +49,9 @@ test("each locale finds the storyboard route, excerpt and model-specific tools",
     assert.equal(await p.locator("[data-guide]:visible").count(), slugs.length);
     await search.fill("this-cannot-match-any-lesson");
     assert.equal(await p.locator(".learn-empty a:visible").count(), 2);
-    const excerpt = p.locator('.learn-resources [href*="sample/storyboard"]');
-    assert.equal(new URL(await excerpt.getAttribute("href")).searchParams.get("lang"), lang);
-    if (lang === "en") assert.match(await excerpt.innerText(), /excerpt/i);
+    const excerpt = p.locator('.learn-resources [href$="/templates/vertical-drama-script/#storyboard"]');
+    assert.equal(await excerpt.evaluate(a => a.href), prefix(lang) + "/templates/vertical-drama-script/#storyboard");
+    assert.equal(await p.locator('a[href*="sample/storyboard"]').count(), 0);
     await p.goto(prefix(lang) + "/model/kling/");
     assert.doesNotMatch(await p.locator(".door").innerHTML(), /seedance/i);
     await p.locator(".door .primary").click();
@@ -173,13 +160,14 @@ test("the production tree links directly to a useful step in each language", asy
     assert.equal(await p.locator(".film-step:visible").count(), 1);
     assert.ok(await p.locator("#texture").isVisible());
     assert.equal(await p.locator(".film-tree details").count(), 9);
-    assert.equal(await p.locator("pre[data-render]").count(), 2);
+    assert.equal(await p.locator("pre[data-render]").count(), 3);
     assert.equal(await p.locator(".learn-excerpt:has(pre[data-render]) .learn-edit").count(), 0);
     await p.locator(".learn-toc > details > summary").click();
     await p.locator('.film-tree [data-step-id="generate"] > summary').click();
     await p.locator('.film-tree a[href="#first-take"]').click();
     await p.locator("#first-take:visible").waitFor();
-    assert.equal(await p.locator('[data-copy*=" "]').count(), 5);
+    assert.equal(await p.locator('.film-step:visible a[href*="BV1NnhP6PEaR/?t=289"]').count(), 1);
+    assert.equal(await p.locator('.film-step:visible pre[data-render]').count(), 1);
     await p.goBack();
     await p.locator("#skin:visible").waitFor();
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), lang);
@@ -192,16 +180,15 @@ test("guided mode keeps a continuous route, with optional close reading at the e
   const course = home + "/guides/foyege-ai-film/";
   await p.goto(course);
   await p.locator('.film-step:visible #texture').waitFor();
-  await verifyStill(p.locator(".finish-frame img"), 960);
-  await p.locator(".frame-before input").check();
-  assert.ok(await p.locator(".window-light").isVisible());
-  assert.ok(!await p.locator(".flat-light").isVisible());
+  assert.equal(await p.locator(".source-line a").count(), 2);
+  assert.equal(await p.locator(".film-step:visible tbody tr").count(), 5);
+  assert.ok(await p.locator('a[href*="NZog-5vbTTA"][href*="t=290s"]').isVisible());
   await p.locator('.learn-heading a[href="#story"]').click();
   for (const key of ["story", "practice", "blocking", "texture", "assets", "generate", "editing", "delivery", "analysis"]) {
     const step = p.locator('.film-step[data-chapter="' + key + '"]:visible');
     await step.waitFor();
     assert.equal(await p.locator(".film-step:visible").count(), 1);
-    if (key === "practice") assert.ok(await p.locator("#example").isVisible());
+    if (key === "practice") assert.ok(await step.locator(".learn-excerpt pre").isVisible());
     if (key === "blocking") assert.ok(await p.locator("#shot-lab").isVisible());
     if (key === "delivery") assert.ok(await p.locator("#export").isVisible());
     if (key !== "analysis") await step.locator(".step-pager a").last().click();
@@ -260,10 +247,9 @@ test("localized casting and model branches open the requested prompt or settings
     const search = p.locator(".pt-search input");
     await search.fill("casting");
     await p.locator('.pt-work a[href$="/character-design/#audition"]').click();
-    await p.locator(".audition summary").nth(1).click();
-    assert.ok(await p.locator(".audition details[open] p").isVisible(), lang);
-    assert.equal(await p.locator(".audition details").count(), 3);
-    await verifyStill(p.locator(".casting-board img"), 480);
+    assert.equal(await p.locator("pre[data-render]").count(), 3);
+    assert.ok(await p.locator('a[href*="BV1bKnw6zEsV/?t=118"]').isVisible(), lang);
+    assert.equal(await p.locator('.guide-sources cite a').count(), 4);
     assert.equal(new URL(p.url()).pathname, new URL(base + "character-design/").pathname);
     await p.goto(base);
     for (const name of names) {
@@ -276,63 +262,24 @@ test("localized casting and model branches open the requested prompt or settings
     await p.goto(base + "image-to-video/#choose");
     assert.equal(await p.locator(".workshop-models a").count(), names.length);
     await p.locator('.workshop-models a[href*="hailuo-"]').click();
-    await p.locator(".frame-kit").waitFor();
+    await p.locator("#shoot").waitFor();
     assert.match(await p.locator("pre[data-render]").first().textContent(), /\[Static shot\]/);
-    assert.equal(await p.locator(".frame-kit [download]").count(), 2);
+    assert.ok(await p.locator(".guide-sources cite").count() >= 2);
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
 });
 
-test("two genuine motion samples play, stop on matching timestamps and pause on navigation", async (t) => {
-  const p = await open(t);
-  await p.goto(home + "/guides/foyege-ai-film/#motion");
-  await p.locator(".take-actions [data-both]").click();
-  await p.waitForFunction(() => [...document.querySelectorAll(".take-lab video")].every(
-    v => !v.paused && v.currentTime > 0), null, {timeout:5000});
-  for (const time of [1.5, 3, 5]) {
-    await p.locator('.take-actions [data-at="' + time + '"]').click();
-    await p.waitForFunction(target => [...document.querySelectorAll(".take-lab video")].every(
-      v => v.paused && !v.seeking && Math.abs(v.currentTime - target) < 0.06), time, {timeout:5000});
-  }
-  const dimensions = await p.locator(".take-lab video").evaluateAll(
-    list => list.map(v => [v.videoWidth, v.videoHeight, Math.round(v.duration)]));
-  assert.deepEqual(dimensions, [[1264,720,6], [1280,720,5]]);
-  await p.locator(".take-actions [data-both]").click();
-  await p.waitForFunction(() => [...document.querySelectorAll(".take-lab video")].every(
-    v => !v.paused), null, {timeout:5000});
-  await p.locator('.learn-heading a[href="#casting"]').click();
-  await p.locator("#casting:visible").waitFor();
-  assert.ok(await p.locator(".take-lab video").evaluateAll(vs => vs.every(v => v.paused)));
-  assert.equal(await p.locator(".film-step:visible").count(), 1);
-});
-
-test("each locale connects the correct reaction frame to the cut and source footage", async (t) => {
+test("all localized model pages provide sourced cases instead of in-house footage", async (t) => {
   const p = await open(t);
   for (const [lang] of locales) {
-    const base = prefix(lang) + "/guides/";
-    await p.goto(base + "seedance-image-to-video/#start");
-    await p.locator('.learn-heading a[href="#shoot"]').click();
-    await p.locator('#shoot:visible').waitFor();
-    const frame = p.locator(".take-choice a").last();
-    assert.match(await frame.getAttribute("href"), /rehearsal-3\.png/);
-    await p.locator('.prose a[href$="/foyege-ai-film/#rushes"]').last().click();
-    await p.locator("#rushes:visible").waitFor();
-    assert.equal(await p.locator(".rushes article").count(), 5);
-    assert.equal(await p.locator(".rushes [download]").count(), 15);
-    await p.locator('.learn-heading a[href="#film"]').click();
-    const film = p.locator(".rehearsal video");
-    await film.waitFor();
-    await film.evaluate(async v => {v.muted = true; await v.play();});
-    await p.waitForFunction(() => document.querySelector(".rehearsal video").currentTime > 0);
-    assert.equal(await film.evaluate(v => v.duration), 15);
-    if (lang !== "zh") {
-      await p.waitForFunction(() => [...document.querySelector(".rehearsal video").textTracks]
-        .some(t => t.language === document.documentElement.lang && t.mode === "showing" && t.cues?.length === 2));
+    for (const name of ["seedance", "kling", "wan", "hailuo", "veo", "runway", "grok"]) {
+      await p.goto(prefix(lang) + "/guides/" + name + "-image-to-video/#shoot");
+      assert.ok(await p.locator("#shoot").isVisible());
+      assert.ok(await p.locator("#shoot + p").innerText());
+      assert.ok(await p.locator(".guide-sources cite").count());
+      assert.equal(await p.locator(".take-lab, video, [src*=drummer], [href*=rehearsal]").count(), 0);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), lang + name);
     }
-    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await p.locator('.learn-heading a[href="#motion"]').click();
-    await p.locator("#motion:visible").waitFor();
-    assert.ok(await film.evaluate(v => v.paused));
   }
 });
 
@@ -347,7 +294,7 @@ test("phone readers can copy the first answer and open older deep links in every
   for (const [lang] of locales) {
     const base = prefix(lang) + "/guides/";
     for (const [slug, target] of [
-      ["foyege-ai-film", "excerpt-2"], ["character-design", "excerpt-1"],
+      ["foyege-ai-film", "excerpt-4"], ["character-design", "excerpt-1"],
       ...["seedance", "kling", "wan", "hailuo", "veo", "runway", "grok"].map((name) => [name + "-image-to-video", "excerpt-1"]),
       ["write-script-with-ai", "quick-text"],
     ]) {
@@ -408,16 +355,16 @@ test("localized production and skill pages link directly to the matching guide",
     await page.goto(prefix(lang) + "/guides/character-design/");
     const article = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes =>
       nodes.map(n => JSON.parse(n.textContent)).find(obj => obj["@type"] === "Article"));
-    assert.equal(article.image, await page.locator('meta[property="og:image"]').getAttribute("content"));
-    assert.ok(article.image.endsWith("/drummer-cast.png"));
-    assert.ok(await page.locator('main img[src="/static/drummer-cast.png"]').count());
+    assert.ok(article.citation.some(source => source.includes("Foyege")));
+    assert.doesNotMatch(await page.locator('meta[property="og:image"]').getAttribute("content"), /drummer|rehearsal/);
+    assert.equal(await page.locator('main a[href*="www.newrank.cn"]').count(), 2);
     assert.equal(article.dateModified, await page.locator(".learn-heading time").getAttribute("datetime"));
     assert.equal(await page.locator('.learn-reading a[rel="author"]').evaluate(a => a.href),
       prefix(lang) + "/about/");
   }
 });
 
-test("search by a tool heading or common comparison terms and continue the episode", async t => {
+test("search by a tool heading or common comparison terms and review two focus shifts", async t => {
   const p = await open(t);
   for (const [lang] of locales) {
     const base = prefix(lang);
@@ -434,23 +381,22 @@ test("search by a tool heading or common comparison terms and continue the episo
     }
     if (lang === "zh" || lang === "en") {
       await search.fill(lang === "zh" ? "对比" : "comparison");
-      assert.ok(await p.locator('.pt-reference a[href$="/watch/rehearsal/#compare"]').isVisible());
+      assert.ok(await p.locator('.pt-reference a[href$="/watch/foyege/#compare"]').isVisible());
       await search.fill(lang === "zh" ? "计算器" : "calculator");
       assert.ok(await p.locator('.pt-reference a[href$="/tools/production-cost/"]').isVisible());
     }
     await p.goto(base + "/guides/grok-image-to-video/#start");
     const single = await p.locator("#start + p").innerText();
-    assert.match(single, /\bimage_to_video\b/);
-    assert.match(single, /\bimage\b/);
-    assert.doesNotMatch(single, /Pause once at both|Halte bei|다음 두 장면|Pause uma vez em cada trecho/);
-    const pair = await p.locator("#start + p + p").innerText();
-    for (const field of ["reference_to_video", "first_frame", "last_frame"]) {
+    assert.ok(single.includes("grok-imagine-video-1.5") && single.includes("image.url"));
+    assert.equal(await p.locator("#prompt + .learn-excerpt pre").innerText(), "Generate a slow and serene time-lapse");
+    const pair = await p.locator("#compare + p").innerText();
+    for (const field of ["reference_images", "image", "last_frame"]) {
       assert.ok(pair.includes(field) && !pair.includes(field + "and"), lang + " " + field);
     }
     await p.goto(base + "/templates/vertical-drama-script/");
     await p.locator('#storyboard a[href*="shot-duration"]').click();
     assert.equal(p.url(), base + "/tools/shot-duration/?example=episode");
-    assert.equal(await p.locator('input[name="duration"]').count(), 12);
+    assert.deepEqual(await p.locator('input[name="duration"]').evaluateAll(ls => ls.map(x => Number(x.value))), [30, 18]);
   }
 });
 

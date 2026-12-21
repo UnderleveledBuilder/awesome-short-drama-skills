@@ -51,7 +51,8 @@ class LearningTests(unittest.TestCase):
                     if mask & (1 << i):
                         guide[key] = f"<{key}>"
                 snippet = learning.quick_answer(guide)
-                self.assertEqual('data-edit="example"' in snippet, "example" in guide)
+                self.assertNotIn('data-edit="example"', snippet)
+                self.assertEqual('href="#sources"' in snippet, "example" in guide)
                 self.assertEqual('id="example"' in snippet, "example" in guide)
                 self.assertEqual("&lt;example&gt;" in snippet, "example" in guide)
                 self.assertNotIn("&lt;exercise&gt;", snippet)
@@ -75,7 +76,7 @@ class LearningTests(unittest.TestCase):
     def test_sample_is_labeled_as_an_excerpt(self):
         instance = site.Site.__new__(site.Site)
         resources = learning.resources(instance, "zh")
-        self.assertRegex(resources, re.compile('sample/storyboard[^>]+>看分镜节选'))
+        self.assertRegex(resources, re.compile('/templates/vertical-drama-script/#storyboard[^>]+>看分镜节选'))
         self.assertNotIn("完整分镜", resources)
 
 

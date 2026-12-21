@@ -14,7 +14,7 @@
 
 ✍️ **不想自己装，直接写剧本**：[dramawriter](https://write.shortdramaskills.com/?from=gh-drama) 是本清单维护者做的网站。你写一句话，下面「写剧本装哪个」里的 zenstory、山音、jtydhr88 三个 skill 各写一份方案，你盲选，选完才揭晓是谁写的。方案、全剧骨架、人物和分集大纲前 5 集免费，往后按积分付费。它不影响收录和排名。
 
-[一集剧本与分镜模板](https://shortdramaskills.com/templates/vertical-drama-script/) · [15 秒成片和五镜原片](https://shortdramaskills.com/watch/rehearsal/) · [预算、时长和接戏工具](https://shortdramaskills.com/tools/)
+[剧本与分镜模板](https://shortdramaskills.com/templates/vertical-drama-script/) · [弗曳哥本人教学与原片](https://shortdramaskills.com/watch/foyege/) · [预算、时长和接戏工具](https://shortdramaskills.com/tools/)
 
 ## 写剧本装哪个
 

@@ -30,6 +30,13 @@ const REDIRECTS = {
   "/skills/zhaihao118/mic": "/skills/zhaihao118/micro-drama-skills/",
 };
 
+// Preserve existing bookmarks in the reader's language.
+for (const prefix of ["", "/en", "/ja", "/ko", "/de", "/pt-br"]) {
+  for (const suffix of ["", "/", "/index.html"]) {
+    REDIRECTS[prefix + "/watch/rehearsal" + suffix] = prefix + "/watch/foyege/";
+  }
+}
+
 // 和 web/_headers 一致。_headers 不一定作用于经过 Functions 的响应，这里补上。
 const HEADERS = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" };
 

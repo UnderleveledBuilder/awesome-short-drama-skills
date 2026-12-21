@@ -1,7 +1,7 @@
 <!--
 title: 什么是 AI 短剧 Skill？
-seo_title: AI 短剧 Skill 是什么？看一集剧本的交付样例
-description: 对照人物小传、大纲和剧本，弄清短剧 Skill 与普通提示词的区别，以及哪些步骤仍需作者决定。
+seo_title: AI 短剧 Skill 是什么？从作者说明看交付物
+description: 对照 shuohao-skills 作者列出的角色、大纲、剧本和分镜任务，了解短剧技能和普通提示词的区别。
 crumb: 什么是短剧 skill
 updated: 2026-12-20
 -->
@@ -10,7 +10,7 @@ updated: 2026-12-20
 <h2>SKILL.md 里写了什么？</h2>
 <ul>
   <li><strong>开头的 name 和 description</strong>：告诉 agent 这个 skill 叫什么、什么时候该用。agent 平时只读这两行，遇到相关任务才读全文。</li>
-  <li><strong>正文</strong>：分几步做、每一步问你什么、产出什么格式，比如「每集 1 到 2 分钟、第 10 集设付费卡点、结尾必须留钩子」。</li>
+  <li><strong>正文</strong>写步骤和交付要求。eternityspring 的 <a href="/skills/eternityspring/shuohao-skills/">shuohao-skills</a> 把改编大纲、剧本和分镜分开列出。先查你要的那一步会收到什么材料、交回什么文件。</li>
   <li><strong>可选的附件</strong>：模板、参考资料、检查脚本。有的短剧 skill 会用脚本检查分镜时长、角色有没有漏掉参考图。</li>
 </ul>
 <p>这种格式叫 Agent Skills，最早由 Anthropic 提出，现在 Claude Code、Codex、Cursor、OpenCode、Gemini CLI、OpenClaw 都能用，国内的千问办公、豆包电脑版、WorkBuddy、Kimi Code、Qwen Code、CodeBuddy、Trae、Qoder 也支持。同一个 skill 一般不用改就能装进不同的 agent。</p>

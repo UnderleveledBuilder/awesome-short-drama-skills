@@ -8,31 +8,18 @@ updated: 2026-12-20
 write_title: 不装 skill，在网页上试试
 write_note: {{agent}}在线替你跑本站收录的剧本 skill：每轮抽两个 skill 加官方写法各写一份方案，你盲着挑一份往下写。不用装软件，不用登录就能开始。
 -->
-<p class="lead"><strong>skill 是装进 agent 的一个文件夹，核心是一份叫 SKILL.md 的说明书，写明某件事分几步做、交什么格式、守什么标准，还可以附上模板和小程序。agent 平时只看每个 skill 的名字和简介，碰到对口的活才翻开全文。它和提示词的区别是：存成文件、用到才读、能带脚本、能反复用。</strong>下面讲它长什么样、怎么被读、和提示词插件差在哪、谁在用，以及装之前要查的几件事。例子用短剧，但讲的是通用的 skill。</p>
+<p class="lead"><strong>skill 是装进 agent 的一个文件夹，核心是一份叫 SKILL.md 的说明书，写明某件事分几步做、交什么格式、守什么标准，还可以附上模板和小程序。agent 平时只看每个 skill 的名字和简介，碰到对口的活才翻开全文。它和提示词的区别是：存成文件、用到才读、能带脚本、能反复用。</strong>下面讲它长什么样、怎么被读、和提示词插件差在哪、谁在用，以及装之前要查的几件事。目录格式参照 Agent Skills 公开规范。</p>
 
 <h2>先分清 agent 和 skill</h2>
 <p><a href="/glossary/#agent">agent</a>（智能体）可以在你授权的范围内读写文件、执行命令，分步骤完成任务。比如 Claude Code、Codex 和 <a href="/glossary/#openclaw">OpenClaw</a>。</p>
 <p><a href="/glossary/#agent-skill">skill</a> 是给 agent 用的一套手艺。打个比方：agent 是新来的助理，skill 是你放在他桌上的一摞操作手册，每本封面上写着“这本讲什么、什么时候用”。助理不会每天把所有手册读一遍，接到活先看封面，对上了才翻开那一本。</p>
 
 <h2>一个 skill 长什么样</h2>
-<p>就是一个文件夹。最少只要一个文件：</p>
-<pre><code>short-drama-outline/
-├── SKILL.md          必须有：名字、简介、正文
-├── references/       可选：参考资料，用到才读
-├── scripts/          可选：agent 可以运行的小程序
-└── assets/           可选：模板、图片、数据</code></pre>
-<p>SKILL.md 开头几行是固定格式，写名字和简介，下面是正文。下面是我们写的一个示意（不是哪个真实的 skill）：</p>
-<pre><code>---
-name: short-drama-outline
-description: 把一句话的短剧点子写成 60 集分集大纲。用户要写短剧大纲、分集、付费卡点时使用。
----
-
-# 短剧分集大纲
-
-1. 先问用户：投哪个平台、从第几集开始收费。
-2. 每集写一行：这一集出了什么看得见的事、对手做了什么、集尾停在哪个问题上。
-3. 人名不要用“小满”这类常见名，写完列一张人物表。
-4. 只交大纲正文，不写时长预估和自检表。</code></pre>
+<p>打开<a href="https://agentskills.io/specification">Agent Skills 规范</a>，从目录结构读到文件开头的示例。规范用 <code>pdf-processing</code> 演示名称和描述，短剧技能也遵循这套格式。</p>
+<ul>
+  <li><code>SKILL.md</code> 必须有。开头的 <code>name</code> 是名称，<code>description</code> 说明用途和触发条件，正文写执行步骤。</li>
+  <li><code>references/</code> 放参考资料，<code>scripts/</code> 放脚本，<code>assets/</code> 放模板等资源。这三个目录都可选。</li>
+</ul>
 <p>开放标准对开头的两项有规定：<code>name</code> 最多 64 个字符，只能用小写字母、数字和连字符，连字符不能放在开头或结尾，也不能连着写两个，名字要和文件夹同名；<code>description</code> 最多 1024 个字符，要写清“做什么、什么时候用”。标准还建议 SKILL.md 正文不超过 500 行，长的内容拆到 <code>references/</code> 里（agentskills.io 规范，我们 2026-12-14 查的）。</p>
 
 <h2>agent 怎么读它：用到才翻开</h2>
@@ -73,7 +60,7 @@ description: 把一句话的短剧点子写成 60 集分集大纲。用户要写
   <li>有些毛病，那一轮装哪个 skill 都改不掉，比如模型爱用的人名、第一个付费卡点全放第 10 集。那一轮只用了 Claude Opus 5.5 一个模型，换模型会怎样，见<a href="/guides/common-ai-script-problems/">AI 写短剧剧本的常见毛病</a>。</li>
   <li>skill 管的是方法和格式，写得好不好最后还要看背后的模型。</li>
 </ul>
-<p>想先看一眼装了 skill 写出来是什么样，可以看我们的<a href="https://write.shortdramaskills.com/sample?from=sds-guide-what-is-an-agent-skill">范例</a>：从一句话到方案、大纲、剧本，每一步都放了原稿，其中大纲和剧本只放了开头几集。它在我们自己做的写剧本网站上。</p>
+<p>比较不同技能的交付范围，可以先看<a href="/guides/what-is-a-short-drama-skill/">短剧技能分类</a>。</p>
 
 <h2>装来路不明的 skill，有什么风险</h2>
 <p>skill 会被 agent 当成指令照做，带的脚本会在你的电脑上运行。所以装一个 skill，约等于让一个陌生人给你的助理留一张便条。</p>
@@ -90,7 +77,7 @@ description: 把一句话的短剧点子写成 60 集分集大纲。用户要写
 </ol>
 
 <h2>自己能写一个吗</h2>
-<p>能。上面那个示意就是一个能用的最小 skill：建一个文件夹，放一份 SKILL.md，写清名字、简介和步骤。比贴提示词多的好处是：放进 agent 以后每次都按同样的标准做，觉得哪条不对，直接改文件。写短剧 skill 的细节后面会单独写一篇；先想清楚两件事就行：简介里写明什么时候用，正文里写明交出来的东西长什么样。</p>
+<p>可以。先在与技能同名的目录中创建 SKILL.md，按上面规范填写名称和简介，再写输入材料、交付格式和需要确认的步骤。</p>
 
 <h2>出处</h2>
 <ul>

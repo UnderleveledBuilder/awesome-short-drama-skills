@@ -45,6 +45,11 @@ async function csv(p) {
 t("generation budget handles cents, repeated takes, zero fees and invalid bounds", async test => {
   const p = await open(test);
   await go(p, "production-cost");
+  assert.equal(await result(p, "total"), "—");
+  assert.ok(await p.locator("[data-export]").isDisabled());
+  for (const key of ["count", "seconds", "rate"]) assert.equal(await p.locator("[name=" + key + "]").inputValue(), "");
+  for (const [key, value] of Object.entries({count: 5, takes: 2, seconds: 5, rate: 0.8, art: 20, audio: 15, edit: 25}))
+    await set(p, key, value);
   assert.equal(await result(p, "total"), "CNY 100.00");
   await set(p, "takes", 3);
   assert.equal(await result(p, "total"), "CNY 120.00");
@@ -62,7 +67,8 @@ t("generation budget handles cents, repeated takes, zero fees and invalid bounds
   await set(p, "rate", 0);
   assert.equal(await result(p, "total"), "USD 60.00");
   await p.locator("[data-restore]").click();
-  assert.equal(await result(p, "total"), "CNY 100.00");
+  assert.equal(await result(p, "total"), "—");
+  assert.equal(await p.locator("[name=rate]").inputValue(), "");
   await p.locator("[data-undo]").click();
   assert.equal(await result(p, "total"), "USD 60.00");
 });
@@ -70,11 +76,21 @@ t("generation budget handles cents, repeated takes, zero fees and invalid bounds
 t("edit shots, roll over one minute, export CSV safely and recover bad input", async test => {
   const p = await open(test);
   await go(p, "shot-duration");
+  assert.equal(await result(p, "time"), "—");
+  assert.ok(await p.locator("[data-export]").isDisabled());
+  assert.equal(await p.locator("[name=shot]").inputValue(), "");
+  assert.equal(await p.locator("[name=duration]").inputValue(), "");
+  for (const [i, duration] of [3, 2, 4, 3, 3].entries()) {
+    if (i) await p.locator("[data-add]").click();
+    await p.locator("[name=duration]").nth(i).fill(String(duration));
+  }
   assert.equal(await result(p, "time"), "00:15.00");
   assert.equal(await p.locator(".ct-shot output").nth(2).innerText(), "00:05.00 – 00:09.00");
   await set(p, "duration", 48.01);
   assert.equal(await result(p, "time"), "01:00.01");
   await p.locator("[data-add]").click();
+  assert.equal(await result(p, "time"), "—");
+  await p.locator("[name=duration]").last().fill("3");
   assert.equal(await result(p, "time"), "01:03.01");
   await p.locator("[data-remove]").first().click();
   assert.equal(await result(p, "time"), "00:15.00");
@@ -97,8 +113,12 @@ t("edit shots, roll over one minute, export CSV safely and recover bad input", a
 t("continuity flags omissions and changes and preserves the prior pair on undo", async test => {
   const p = await open(test);
   await go(p, "character-continuity");
-  assert.equal(await result(p, "change"), "2");
+  assert.equal(await result(p, "change"), "0");
+  assert.equal(await result(p, "missing"), "6");
   const pair = p.locator(".ct-pair input");
+  assert.ok(await pair.evaluateAll(inputs => inputs.every(input => !input.value && !input.placeholder)));
+  for (let i = 0; i < 12; i++) await pair.nth(i).fill(i === 5 || i === 11 ? "B" : "A");
+  assert.equal(await result(p, "change"), "2");
   await pair.nth(1).fill("");
   assert.equal(await result(p, "missing"), "1");
   await pair.first().fill("<img src=x>");
@@ -133,7 +153,10 @@ t("the selector shows only documented workflows and each card has its own source
   await set(p, "query", "KLING");
   assert.equal(await visible.count(), 1);
   await p.locator("[data-reset]").click();
-  await p.locator("[name=way]").selectOption("test");
+  assert.equal(await p.locator("[name=way] option[value=test]").count(), 0);
+  await p.locator("[name=way]").selectOption("end");
+  await set(p, "query", "Grok");
+  assert.equal(await visible.count(), 1);
   assert.equal(await visible.getAttribute("data-alias"), "grok");
 });
 
@@ -150,13 +173,16 @@ t("six-language page links stay localized and fit a narrow screen", async test =
       assert.ok(links.length > 1);
       const expected = {
         "production-cost": ["guides/can-ai-short-drama-make-money/"],
-        "shot-duration": ["templates/vertical-drama-script/", "guides/foyege-ai-film/"],
+        "shot-duration": ["templates/vertical-drama-script/", "templates/vertical-drama-script/"],
         "video-models": [...["seedance", "kling", "wan", "hailuo", "veo", "runway", "grok"]
-          .flatMap(key => Array(2).fill("guides/" + key + "-image-to-video/")), "guides/grok-image-to-video/"],
+          .flatMap(key => Array(2).fill("guides/" + key + "-image-to-video/")), "guides/image-to-video/"],
         "character-continuity": ["guides/character-design/"],
       };
       assert.deepEqual(links, [...expected[slug], "tools/"].map(url => lang + "/" + url));
-      if (slug === "character-continuity") assert.equal(await result(p, "change"), "2");
+      if (slug === "character-continuity") {
+        assert.equal(await result(p, "change"), "0");
+        assert.equal(await result(p, "missing"), "6");
+      }
     }
   }
 });
@@ -188,20 +214,22 @@ t("per-clip fees bypass duration and subcent rates round only after aggregation"
   assert.equal(await result(p, "total"), "CNY 100.00");
 });
 
-t("episode link starts with the localized storyboard and preserves the example on reset", async test => {
+t("episode link starts with the localized viewing windows and preserves their timing on reset", async test => {
   const p = await open(test);
   for (const lang of ["", "/en", "/ja", "/ko", "/de", "/pt-br"]) {
     await p.goto(origin + lang + "/tools/shot-duration/?example=episode");
-    assert.equal(await result(p, "time"), "01:00.00");
-    assert.equal(await result(p, "shots"), "12");
+    assert.equal(await result(p, "time"), "00:48.00");
+    assert.equal(await result(p, "shots"), "2");
     const names = await p.locator('[name="shot"]').evaluateAll(nodes => nodes.map(n => n.value));
     const seconds = await p.locator('[name="duration"]').evaluateAll(nodes => nodes.map(n => n.value));
     assert.ok(names.every(v => v.trim()));
-    assert.equal((await csv(p)).length, 13);
+    assert.equal((await csv(p)).length, 3);
+    assert.deepEqual(seconds, ["30", "18"]);
+    assert.equal(await p.locator(".ct-shot output").last().innerText(), "00:30.00 – 00:48.00");
     await set(p, "duration", 2);
-    assert.equal(await result(p, "time"), "00:58.00");
+    assert.equal(await result(p, "time"), "00:20.00");
     await p.locator("[data-restore]").click();
-    assert.equal(await result(p, "time"), "01:00.00");
+    assert.equal(await result(p, "time"), "00:48.00");
     const board = p.locator("[data-episode] a");
     assert.equal(await board.getAttribute("href"), lang + "/templates/vertical-drama-script/#storyboard");
     await board.click();

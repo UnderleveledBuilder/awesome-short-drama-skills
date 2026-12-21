@@ -10,6 +10,7 @@ from guide_links import competitor
 # Links are an editorial opt-in. Vendor documentation is identified by title
 # and section, with no outbound URL. Daily articles supply plain text only.
 PUBLISHERS = {
+    "www.newrank.cn", "support.google.com", "m.21jingji.com",
     "www.youtube.com", "www.bilibili.com", "space.bilibili.com", "x.com",
     "www.thepaper.cn", "original.ifeng.com", "www.nrta.gov.cn",
     "www.gov.cn", "github.com", "agentskills.io", "docs.github.com",

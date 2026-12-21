@@ -21,7 +21,7 @@ class CutListTests(unittest.TestCase):
         self.assertEqual(rows[0][-1], Decimal("0.25"))
         self.assertEqual(rows[2][-1], Decimal("-0.5"))
         self.assertEqual([(clip, i, str(gap)) for clip, i, _, _, gap in rows if abs(gap) > Decimal("0.5")],
-                         [("验血", 2, "-0.6"), ("过门", 1, "-0.9")])
+                         [("B", 2, "-0.6"), ("C", 1, "-0.9")])
         # A change to the source must reach the export, or fail if it contradicts the article.
         self.assertEqual(cuts.rows(source.replace("2.25、", "2.15、"))[0][-1], Decimal("0.15"))
         for bad in ("", "=2.25、", "2.75、"):
@@ -60,13 +60,14 @@ class CutListTests(unittest.TestCase):
                     self.assertEqual(Decimal(row[4]), Decimal(row[3]) - Decimal(row[2]))
             catalog.check()
 
-            catalog.translations["en"].update({"切点序号": " =1+1", "对峙": '@test, "clip"'})
+            catalog.translations["en"].update({"切点序号": " =1+1", "哪一条": '@test, "clip"'})
             catalog.translate.cache_clear()
             cuts.files(site)
             with (folders["en"] / "cut-times.csv").open(encoding="utf-8-sig", newline="") as f:
                 headers, first, _, third, *_ = csv.reader(f)
             self.assertEqual(headers[1], "' =1+1")
-            self.assertEqual(first[0], "'" + '@test, "clip"')
+            self.assertEqual(headers[0], "'" + '@test, "clip"')
+            self.assertEqual(first[0], "A")
             self.assertEqual(third[-1], "-0.5")
 
 

@@ -1,35 +1,22 @@
 <!--
-title: Grok Imagine 图生视频提示词与两段原片
-seo_title: Grok 图生视频：单张首帧和首尾帧实测
-description: 用同一段英文提示词生成两条短片。同步播放，比较抬眼时间、视线方向和最后一帧，附原图与视频下载。
-crumb: Grok Imagine 图生视频提示词与两段原片
+title: Grok Imagine Video 1.5 图生视频提示词
+seo_title: Grok 图生视频怎么传首帧、尾帧和参考图
+description: 对照官方银河延时与时装走秀示例，区分首帧、尾帧和参考图，检查开发接口的图片编号。
+crumb: Grok Imagine Video 1.5 图生视频提示词
 kind: 教程
 route: video
 updated: 2026-12-21
-goal: 单图让模型决定动作落点。需要指定结尾构图，另加尾帧。两条样片用了同一段英文指令。
+goal: Grok 的 1.5 开发接口用 image 指定开场。要指定最后一个画面，再加 last_frame。
 -->
-<h2 id="prompt">抬眼看左窗 · 两次生成的提示词原文</h2>
-<pre data-render lang="en" translate="no">Locked-off close-up. At first she is reading her phone. She slowly raises her eyes toward the rainy window on screen left, lifting her chin slightly, then holds her gaze there. Her lips stay closed. The phone, shoulders, camera, framing and lighting stay still. Quiet rain on glass, no dialogue, no music. One continuous shot.</pre>
-<h2 id="start">单图与首尾帧参数</h2>
-<p><strong>单图</strong>　选择 image_to_video，把低头图上传到 image 字段。本站生成的原片为 6 秒、720p。 <a href="/static/drummer-night.png" download>下载首帧 · 低头</a></p>
-<p><strong>首尾帧</strong>　选择 reference_to_video，把低头图放入 first_frame，抬眼图放入 last_frame。其他参考图留空。设置为 16:9、5 秒、720p。 <a href="/static/drummer-up.png" download>下载尾帧 · 抬眼</a></p>
-<p><strong>要点</strong>　方向按观众视角写。画面左侧用 screen left，动作只写抬眼、抬下巴、停住，再指定肩膀、手机和镜头不动。</p>
-<p>这次用 Grok CLI 1.0.77，未显示底层模型版本。网页只有一个图片框时用单图，别把两张图拼起来。</p>
-<p><a href="#shoot">正片第三镜用另一张首帧，视线朝右。</a></p>
-<!-- frame-kit -->
-<h2 id="compare">同一段提示词，两段原片</h2>
-<!-- two-takes -->
-<p>窗外突然有人叫她，用 A，把声音放在第 1 秒之前。她刚读完一条坏消息，用 B，保留低头停顿和眨眼的时间。</p>
-<p>两次都要求 5 秒。A 实际传入 6 秒，输出 145 帧，1264 × 720。B 传入 5 秒，输出 121 帧，1280 × 720。均为每秒 24 帧，保留原声。模式和时长都变了，每种只生成一次，不能把动作差异全归给尾帧。</p>
-<h2 id="fix">中途变脸的修法</h2>
-<p>快速切换两张图。窗框、肩线或发际线跳动就重做尾图，只改眼神和下巴。两图对得齐，再看眨眼时鼻翼和下巴是否变形，避免把眼皮闭合误判成换脸。</p>
-<p class="workshop-source">依据本站两次生成记录和下载原片。xAI 开发文档的参考视频接口使用另一套字段，网页、CLI 和开发接口的控件不能照抄。</p>
-<h2 id="shoot">正片示例 · 看向右侧搭档，收住笑</h2>
-<div class="take-choice">
-<a href="/static/drummer-night.png" download><img loading="lazy" src="/static/drummer-night.png" alt="" width="1672" height="941"><span>试光 · 看左窗</span></a>
-<a href="/static/rehearsal-3.png" download><img loading="lazy" src="/static/rehearsal-3.png" alt="" width="1672" height="941"><span>正片 · 下载朝右的首帧</span></a>
-</div>
-<p>这就是本站实际拍摄的第三镜。单图放进 image_to_video，6 秒、720p。下面是实际提交的英文原文，成片取前 4 秒。</p>
-<pre data-render translate="no" lang="en">Locked off intimate close-up, one continuous take. First second, her gaze stays DOWN reading a phone below the frame. At one second a small involuntary closed mouth smile of relief. At two seconds she glances up to her partner offscreen to SCREEN RIGHT, eyes leading a small turn to the right. She immediately suppresses her smile and presses her lips gently together. By four seconds her smile is gone. Hold that concerned gaze to the right. Her shoulders remain still. Natural breathing. Soft rain tapping glass only. No dialogue or music.</pre>
-<p>取前 4 秒，放在成片第 5 到 9 秒。笑意消失得晚，就把取片区间向后移。</p>
-<p><a href="/static/rehearsal-3.mp4" download>下载 Grok 第三镜原片</a> · <a href="/guides/foyege-ai-film/#first-take">第三镜机位与素材绑定</a> · <a href="/guides/foyege-ai-film/#rushes">五镜素材和剪辑表</a></p>
+<h2 id="prompt">银河延时 · 官方单图提示词原文</h2>
+<pre data-render lang="en" translate="no">Generate a slow and serene time-lapse</pre>
+<p>这句要求生成一段缓慢、宁静的延时摄影。原图已经交代了景物，文字只规定节奏和气氛。</p>
+<h2 id="start">单张首帧 · 12 秒，720p</h2>
+<p>在开发接口选择 <code translate="no">grok-imagine-video-1.5</code>。按官方示例，把图片地址放进 <code translate="no">image.url</code>，上面的英文放进 <code translate="no">prompt</code>，设置 <code translate="no">duration</code> 为 12、<code translate="no">resolution</code> 为 720p。这里用的是 HTTP 请求字段。</p>
+<h2 id="compare">首尾帧和两张参考图有什么区别</h2>
+<p>要从一张图过渡到另一张，分别传 <code translate="no">image</code> 和 <code translate="no">last_frame</code>。只想借用人物和服装，把两图按顺序传给 <code translate="no">reference_images</code>，开场构图由模型安排。</p>
+<h2 id="fix">人物和服装认反了，先查编号</h2>
+<p>只传参考图时，第一张叫 <code translate="no">&lt;IMAGE_0&gt;</code>。如果另传了首帧，它会占用编号 0，第一张参考图就从 <code translate="no">&lt;IMAGE_1&gt;</code> 开始。加首帧后记得逐个核对提示词里的编号。</p>
+<h2 id="shoot">官方示例 · 银河延时和时装走秀</h2>
+<p>在《Image-to-video》的 Time-lapse 示例里，开头的银河图文件名是 <code translate="no">milkyway-still.png</code>。这张图已经把位置关系定好了。</p>
+<p>《Reference-to-video》的走秀示例把模特和上衣分给两张参考图。提示词另写模特从白色舞台后方走向前方。要借用照片里的造型，又想重新安排人物出场，就看这个用法。</p>
