@@ -145,11 +145,15 @@ class FilmLessons(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         for anchor in ("watch", "snow", "reframe", "ball", "first-take", "reaction", "shot-lab", "film"):
             self.assertIn(anchor, ids)
+        from creator_watch import CHAPTERS, entry
+        from references import render
+        sources = render(guides[slug]["references"]) + ''.join(map(entry, CHAPTERS))
+        self.assertNotRegex(text, r"youtube\.com|bilibili\.com|x\.com/|/watch/")
         for source in ("BV1Re8q6zEqQ/?t=23", "BV1jLug6LEgp/?t=17", "BV1Tnum6qEB5/?t=202",
                        "m7EcEne_d8Y&amp;t=118s", "m7EcEne_d8Y&amp;t=265s", "BV1kZHK6VEgZ/?t=100"):
-            self.assertIn(source, text)
+            self.assertIn(source, sources)
         for moment in (173, 184, 228, 290):
-            self.assertIn(f"NZog-5vbTTA&amp;t={moment}s", text)
+            self.assertIn(f"NZog-5vbTTA&amp;t={moment}s", sources)
         for control in ("自然融合", "氛围强化", "自然肤质", "颗粒质感", "标准清晰"):
             self.assertIn(control, text)
         steps, branches = lesson.film_steps(text.split("-->", 1)[1])
@@ -177,7 +181,12 @@ class FilmLessons(unittest.TestCase):
                 self.assertNotRegex(block, "data-copy|learn-edit")
         for slug in ("foyege-ai-film", "character-design"):
             refs = guides[slug]["references"]
-            self.assertTrue(all(r.get("url", "").startswith("https://") for r in refs))
+            for ref in refs:
+                if ref["source"].startswith("即梦 · Seed3D 3.0"):
+                    self.assertNotIn("url", ref, "identify vendor documentation without a competitor link")
+                    self.assertIn("@", ref["supports"])
+                else:
+                    self.assertTrue(ref.get("url", "").startswith("https://"), ref)
             self.assertTrue(any("BV1bKnw6zEsV" in r["url"] for r in refs))
 
     def test_original_clips_are_reachable_without_javascript(self):
@@ -190,7 +199,7 @@ class FilmLessons(unittest.TestCase):
         for row in CHAPTERS:
             key, vid, bili, start, _, _, anchor = row
             html = entry(row)
-            self.assertIn(f'id="{key}"', html)
+            self.assertIn(f'id="source-{key}"', html)
             self.assertIn(f'href="https://www.youtube.com/watch?v={vid}&amp;t={start}s"', html)
             if bili:
                 self.assertIn(f'https://www.bilibili.com/video/{bili}/?t={start}', html)

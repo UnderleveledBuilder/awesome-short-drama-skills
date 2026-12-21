@@ -130,7 +130,7 @@ def route_menu(guides, routes):
 
 def film_shelf(guides, cases):
     feature, *others = cases
-    demo = ('<a href="/watch/foyege/#skin">看弗曳哥本人教学 →</a>' if feature == FIRST_FILM else "")
+    demo = ('<a href="/watch/foyege/#skin">写实皮肤怎么写 →</a>' if feature == FIRST_FILM else "")
     more = "".join(f'<li><a href="{guide_url(s)}">{e(guides[s]["title"])}</a></li>' for s in others)
     return f"""<section id="cases" class="film-shelf">
         <h2>{ROUTES["cases"][1]}</h2>
@@ -267,16 +267,16 @@ def guides_index(site, lang):
     cover = """
         <a class="learn-cover" href="/watch/foyege/#turn">
           <div>
-            <span>弗曳哥本人教学 · 04:50</span>
+            <span>弗曳哥 · 五秒镜头拆解</span>
             <p>一张人像怎么变成五秒转脸镜头？</p>
-            <span>看参考图和视频设置 →</span>
+            <span>查看逐秒动作和提示词 →</span>
           </div>
         </a>
     """
     body = f"""<div class="learning learn-index">
       <div class="learn-row learn-mast">
         {site.h1(lang, title)}
-        <nav><a href="/watch/foyege/">看本人教学</a><a href="/templates/vertical-drama-script/">剧本和分镜模板</a><a href="/tools/">免费创作工具</a>{watch}<a href="#library">全部教程</a><a href="#pick">选 Skill</a></nav>
+        <nav><a href="/watch/foyege/">写实人像技巧</a><a href="/templates/vertical-drama-script/">剧本和分镜模板</a><a href="/tools/">免费创作工具</a>{watch}<a href="#library">全部教程</a><a href="#pick">选 Skill</a></nav>
       </div>
       <p class="learn-return" hidden>最近查看 <a></a></p>
       {process_tree.render()}
@@ -491,7 +491,7 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
         if key in ("video", "casting"):
             if index < 0:
                 return '<a href="/guides/#process-tree">← 返回制作流程</a>'
-            return '<a href="/guides/foyege-ai-film/#first-take">看弗曳哥演示转脸镜头 →</a>'
+            return '<a href="/guides/foyege-ai-film/#first-take">拆解五秒转脸镜头 →</a>'
         if key == "cases":
             if index < 0:
                 return '<a href="/guides/#cases">← 返回影片拆解</a>'
@@ -503,7 +503,6 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
     if cinema:
         primary = ('<a class="btn primary" href="#image-prompt">生图提示词</a>'
                    '<a href="#beat">视频提示词</a><a href="#models">模型参数</a><a href="#casting">角色设计</a>'
-                   '<a href="/watch/foyege/#skin">看本人教学</a>'
                    '<a href="#story">制作流程</a>')
         body = body.replace("<!-- script-desk -->", example_block(guide) + desk, 1)
         desk = ""
@@ -522,7 +521,9 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
             body = '<span id="practice"></span>' + body
         elif guide.get("prompt"):
             primary = shortcuts
-            body = (quick_answer(guide) + '<details class="guide-notes" id="notes">'
+            # Keep the shot analysis visible on first load, including without JS.
+            expanded = ' open' if slug in ('short-drama-hooks', 'seedance-multi-shot-tested') else ''
+            body = (quick_answer(guide) + f'<details class="guide-notes" id="notes"{expanded}>'
                     '<summary>详细步骤与依据</summary>' + body + '</details>')
             links = '<li><a href="#quick-prompt">操作与出处</a></li>' + links
         else:
