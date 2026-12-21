@@ -7,7 +7,7 @@
 .creator-shelf li { margin:0; border-bottom:1px solid var(--line-strong) }
 .creator-shelf li:nth-child(odd) { border-right:1px solid var(--line-strong) }
 .creator-shelf li a, .creator-demo { color:var(--ink); text-decoration:none; display:flex; align-items:baseline; gap:var(--s-4); padding:var(--s-6) var(--s-4); height:100% }
-.creator-shelf li span { color:var(--fog); font:var(--fs-14) var(--font-code) }
+.creator-shelf li span { white-space:nowrap; flex:none; color:var(--fog); font:var(--fs-14) var(--font-code) }
 .creator-shelf b { margin-inline-start:auto }
 .creator-shelf strong { font-size:var(--fs-20); line-height:1.2 }
 .creator-shelf a p { margin:var(--s-2) 0 0; color:var(--slate); font-size:var(--fs-16) }

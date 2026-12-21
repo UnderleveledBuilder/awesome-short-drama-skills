@@ -7223,5 +7223,12 @@
   "固定机位，用雨夜底图作首帧。提示词只写动作、方向和停顿。": "Verwende eine feste Kameraposition und das Hintergrundbild der verregneten Nacht als erstes Bild. Beschreibe im Prompt nur Bewegung, Richtung und Pausen.",
   "先下载她低头看手机的首帧，放到起始图位置。按你选的型号填写动作指令，再与原片对照。": "Lade zuerst das erste Bild herunter, auf dem sie auf ihr Handy hinunterschaut, und füge es als Startbild ein. Gib die Bewegungsanweisung für die gewählte Modellversion ein und vergleiche das Ergebnis mit dem Originalclip.",
   "选择 image_to_video，把低头图上传到 image 字段。本站生成的原片为 6 秒、720p。": "Wähle image_to_video und lade das Bild mit gesenktem Blick im Feld image hoch. Der auf dieser Website generierte Originalclip dauert 6 Sekunden und hat eine Auflösung von 720p.",
-  "选择 reference_to_video，把低头图放入 first_frame，抬眼图放入 last_frame。其他参考图留空。设置为 16:9、5 秒、720p。": "Wähle reference_to_video und füge das Bild mit gesenktem Blick in first_frame und das Bild mit angehobenem Blick in last_frame ein. Lass die übrigen Felder für Referenzbilder leer. Stelle 16:9, 5 Sekunden und 720p ein."
+  "选择 reference_to_video，把低头图放入 first_frame，抬眼图放入 last_frame。其他参考图留空。设置为 16:9、5 秒、720p。": "Wähle reference_to_video und füge das Bild mit gesenktem Blick in first_frame und das Bild mit angehobenem Blick in last_frame ein. Lass die übrigen Felder für Referenzbilder leer. Stelle 16:9, 5 Sekunden und 720p ein.",
+  "计算制作成本": "Produktionskosten berechnen",
+  "筛选视频模型": "Videomodelle filtern",
+  "下载 {0} 个切点的实测表": "Messwerte für {0} Schnitte herunterladen",
+  "下载一集剧本和分镜模板": "Drehbuch und Shotlist einer Folge herunterladen",
+  "切点序号": "Schnitt-Nr.",
+  "偏差（秒，负数提前，正数延后）": "Abweichung (s, negativ = früher, positiv = später)",
+  "下载 11 个切点的实测表": "Messwerte für 11 Schnitte herunterladen"
 }

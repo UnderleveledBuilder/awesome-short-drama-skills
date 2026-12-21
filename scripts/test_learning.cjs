@@ -453,3 +453,27 @@ test("search by a tool heading or common comparison terms and continue the episo
     assert.equal(await p.locator('input[name="duration"]').count(), 12);
   }
 });
+
+test("a phone reader can get the template, model filter or measured CSV from the lesson header", async t => {
+  const p = await open(t);
+  for (const [lang] of locales) {
+    const base = prefix(lang);
+    for (const [lesson, target] of [
+      ["vertical-drama-script-format", "/templates/vertical-drama-script/"],
+      ["image-to-video", "/tools/video-models/"],
+      ["seedance-multi-shot-tested", "/guides/seedance-multi-shot-tested/cut-times.csv"],
+    ]) {
+      await p.goto(base + "/guides/" + lesson + "/");
+      await p.evaluate(() => document.fonts.ready);
+      const action = p.locator(".learn-heading nav a").first();
+      assert.equal(await action.evaluate(a => a.href), base + target);
+      const box = await action.boundingBox();
+      assert.ok(box.y > 0 && box.y + box.height <= 844, lang + " " + lesson);
+      if (target.endsWith("csv")) assert.ok(await action.evaluate(a => a.hasAttribute("download")));
+    }
+    await p.goto(base + "/tools/");
+    const numbers = p.locator(".creator-shelf li span");
+    assert.equal(await numbers.count(), 4);
+    assert.ok(await numbers.evaluateAll(ns => ns.every(n => getComputedStyle(n).whiteSpace === "nowrap")));
+  }
+});

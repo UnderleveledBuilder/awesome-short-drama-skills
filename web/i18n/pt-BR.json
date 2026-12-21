@@ -7223,5 +7223,12 @@
   "固定机位，用雨夜底图作首帧。提示词只写动作、方向和停顿。": "Mantenha a câmera fixa e use a imagem base da noite chuvosa como primeiro quadro. No prompt, descreva apenas ações, direções e pausas.",
   "先下载她低头看手机的首帧，放到起始图位置。按你选的型号填写动作指令，再与原片对照。": "Primeiro, baixe o primeiro quadro em que ela olha para baixo, para o celular, e coloque-o no campo da imagem inicial. Insira as instruções de ação conforme o modelo escolhido e compare o resultado com o vídeo original.",
   "选择 image_to_video，把低头图上传到 image 字段。本站生成的原片为 6 秒、720p。": "Selecione image_to_video e envie a imagem em que ela olha para baixo no campo image. O vídeo original gerado pelo site tem 6 segundos e resolução de 720p.",
-  "选择 reference_to_video，把低头图放入 first_frame，抬眼图放入 last_frame。其他参考图留空。设置为 16:9、5 秒、720p。": "Selecione reference_to_video, coloque a imagem em que ela olha para baixo em first_frame e a imagem em que ela levanta os olhos em last_frame. Deixe os demais campos de imagens de referência em branco. Configure para 16:9, 5 segundos e 720p."
+  "选择 reference_to_video，把低头图放入 first_frame，抬眼图放入 last_frame。其他参考图留空。设置为 16:9、5 秒、720p。": "Selecione reference_to_video, coloque a imagem em que ela olha para baixo em first_frame e a imagem em que ela levanta os olhos em last_frame. Deixe os demais campos de imagens de referência em branco. Configure para 16:9, 5 segundos e 720p.",
+  "计算制作成本": "Calcular custos de produção",
+  "筛选视频模型": "Filtrar modelos de vídeo",
+  "下载 {0} 个切点的实测表": "Baixar os tempos medidos de {0} cortes",
+  "下载一集剧本和分镜模板": "Baixar roteiro e lista de planos de um episódio",
+  "切点序号": "Nº do corte",
+  "偏差（秒，负数提前，正数延后）": "Desvio (s, negativo = antes, positivo = depois)",
+  "下载 11 个切点的实测表": "Baixar os tempos medidos de 11 cortes"
 }

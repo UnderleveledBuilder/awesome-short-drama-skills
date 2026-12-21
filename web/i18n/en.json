@@ -5363,5 +5363,12 @@
   "固定机位，用雨夜底图作首帧。提示词只写动作、方向和停顿。": "Lock the camera in place and use the rainy night background image as the first frame. Include only actions, directions, and pauses in the prompt.",
   "先下载她低头看手机的首帧，放到起始图位置。按你选的型号填写动作指令，再与原片对照。": "Download the first frame showing her looking down at her phone and use it as the starting image. Enter the action prompt for your chosen model, then compare the result with the original clip.",
   "选择 image_to_video，把低头图上传到 image 字段。本站生成的原片为 6 秒、720p。": "Select image_to_video and upload the image of her looking down to the image field. The original clip generated on this site is 6 seconds long at 720p.",
-  "选择 reference_to_video，把低头图放入 first_frame，抬眼图放入 last_frame。其他参考图留空。设置为 16:9、5 秒、720p。": "Select reference_to_video. Put the image of her looking down in first_frame and the image of her looking up in last_frame. Leave the other reference image fields blank. Set the aspect ratio to 16:9, duration to 5 seconds, and resolution to 720p."
+  "选择 reference_to_video，把低头图放入 first_frame，抬眼图放入 last_frame。其他参考图留空。设置为 16:9、5 秒、720p。": "Select reference_to_video. Put the image of her looking down in first_frame and the image of her looking up in last_frame. Leave the other reference image fields blank. Set the aspect ratio to 16:9, duration to 5 seconds, and resolution to 720p.",
+  "计算制作成本": "Calculate production costs",
+  "筛选视频模型": "Filter video models",
+  "下载 {0} 个切点的实测表": "Download timing data for {0} cuts",
+  "下载一集剧本和分镜模板": "Download the episode script and shot list",
+  "切点序号": "Cut number",
+  "偏差（秒，负数提前，正数延后）": "Offset (s, negative = early, positive = late)",
+  "下载 11 个切点的实测表": "Download timing data for 11 cuts"
 }

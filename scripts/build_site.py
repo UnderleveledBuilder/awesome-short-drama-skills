@@ -32,6 +32,7 @@ from lib import DATA, ROOT, load_meta, load_toml, load_valid, third_party_text
 import build_evals
 from locales import Body, Catalog, LANGS, structured
 import learning
+import creator_cutlist
 import creator_library
 import creator_templates
 import creator_tools
@@ -1408,6 +1409,10 @@ class Site:
                      "", entry("/"), entry("/guides/"), entry("/glossary/"), entry("/about/"),
                      f"- [GitHub]({REPO_URL})", f"- [data.json]({BASE}/data.json)",
                      f"- [sitemap.xml]({BASE}/sitemap.xml)"]
+            lines.extend(["", "## " + tr("模板和免费工具"), "", entry(creator_library.TEMPLATE),
+                          entry(creator_library.WATCH), entry(creator_library.HUB)])
+            lines.extend(entry(p) for p in self.titles if p.startswith("/tools/") and p != creator_library.HUB)
+            lines.append(f'- [{tr("下载 11 个切点的实测表")} CSV]({abs_url(lang, creator_cutlist.PATH)}cut-times.csv)')
             for key, slugs in routes.items():
                 goal = self.catalog.translate(learning.ROUTES[key][1], lang, "/guides/")
                 lines.extend(["", f"## [{goal}]({abs_url(lang, '/guides/')}#{key})", ""])
@@ -1421,7 +1426,8 @@ class Site:
             lines.extend(["", "## " + tr("英文样稿原文"), ""])
             lines.extend(entry(p) for p in self.titles if p.startswith("/samples/"))
             extra = [entry(p) for p in self.titles if p != "/" and not p.startswith(
-                ("/stage/", "/model/", "/type/", "/packs/", "/guides/", "/skills/", "/samples/", "/evals/", "/about/", "/glossary/"))]
+                ("/stage/", "/model/", "/type/", "/packs/", "/guides/", "/skills/", "/samples/", "/evals/", "/about/", "/glossary/",
+                 "/templates/", "/watch/", "/tools/"))]
             if extra:
                 lines.extend(["", "## " + tr("查资料"), "", *extra])
             if lang == "en":
@@ -1515,6 +1521,7 @@ class Site:
             self.pages_build()
             self.render_pages()
             creator_templates.files(self)
+            creator_cutlist.files(self)
             self.not_found()
             self.data_json()
             self.llms()
