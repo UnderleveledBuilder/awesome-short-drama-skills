@@ -1,4 +1,4 @@
-"""The learning centre is built as plain HTML. JS only adds local tools and progress."""
+"""The learning centre is built as plain HTML. JS adds local tools and search."""
 from __future__ import annotations
 
 import json
@@ -27,7 +27,7 @@ ROUTES = {
     "production": ("我刚接触短剧", "了解制作和发行", (
         "what-is-ai-short-drama", "what-is-seedance", "can-ai-short-drama-make-money")),
     "casting": ("我要设计角色", "选角、定妆和换装", (workshops.CAST,)),
-    "video": ("我要生成视频", "按模型学图生视频", workshops.LESSONS),
+    "video": ("我要生成视频", "按模型查图生视频参数", workshops.LESSONS),
     # The case shelf is separate from the reading routes.
     "cases": ("影片拆解", "顶级 AI 影片拆解", ()),
 }
@@ -47,9 +47,9 @@ RESOURCES = {
 
 
 def contents():
-    """New Chinese articles are discoverable even before a bespoke exercise is ready."""
+    """Keep old articles and new daily how-to entries in the same directory."""
     source = WEB / "learn" / "lessons.json"
-    exercises = json.loads(source.read_text(encoding="utf-8")) if source.exists() else {}
+    snippets = json.loads(source.read_text(encoding="utf-8")) if source.exists() else {}
     guides = {}
     for item in sorted((WEB / "content" / "zh").glob("guides__*.html")):
         slug = item.stem.removeprefix("guides__")
@@ -58,7 +58,7 @@ def contents():
         category = {"入门": "basics", "实测": "tested", "案例": "films"}.get(fields.get("kind"), "skills")
         if fields.get("route") == "cases":
             category = "films"
-        guides[slug] = {**fields, "category": category, **exercises.get(slug, {})}
+        guides[slug] = {**fields, "category": category, **snippets.get(slug, {})}
     routes = {key: [s for s in slugs if s in guides] for key, (_, _, slugs) in ROUTES.items()}
     for slug, meta in guides.items():
         if not any(slug in group for group in routes.values()):
@@ -90,7 +90,7 @@ def route_menu(guides, routes):
         out.append(f"""
         <details class="learn-route" id="{key}">
           <summary><span class="learn-no">{n:02}</span><b>{start}</b><span>{goal}</span>
-            <small><span data-progress>0</span> / {len(group)}</small></summary>
+            <small>{len(group)}</small></summary>
           <ol>{links}</ol>
         </details>""")
     return "".join(out)
@@ -166,7 +166,7 @@ def reaction_pair():
           </div>
         </div>
         <p>B 容易让人以为她在嘲笑搭档。试把“看向搭档，露出笑意”改成“低头时嘴角轻轻抬起，眼睛先转，头再跟上，看见搭档就抿回笑”。</p>
-        <p>这是手绘分镜的表演练习，没有调用视频模型。生成次数和费用要用你自己的试拍记录。</p>
+        <p>这组手绘分镜只示意剪辑节奏，未调用视频模型。</p>
       </section>"""
 
 
@@ -182,7 +182,7 @@ def shot_lab():
         </figure>""")
     return f"""<section class="film-lab">
       <h3 id="shot-lab">镜头图解 · 雨夜排练厅</h3>
-      <p>两位乐手争一个巡演名额。怎么让观众看见她先庆幸，再体谅搭档？下面是本站画的原创练习，时间只对应这五幅分镜。</p>
+      <p>两位乐手争一个巡演名额。保留鼓手的反应镜头，观众才能看到她从高兴到收住笑的变化。</p>
       <div class="film-board">
         <div class="film-tabs" hidden>
           {"".join(tabs)}
@@ -311,7 +311,6 @@ def catalog(guides, routes):
                   <a href="{guide_url(slug)}">
                     <span class="learn-item-title">{e(guide["title"])}</span>
                     <span class="learn-outcome">{e(goal)}</span>
-                    <span class="learn-done" hidden>已完成</span>
                   </a>
                 </li>""")
         sections.append(f'<section id="{category}" data-category><h3>{label}</h3><ul>{"".join(items)}</ul></section>')
@@ -323,8 +322,8 @@ def catalog(guides, routes):
           <span role="status"><span data-count>{len(guides)}</span> / {len(guides)}</span>
         </div>
         <form class="learn-filter" role="search" hidden>
-          <input type="search" aria-label="搜索教程" placeholder="搜标题或练习目标" autocomplete="off">
-          <select name="stage" aria-label="学习目标"><option value="">所有目标</option>{stages}</select>
+          <input type="search" aria-label="搜索教程" placeholder="搜标题、提示词或要点" autocomplete="off">
+          <select name="stage" aria-label="制作目标"><option value="">所有目标</option>{stages}</select>
           <select name="kind" aria-label="教程类型"><option value="">所有类型</option>{kinds}</select>
           <button type="reset">重置</button>
         </form>
@@ -367,15 +366,15 @@ def guides_index(site, lang):
     body = f"""<div class="learning learn-index">
       <div class="learn-row learn-mast">
         {site.h1(lang, title)}
-        <nav><a href="/guides/foyege-ai-film/#film">看 15 秒成片</a><a href="/guides/foyege-ai-film/#story">从第一步跟拍</a>{watch}<a href="#library">全部教程</a><a href="#pick">选工具</a></nav>
+        <nav><a href="/guides/foyege-ai-film/#film">看 15 秒成片</a><a href="/guides/foyege-ai-film/#story">制作流程</a>{watch}<a href="#library">全部教程</a><a href="#pick">选工具</a></nav>
       </div>
-      <p class="learn-return" hidden>上次读到 <a></a></p>
+      <p class="learn-return" hidden>最近查看 <a></a></p>
       {process_tree.render()}
       <details class="more-routes">
-        <summary>按文章和学习路线浏览</summary>
+        <summary>按主题浏览</summary>
         <div class="learn-feature">
           <section>
-            <h2>从哪儿开始？</h2>
+            <h2>按需求查找</h2>
             {route_menu(guides, routes)}
           </section>
           {film_shelf(guides, cases) if cases else cover}
@@ -402,7 +401,7 @@ def copy_button(target, label="复制"):
 
 
 def edit_button(target):
-    return f'<button type="button" class="learn-edit" data-edit="{target}" hidden>在这里改写</button>'
+    return f'<button type="button" class="learn-edit" data-edit="{target}" hidden>带入编辑器</button>'
 
 
 def writing_desk(site, lang, slug, draft=False):
@@ -414,8 +413,8 @@ def writing_desk(site, lang, slug, draft=False):
     idea_url = e(site.write_href(lang, f"sds-guide-idea-{slug}"))
     draft_url = e(site.write_href(lang, f"sds-guide-draft-{slug}"))
     return f"""<section class="learn-desk write-box" id="write"
-        data-i18n-leave="切换语言会清空练习框。要保留文字，请先取消并复制。仍要切换吗？">
-        <h2>写下你的版本</h2>
+        data-i18n-leave="切换语言会清空草稿。要保留文字，请先取消并复制。仍要切换吗？">
+        <h2>带稿创作</h2>
         <div class="learn-mode" hidden>
           <label><input type="radio" name="mode" value="idea" {"" if draft else "checked"}> 一句话点子</label>
           <label><input type="radio" name="mode" value="draft" {"checked" if draft else ""}> 我有稿子</label>
@@ -434,7 +433,7 @@ def writing_desk(site, lang, slug, draft=False):
         </div>
         <p class="learn-too-long" role="alert" hidden>超过 30,000 字，请先选取一段再带过去。</p>
         <div class="learn-row">
-          <span>先预览，确认后才开写。本站不保存练习文字。</span>
+          <span>先预览，确认后才开写。本站不保存草稿。</span>
           {copy_button("work", "复制我的版本")}
         </div>
         <noscript>未启用脚本。请先复制文字，再到写作页粘贴。</noscript>
@@ -488,7 +487,7 @@ def film_steps(body):
                  if i + 1 < len(chapters) else '<a href="/guides/">回到制作流程 →</a>')
         sections.append(f"""<section class="film-step" data-chapter="{key}">{content}
             <nav class="step-pager">{back}{ahead}</nav></section>""")
-    links = f"""<input type="search" aria-label="搜索本课" placeholder="搜蜡脸、换脸、运镜" hidden>
+    links = f"""<input type="search" aria-label="搜索本页" placeholder="搜蜡脸、换脸、运镜" hidden>
         <p data-tree-empty role="status" hidden>没找到，换个词试试。</p>
         <div class="film-tree">{"".join(tree)}</div>"""
     return "\n".join(sections), links
@@ -522,21 +521,32 @@ def excerpts(body, slug):
     return re.sub(pattern, block, body, flags=re.S)
 
 
-def exercise(guide):
-    # Hand-authored articles may provide any subset. Never render dangling copy actions.
-    parts = []
-    if guide.get("example"):
-        parts.append(f"""
-          <div class="learn-example">
-            <div class="learn-row"><h3>示例</h3><div class="learn-actions">
-              {copy_button("example", "复制示例")}{edit_button("example")}
-            </div></div>
-            <p id="example">{e(guide["example"])}</p>
-          </div>""")
-    for key, label in (("exercise", "换你来写"), ("check", "写完查一遍")):
-        if guide.get(key):
-            parts.append(f'<h3>{label}</h3><p>{e(guide[key])}</p>')
-    return "\n".join(parts) if parts else f'<p>{e(guide["description"])}</p>'
+def example_block(guide):
+    text = guide.get("example")
+    if not text:
+        return ""
+    return f"""
+      <div class="learn-example">
+        <div class="learn-row"><h3>示例</h3><div class="learn-actions">
+          {copy_button("example", "复制示例")}{edit_button("example")}
+        </div></div>
+        <p id="example">{e(text)}</p>
+      </div>"""
+
+
+def quick_answer(guide):
+    """The copy target contains just the command, never the heading or the worked example."""
+    prompt = guide.get("prompt")
+    if not prompt:
+        return example_block(guide)
+    title = "安装命令" if prompt.startswith("npx ") else "提示词"
+    return f"""<section class="quick-answer" id="practice">
+        <div class="learn-excerpt">
+          <div class="learn-row"><h2 id="quick-prompt">{title}</h2>{copy_button("quick-text")}</div>
+          <pre id="quick-text">{e(prompt)}</pre>
+        </div>
+        {example_block(guide)}
+      </section>"""
 
 
 def lesson(site, lang, slug, fields, body):
@@ -581,47 +591,53 @@ def lesson(site, lang, slug, fields, body):
             if index < 0:
                 return '<a href="/guides/#cases">← 返回影片拆解</a>'
             return '<a href="/guides/seedance-prompt-guide/#part-7">按秒拆分镜头 →</a>'
-        return f'<a href="/guides/#{key}"><small>返回学习路线</small>{ROUTES[key][1]}</a>'
+        return f'<a href="/guides/#{key}"><small>返回主题</small>{ROUTES[key][1]}</a>'
 
-    practice = exercise(guide) + writing_desk(site, lang, slug, draft)
+    desk = (f'<details class="guide-editor"><summary>带稿创作</summary>'
+            f'{writing_desk(site, lang, slug, draft)}</details>')
     if cinema:
-        primary = ('<a class="btn primary" href="#models">按模型拍视频</a><a href="#film">看 15 秒成片</a><a href="#motion">看试片</a><a href="#casting">选角和造型</a><a href="#skin">肤质</a>'
-                   '<a href="#quality-check">排错</a><a href="#story">从第一步跟拍</a>')
-        body = body.replace("<!-- script-desk -->", practice, 1)
-        practice = ""
+        primary = ('<a class="btn primary" href="#image-prompt">生图提示词</a>'
+                   '<a href="#beat">视频提示词</a><a href="#models">模型参数</a><a href="#casting">角色设计</a>'
+                   '<a href="#film">看 15 秒成片</a><a href="#motion">看试片</a>'
+                   '<a href="#quality-check">排错</a><a href="#story">制作流程</a>')
+        body = body.replace("<!-- script-desk -->", example_block(guide) + desk, 1)
+        desk = ""
     else:
-        primary = (f'<a class="btn primary" href="#practice">动手练习 ↓</a>{shortcuts}'
-                   '<a href="#write">开始创作</a>')
-        if key in ("video", "casting"):
-            start = {"video": "#start", "casting": "#audition"}[key]
+        if key in ("video", "casting") and not guide.get("prompt"):
             if slug == workshops.HUB:
-                start = "#choose"
-            elif slug == "grok-image-to-video":
-                start = "#compare"
-            secondary = ('<a href="#samples">看试片</a>' if slug == workshops.HUB else
-                         '<a href="/guides/image-to-video/#choose">按视频模型找教程</a>')
-            primary = (f'<a class="btn primary" href="{start}">开始操作</a>{secondary}'
-                       '<a href="/guides/foyege-ai-film/#quality-check">检查成片</a>')
-        if key == "video":
-            primary += '<a href="#shoot">拍正片第三镜</a>'
-        links = f'<ol>{links}</ol><a href="#practice">动手练习</a><a href="#write">开始创作</a>'
-        practice = f'<section id="practice"><h2>动手练习</h2>{practice}</section>'
-
+                primary = '<a href="#choose">选模型</a><a href="#inputs">首帧与尾帧</a><a href="#samples">看试片</a>'
+            elif key == "casting":
+                primary = ('<a href="#audition">选角提示词</a><a href="#costume">换装</a>'
+                           '<a href="#foyege">弗曳哥选角分析</a>')
+            else:
+                primary = ('<a href="#prompt">提示词</a><a href="#start">参数和首帧</a>'
+                           '<a href="#shoot">正片第三镜</a><a href="/guides/image-to-video/#choose">切换模型</a>')
+                if slug == "grok-image-to-video":
+                    primary += '<a href="#compare">看试片</a>'
+            body = '<span id="practice"></span>' + body
+        elif guide.get("prompt"):
+            primary = shortcuts
+            body = (quick_answer(guide) + '<details class="guide-notes" id="notes">'
+                    '<summary>详细步骤与依据</summary>' + body + '</details>')
+            links = '<li><a href="#quick-prompt">操作与示例</a></li>' + links
+        else:
+            primary = shortcuts
+            body = '<div id="practice">' + example_block(guide) + '</div>' + body
+        links = f'<ol>{links}</ol>'
     return f"""<article class="learning learn-lesson{" film-course" if cinema else ""}" data-lesson="{e(slug)}">
         <header class="learn-heading">
           <div class="learn-row">
             <a href="/guides/#{key}">{ROUTES[key][1]}</a>
-            <span>{i + 1:02} / {len(group):02}</span>
             <time datetime="{updated}">{updated}</time>
           </div>
           {site.h1(lang, fields["title"])}
           <p class="lead">{goal}</p>
-          <nav>{primary}</nav>
+          {f'<nav>{primary}</nav>' if primary else ""}
         </header>
         <div class="learn-columns">
           <aside class="learn-toc">
             <details open>
-              <summary>{"制作流程与知识点" if cinema else "本课目录"}</summary>
+              <summary>{"制作流程与知识点" if cinema else "本页目录"}</summary>
               <nav>{links}
                 <a href="/guides/#process-tree">按制作步骤找问题</a>
                 <a href="/glossary/">短剧术语表</a>
@@ -630,11 +646,8 @@ def lesson(site, lang, slug, fields, body):
           </aside>
           <div class="learn-reading">
             <div class="prose">{body}</div>
-            {practice}
-            <label class="learn-complete" hidden>
-              <input type="checkbox"> 我完成了这课 <small>进度只保存在本机</small>
-            </label>
-            <nav class="learn-neighbors">{neighbor(i - 1, "← 上一课")}{neighbor(i + 1, "下一课 →")}</nav>
+            {desk}
+            <nav class="learn-neighbors">{neighbor(i - 1, "← 上一篇")}{neighbor(i + 1, "下一篇 →")}</nav>
             {film_related(guides, routes.get("cases"), key)}
           </div>
         </div>

@@ -14,12 +14,15 @@ class Workshops(unittest.TestCase):
         prompts = set()
         for slug in (*workshops.LESSONS, workshops.CAST):
             with self.subTest(slug=slug):
-                for field in ("title", "description", "goal", "exercise", "check", "example"):
+                for field in ("title", "description", "goal", "example"):
                     self.assertTrue(lessons[slug][field].strip())
+                self.assertFalse({"exercise", "check"} & lessons[slug].keys())
                 raw = (learning.WEB / "content/zh" / f"guides__{slug}.html").read_text()
                 if slug not in (workshops.HUB, workshops.CAST):
                     self.assertIn('id="start"', raw)
                     self.assertIn('id="prompt"', raw)
+                    self.assertLess(raw.index('id="prompt"'), raw.index("<pre data-render"))
+                    self.assertLess(raw.index("<pre data-render"), raw.index('id="start"'))
                     self.assertIn('id="shoot"', raw)
                     shooting = raw.split('id="shoot"')[1]
                     self.assertIn('href="/static/rehearsal-3.png"', shooting)

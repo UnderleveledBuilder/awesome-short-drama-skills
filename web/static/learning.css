@@ -76,7 +76,6 @@
 .learn-route ol { padding: 0 0 var(--s-4) var(--s-12); font-size: var(--fs-14); }
 .learn-route li::marker, .learn-toc li::marker { color: var(--fog); }
 .learn-route a, .learn-resources li a { display: inline-block; padding: var(--s-2) 0; }
-.learn-route .is-done::after { content: " ✓"; }
 .learn-cover {
   display: block;
   overflow: hidden;
@@ -130,8 +129,7 @@
 }
 .learn-library li a:hover .learn-item-title { text-decoration: underline; text-underline-offset: var(--s-1); }
 .learn-item-title { display: block; font-size: var(--fs-18); font-weight: var(--medium); margin-bottom: var(--s-1); }
-.learn-outcome, .learn-done { color: var(--slate); font-size: var(--fs-14); }
-.learn-done { margin-inline-start: var(--s-3); font-weight: var(--medium); }
+.learn-outcome { color: var(--slate); font-size: var(--fs-14); }
 .learn-resources, .learn-toc details {
   border-top: 2px solid var(--ink);
   font-size: var(--fs-14);
@@ -147,7 +145,7 @@
   overscroll-behavior: auto;
 }
 
-/* Article with a separate rail for jumping between evidence and exercises. */
+/* Article with a separate rail for jumping between examples and supporting material. */
 .learn-heading { max-width: var(--reading); margin: var(--s-8) 0; }
 .learn-heading .learn-row { justify-content: flex-start; font-size: var(--fs-14); color: var(--slate); gap: var(--s-3); }
 .learn-heading time { color: var(--fog); margin-inline-start: auto; }
@@ -211,12 +209,11 @@
 }
 .learn-actions { display: flex; justify-content: end; flex-wrap: wrap; gap: var(--s-3); }
 .learning :is(.learn-copy, .learn-edit):hover, .learn-filter button:hover { text-decoration-color: currentColor; }
-#practice { border-top: 2px solid var(--ink); padding-top: var(--s-6); margin-top: var(--s-8); }
 .learn-example h3 { margin: 0; }
 .learn-example p { margin: var(--s-2) 0 0; white-space: pre-line; font-size: var(--fs-18); }
 .learning .learn-desk { max-width: var(--reading); margin-top: var(--s-8); }
 .learn-desk h2 { margin: 0; color: var(--on-ink); }
-.learn-mode, .learn-mode label, .learn-complete {
+.learn-mode, .learn-mode label {
   display: flex;
   gap: var(--s-2);
   align-items: center;
@@ -233,9 +230,6 @@
 .learning .learn-desk .learn-copy { color: var(--on-ink); text-decoration-color: var(--on-ink-line); }
 .learning .learn-desk .learn-copy:disabled { color: var(--on-ink-fog); cursor: default; text-decoration: none; }
 .learning .learn-too-long { color: var(--subtitle); }
-.learn-complete { margin: 0 0 var(--s-4); }
-.learn-complete small { color: var(--fog); }
-.learn-complete input { accent-color: var(--ink); }
 .learn-neighbors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
 .learn-neighbors a { display: block; border-top: 1px solid var(--line-strong); padding: var(--s-4) 0; text-decoration: none; }
 .learn-neighbors a:hover { text-decoration: underline; }
@@ -682,4 +676,38 @@
   .film-course.learn-ready .film-tree { max-height: min(68dvh, 100dvh - var(--s-16) * 3); overflow-y: auto; }
   .film-course .film-tree a { display: flex; align-items: center; min-height: var(--control-m); }
   .film-course .film-step > h2:first-child { font-size: var(--fs-20); }
+}
+
+/* The runnable text is also the first copy target on small screens. */
+.learning.learn-lesson .learn-heading { margin-block: var(--s-4); max-width: 64rem; }
+.learn-lesson .learn-heading .lead { font-size: var(--fs-16); line-height: var(--lh-body); margin-bottom: 0; }
+.learn-lesson .learn-heading nav { margin-top: var(--s-3); }
+.learn-lesson .learn-reading > .prose { padding-block: var(--s-3); }
+.learn-reading .prose :is(.quick-answer h2, .learn-example h3) {
+  border: none; padding: 0; margin: 0; font-size: var(--fs-16);
+}
+.learn-reading .quick-answer .learn-excerpt { margin-top: 0; }
+.quick-answer .learn-row { margin-bottom: var(--s-2); }
+.learn-reading .prose .learn-example p { margin-bottom: 0; font-size: var(--fs-16); }
+.learn-reading .prose > h2:first-of-type {
+  border: none; padding-top: 0; margin-top: 0;
+}
+.learn-lesson .guide-notes, .learn-lesson .guide-editor {
+  border-top: 1px solid var(--line-strong); margin: 0; color: var(--ink);
+}
+.learn-lesson :is(.guide-notes, .guide-editor) > summary {
+  cursor: pointer; font-size: var(--fs-16); padding-block: var(--s-3);
+}
+.guide-editor .learn-desk { margin-block: 0 var(--s-4); }
+.learn-reading .learn-excerpt:has(pre[data-render]) { display: flex; flex-direction: column; padding-block: var(--s-3) var(--s-4); }
+.learn-reading .learn-excerpt:has(pre[data-render]) .learn-actions {
+  order: -1; margin: 0 0 var(--s-1); min-height: 0;
+}
+.learn-lesson .prose .learn-excerpt .learn-copy { text-decoration: none; font-weight: var(--medium);
+  border-radius: var(--r-control); color: var(--paper); background: var(--ink); padding-inline: var(--s-3); }
+@media (max-width: 650px) {
+  .learning.learn-lesson .learn-heading h1.display { font-size: var(--fs-28); margin-block: var(--s-2); }
+  .learning.learn-lesson .learn-heading nav { gap: var(--s-2) var(--s-3); }
+  .learn-reading .prose h2 { font-size: var(--fs-20); }
+  .learn-lesson .learn-heading .learn-row { gap: var(--s-2); }
 }

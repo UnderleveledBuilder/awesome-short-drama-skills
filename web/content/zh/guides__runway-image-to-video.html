@@ -1,37 +1,33 @@
 <!--
-title: Runway Gen-4.5 图生视频，怎样拍出固定近景？
-seo_title: Runway Gen-4.5 图生视频，怎样拍出固定近景？ | AI 影片学习中心
-description: 下载雨夜鼓手首帧，跟着 Runway 网页菜单设置 5 秒、16:9 和帧率，用两条动作提示练固定机位和换角度。
-crumb: Runway Gen-4.5 图生视频，怎样拍出固定近景？
+title: Runway Gen-4.5 固定机位图生视频提示词
+seo_title: Runway Gen-4.5 固定机位图生视频提示词 | AI 影片学习中心
+description: Runway Gen-4.5 的固定机位提示词、首帧上传、画幅、帧率和窗外反打镜头示例。
+crumb: Runway Gen-4.5 固定机位图生视频提示词
 kind: 教程
 route: video
 updated: 2026-12-20
-goal: 手中只有一张画面，想原样开镜。先拍 5 秒固定近景，再试着把镜头挪到窗外。
-exercise: 换成你的人物，保留第一句固定机位，只改眼睛最后看向的东西。
-check: 来回播放开头和结尾。若窗框一直往外走，说明镜头还在推。
+goal: 图片决定开场。提示词写动作和保持不动的参照物，例如窗框始终贴着画面左边。
 -->
-<h2 id="start">把照片放到视频提示框</h2>
-<p class="workshop-source">看左窗是试光。要跟拍《雨夜排练厅》，<a href="#shoot">换成看右边搭档的正片首帧和动作稿</a>。</p>
-<!-- frame-kit -->
-<ol>
-<li>在 Runway 网页的 Apps View 顶部搜 Gen-4.5。若已经在工具里，进入 Video，在左下角的模型菜单选 Gen-4.5。官方教程列出的门槛为 Standard 或以上。看不到这个型号时先查账户权限。</li>
-<li>把首帧拖入提示框，等缩略图出现。只贴文字会走文生视频。这里用图片决定第一帧，别再写一遍她的年龄、脸型和服装。</li>
-<li>打开 Aspect Ratio 选 16:9，Duration 选 5 秒。与这份示例的时间线对齐时，在 Advanced 里把 FPS 设为 24。选择一条，普通预览按 720p。检查用点之后按 Generate。成片右下方有下载按钮。</li>
-</ol>
-<h2 id="prompt">用正面描述锁住画面</h2>
-<p>把“不要摇、不要推、不要变焦”换成你想看到的状态。给背景留一个可以核对的位置。</p>
+<h2 id="prompt">5 秒固定近景提示词</h2>
 <pre data-render>固定机位，一条连续近景。窗的左边框始终停在画面左边缘，视野大小不变。她先看手机，目光慢慢移向左边的窗，下巴轻轻抬起，肩膀保持放松。最后停在那里。细小的雨滴滑过玻璃。</pre>
-<p>脸看起来不错，画面却在推近？先检查原图有没有明显的运动拖影。去掉提示里有关放大、靠近、突出眼神的词，保留下面两句再试。要雨声就在剪辑时铺一条独立的雨声轨。</p>
+<h2 id="start">Gen-4.5 · 5 秒，每秒 24 帧</h2>
+<p>Runway 网页 → Apps View → 搜 Gen-4.5，或进入 Video 从左下角选模型。官方列出的门槛是 Standard 或以上。</p>
+<p>将<a href="/static/drummer-night.png" download>低头首帧</a>拖进提示框，等缩略图出现再贴上文。选 Aspect Ratio 16:9、Duration 5 秒、Advanced → FPS 24。用 720p 预览，核对用点后点 Generate。</p>
+<p><strong>要点</strong>　直接写“窗框始终贴着左边缘”，比连写“不要推、不要摇、不要变焦”更具体。人脸和服装已在首图里，动作稿只描述变化。</p>
+<p><a href="#shoot">正片第三镜用另一张首帧，视线朝右。</a></p>
+<!-- frame-kit -->
+<p>画面仍在推近，换掉有运动拖影的首图，删去放大和靠近的描述。雨声在剪辑时单独添加。</p>
 <pre data-render>静止的摄影机。她从手机上抬眼看向左边窗户，头只抬起一点。</pre>
-<h2 id="angle">想从窗外反拍她，先换哪张图？</h2>
-<p>在 Tool 里切到 Image，进入 References，用鼓手定妆照作人物参考。先画下一镜的首帧。确认她隔着玻璃看过来、脸和衬衫对得上，再把新图送回 Video 的 Gen-4.5。直接用室内首帧要求镜头穿窗，会把一次切镜变成复杂的摄影机运动。</p>
+<h2 id="angle">从窗外反拍，先换首帧</h2>
+<p>Tool → Image → References，上传<a href="/static/drummer-portrait.png" download>鼓手定妆照</a>，用下面的生图提示词画窗外机位。把新图送回 Video → Gen-4.5。直接在室内首帧上写“穿过窗户”，会让镜头移动。</p>
 <pre data-render>保持参考人物的短发、眉形、衬衫和年龄。从夜雨中的窗外向排练厅内看。前景是有几点雨滴的玻璃，人物在玻璃后面朝窗外看。焦点在眼睛，背景是昏暗的暖灯。</pre>
 <p class="workshop-source">依据 Runway 帮助中心的 Gen-4.5 创建指南、图生视频提示指南和 References 换机位示例。操作说明已核对，本站未在 Runway 渲染本镜。</p>
-<h2 id="shoot">拍正片第三镜，留下收住笑的 4 秒</h2>
+<h2 id="shoot">正片示例 · 看向右侧搭档，收住笑</h2>
 <div class="take-choice">
 <a href="/static/drummer-night.png" download><img loading="lazy" src="/static/drummer-night.png" alt="" width="1672" height="941"><span>试光 · 看左窗</span></a>
 <a href="/static/rehearsal-3.png" download><img loading="lazy" src="/static/rehearsal-3.png" alt="" width="1672" height="941"><span>正片 · 下载朝右的首帧</span></a>
 </div>
 <p>用 Gen-4.5 的图生视频，16:9、5 秒，Advanced 里选每秒 24 帧。起始图已定好构图，正文只写运动。</p>
 <pre data-render translate="no" lang="en">Locked close-up. She reads in silence. At one second a small smile escapes. At two seconds her eyes move first, then her head turns slightly toward her partner offscreen right. By four seconds her lips press together, the smile gone. She holds that gaze. The frame stays still.</pre>
-<p>先试剪开头 4 秒，放到成片的第 5 至 9 秒。若她刚刚抬头就被切掉，把这 4 秒往后移，直到能看出笑意消失。<a href="/static/rehearsal-3.mp4" download>下载 Grok 第三镜原片</a> · <a href="/guides/foyege-ai-film/#first-take">回主课拍摄</a> · <a href="/guides/foyege-ai-film/#rushes">接着剪五镜</a></p>
+<p>取前 4 秒，放在成片第 5 到 9 秒。笑意消失得晚，就把取片区间向后移。</p>
+<p><a href="/static/rehearsal-3.mp4" download>下载 Grok 第三镜原片</a> · <a href="/guides/foyege-ai-film/#first-take">第三镜机位与素材绑定</a> · <a href="/guides/foyege-ai-film/#rushes">五镜素材和剪辑表</a></p>

@@ -1,35 +1,33 @@
 <!--
-title: 海螺 2.3 与 MiniMax H3，为什么找不到尾帧？
-seo_title: 海螺 2.3 与 MiniMax H3，为什么找不到尾帧？ | AI 影片学习中心
+title: 海螺 2.3 和 MiniMax H3 图生视频提示词
+seo_title: 海螺 2.3 和 MiniMax H3 图生视频提示词 | AI 影片学习中心
 description: 用海螺 2.3 的固定机位指令拍 6 秒，换 MiniMax H3 同时放首尾帧拍 5 秒。附输入示范、时长选择和声音处理。
-crumb: 海螺 2.3 与 MiniMax H3，为什么找不到尾帧？
+crumb: 海螺 2.3 和 MiniMax H3 图生视频提示词
 kind: 教程
 route: video
 updated: 2026-12-20
-goal: 同一个菜单里，2.3 适合从单图开始，H3 可以加尾帧。先认清选中的型号，再传图。
-exercise: 先看自己选的型号，再决定要上传一张还是两张图。给画外雨声留出位置。
-check: 末帧要接窗外的镜头。若最后半秒还在转头，先想好从哪一帧切走。
+goal: 海螺 2.3 和 2.3-Fast 只接首帧。需要尾帧和原生声音，选 MiniMax H3。
 -->
-<h2 id="start">海螺 2.3，只有首帧怎么拍？</h2>
-<p class="workshop-source">看左窗是试光。要跟拍《雨夜排练厅》，<a href="#shoot">换成看右边搭档的正片首帧和动作稿</a>。</p>
-<!-- frame-kit -->
-<ol>
-<li>打开海螺国际版 Image to Video，选 Start/End Frame。模型选 Hailuo 2.3，试动作也可以选 2.3-Fast。即使菜单写着 End，这两个版本只接首帧。放入低头图，抬眼图先留着比对。</li>
-<li>选 768p、6 秒。时长想留 5 秒，多出来的 1 秒给剪辑。在提示词框里保留第一对英文方括号及其中内容，不要再叠加推镜、摇镜。核对费用后点 Create。</li>
-</ol>
-<h2 id="prompt">给 2.3 的固定机位指令</h2>
+<h2 id="prompt">海螺 2.3 固定机位提示词</h2>
 <pre data-render>[Static shot] 相机静止。第一秒她低头看左下角的手机。第 1 至 3 秒，视线从手机慢慢移到画面左侧窗户，下巴轻轻抬起。第 3 至 6 秒保持这个眼神。双唇闭合，肩膀不动。窗框留在原地，焦点在近侧眼睛。</pre>
-<p>在第 5 秒暂停。眼神已经到位，就剪去末秒。若她还在抬头，看看能不能从开头剪掉一秒。必须保留原首帧时，把动作提前写成“第一秒结束立刻抬眼，第三秒前看定窗外”。</p>
-<h2 id="h3">换 MiniMax H3，首尾帧加原生声音</h2>
-<p>在 Create 里改选 MiniMax H3，选首尾帧。低头图在前，抬眼图在后。别把两张一起塞进 Omni Reference 的 Refs。设 5 秒、16:9。若能选 768p 可先预览，若只显示 2K，先看清扣点。官方步骤和常见问题对低分辨率开放时间的写法不同。</p>
+<h2 id="start">海螺 2.3 · 6 秒，768p</h2>
+<p>海螺国际版 → Image to Video → Start/End Frame → Hailuo 2.3 或 2.3-Fast。把<a href="/static/drummer-night.png" download>低头图</a>放在起始帧，抬眼图仅作对照。</p>
+<p>选 768p、6 秒。粘贴上文，保留开头的英文方括号和运镜指令，核对费用后点 Create。</p>
+<p><strong>要点</strong>　固定镜头里不要再写推镜或摇镜。只留 5 秒时，抬眼完成就剪去末秒。动作太慢，改成“第一秒结束立刻抬眼，第三秒前看定窗外”。</p>
+<p><a href="#shoot">正片第三镜用另一张首帧，视线朝右。</a></p>
+<!-- frame-kit -->
+<h2 id="h3">MiniMax H3 · 首尾帧和原生声音</h2>
+<p>Create → MiniMax H3 → 首尾帧。低头图放开头，抬眼图放结尾。两张都放进 Omni Reference 的 Refs，无法限定起止姿势。</p>
+<p>选 5 秒、16:9。有 768p 可先预览，只显示 2K 时确认扣点。官方操作页和常见问题对低分辨率的开放时间说法不同。</p>
 <pre data-render>固定近景。第一秒低头看手机，接着眼神移向窗外，头轻轻跟上，停在结束画面。全程嘴唇轻合。只能听见细雨落在玻璃上的轻响，室内安静。</pre>
-<p>H3 会带原生立体声。画面好、雨声不对，静音后换音轨即可。若嘴也在说话，才需要改动作稿。2.3 的素材也可以在后期统一铺声音。</p>
+<p>H3 输出原生立体声。雨声音色不合适就静音换轨。嘴也在动时，把“全程嘴唇轻合”移到提示词开头。</p>
 <p class="workshop-source">依据海螺官方 2.3 操作页与常见问题、运镜指令手册、MiniMax H3 创建说明。本站未在海螺渲染本镜。</p>
-<h2 id="shoot">拍正片第三镜，留下收住笑的 4 秒</h2>
+<h2 id="shoot">正片示例 · 看向右侧搭档，收住笑</h2>
 <div class="take-choice">
 <a href="/static/drummer-night.png" download><img loading="lazy" src="/static/drummer-night.png" alt="" width="1672" height="941"><span>试光 · 看左窗</span></a>
 <a href="/static/rehearsal-3.png" download><img loading="lazy" src="/static/rehearsal-3.png" alt="" width="1672" height="941"><span>正片 · 下载朝右的首帧</span></a>
 </div>
 <p>用海螺 2.3，只放起始图。选 768p、6 秒。保留下面的英文运镜指令，后两秒供剪辑。</p>
 <pre data-render>[Static shot] 固定近景，一镜到底。第 1 秒她低头读消息。第 2 秒她忍不住微笑，嘴唇仍然闭着。第 3 秒眼睛先转向画面右边的搭档，头微微跟上。到第 4 秒她收住笑，嘴唇轻抿。余下时间保持向右的视线，只有自然呼吸。</pre>
-<p>先试剪开头 4 秒，放到成片的第 5 至 9 秒。若她刚刚抬头就被切掉，把这 4 秒往后移，直到能看出笑意消失。<a href="/static/rehearsal-3.mp4" download>下载 Grok 第三镜原片</a> · <a href="/guides/foyege-ai-film/#first-take">回主课拍摄</a> · <a href="/guides/foyege-ai-film/#rushes">接着剪五镜</a></p>
+<p>取前 4 秒，放在成片第 5 到 9 秒。笑意消失得晚，就把取片区间向后移。</p>
+<p><a href="/static/rehearsal-3.mp4" download>下载 Grok 第三镜原片</a> · <a href="/guides/foyege-ai-film/#first-take">第三镜机位与素材绑定</a> · <a href="/guides/foyege-ai-film/#rushes">五镜素材和剪辑表</a></p>
