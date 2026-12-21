@@ -1,0 +1,30 @@
+<!--
+title: Grok Imagine 实拍，给不给尾帧，动作差多少？
+seo_title: Grok Imagine 实拍，给不给尾帧，动作差多少？ | AI 影片学习中心
+description: 两个原始视频、两张 PNG、同一段英文提示。逐秒看 Grok 的单图与首尾帧结果，学会检查时长、运动幅度和最终构图。
+crumb: Grok Imagine 实拍，给不给尾帧，动作差多少？
+kind: 教程
+route: video
+updated: 2026-12-20
+goal: 先看成片。她都抬眼看了窗外，但一个镜头更像突然听见声音，另一个像想了一会儿才回神。
+exercise: 播放到转眼那一刻，找出能接入窗外反打的剪辑点。剪一版让观众觉得她听见了人声。
+check: 两条只取相同的前 5 秒比较。确认第一帧主体位置、眼神启动的时间和最后一秒的下巴高度。
+-->
+<h2 id="compare">两段真实输出，先静音看眼睛</h2>
+<!-- two-takes -->
+<p><strong>我会把哪条剪进片子？</strong>如果窗外忽然有人叫她，用左边的单图版，声音放在第 1 秒之前。如果她读完一条难以启齿的消息，选右边这条，保留她低头停顿和眨眼的时间。</p>
+<p>两次都要求生成 5 秒。查调用记录才发现，单图工具实际传入 6 秒，输出 145 帧，1264 × 720。首尾帧工具传入 5 秒，输出 121 帧，1280 × 720。两条都是每秒 24 帧，保留原片。输入模式和时长都不同，每种只做了一次，不能把表演差异全归给尾帧。</p>
+<h2 id="start">照着做，先决定要不要规定她最后看哪里</h2>
+<!-- frame-kit -->
+<p>本站这次用 Grok CLI 1.0.77 的视频工具。它没给出底层模型版本。网页版用户如果只看到上传一张图片的入口，先做单图版。没有独立的尾帧栏时，别把两张照片拼到一张图里。</p>
+<ol>
+<li>单图版。把低头图作为图生视频的起始图片。在命令行助手里用 <code translate="no">image_to_video</code>，把这张图给 <code translate="no">image</code>。复查工具最终采用的值，本站这次是 6 秒、720p。</li>
+<li>首尾帧版。调用 <code translate="no">reference_to_video</code>。低头图放进 <code translate="no">first_frame</code>，抬眼图放进 <code translate="no">last_frame</code>，其他参考图留空。16:9、5 秒、720p。</li>
+<li>在提示框写两个姿势之间发生的动作。把下面这段原文复制到提示词栏。每次只出一条，先核对用量。两条都保留了生成的音轨。</li>
+</ol>
+<h2 id="prompt">两次实际传入的动作原文</h2>
+<pre data-render lang="en" translate="no">Locked-off close-up. At first she is reading her phone. She slowly raises her eyes toward the rainy window on screen left, lifting her chin slightly, then holds her gaze there. Her lips stay closed. The phone, shoulders, camera, framing and lighting stay still. Quiet rain on glass, no dialogue, no music. One continuous shot.</pre>
+<p>这段话只让她从手机抬眼看左窗，轻抬下巴停住。相机锁定，手机和肩膀不动，留雨声。原文里的画面方向是观众的左边。</p>
+<h2 id="fix">结尾对了，中间却在变脸</h2>
+<p>先把两张原图快速切换，看窗框、肩线、发际线跳不跳。若肩线已经不同，重做尾图时只改眼神和下巴。若原图能对上，回放中段检查眨眼那几帧。眼皮闭合容易被误看成换脸，盯鼻翼和下巴会更清楚。</p>
+<p class="workshop-source">依据本站两次生成记录和下载原片。xAI 开发文档的参考视频接口使用另一套字段，网页、CLI 和开发接口的控件不能照抄。</p>

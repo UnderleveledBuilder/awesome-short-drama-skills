@@ -3,6 +3,15 @@
   const tree = document.querySelector("#process-tree");
   if (!tree) return;
   const aliases = {
+    casting: "角色形象设计|人物形象|人物设计|试镜|选角|塑造角色|造型|人设|定妆|造型设计|character design|casting|wardrobe|キャラクター|配役|캐릭터|Figurendesign|personagem",
+    foyege: "弗曳哥|马尔芙|马尔福|foyege|malfoy|角色设计|为什么火",
+    seedance: "即梦|豆包|seedance|全能参考|首尾帧|参考图|jimeng",
+    kling: "可灵|kling|omni|主体绑定|multi-shot|多镜头",
+    wan: "万相|通义|wan|百炼|续写|alibaba",
+    hailuo: "海螺|hailuo|minimax|h3|首尾帧",
+    veo: "veo|flow|谷歌|google|帧转视频",
+    runway: "runway|gen4|gen-4|gen 4",
+    grok: "grok|imagine|样片|实拍|首尾帧|xai|实测|对照|video samples",
     texture: "画质|画面质感|电影感|电影质感|画面廉价|塑料感|cinematic|film look|image quality|texture|映画のような|質感|画質|영화 같은|질감|화질|filmlook|bildqualität|textur|cinematográfico|qualidade de imagem|textura",
     skin: "画质|质感|蜡像|蜡脸|蜡感|假脸|皮肤太假|皮肤像塑料|磨皮|毛孔|肤质|waxy|wax skin|plastic skin|skin texture|skin detail|蝋人形|肌の質感|ツルツル|밀랍|피부 질감|인형 같|wachshaut|wachsfigur|wachsartig|hautstruktur|pele de cera|pele artificial|pele plástica",
     light: "画质|质感|电影感|布光|打光|光线|光影|层次感|lighting|shadows|flat light|照明|陰影|ライティング|조명|명암|licht|beleuchtung|iluminação|sombras",

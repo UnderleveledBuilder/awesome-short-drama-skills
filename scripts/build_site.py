@@ -32,6 +32,7 @@ from lib import DATA, ROOT, load_meta, load_toml, load_valid, third_party_text
 import build_evals
 from locales import Body, Catalog, LANGS, structured
 import learning
+import workshops
 from guide_links import check_guides
 
 WEB = ROOT / "web"
@@ -359,6 +360,8 @@ class Site:
         self.pages = []
         self.titles = {}
         self.language_js = asset("language.js")
+        self.workshop_assets = (f'<link rel="stylesheet" href="{asset("workshops.css")}">\n'
+                                f'<script src="{asset("workshops.js")}" defer></script>')
         self.frame_assets = (f'<link rel="stylesheet" href="{asset("frame-check.css")}">\n'
                              f'<script src="{asset("frame-check.js")}" defer></script>')
         self.process_assets = (f'<link rel="stylesheet" href="{asset("process-tree.css")}">\n'
@@ -613,6 +616,7 @@ class Site:
 {self.learning_assets if path.startswith("/guides/") else ""}
 {self.process_assets if path == "/guides/" else ""}
 {self.frame_assets if path == "/guides/foyege-ai-film/" else ""}
+{self.workshop_assets if path.startswith("/guides/") and path.split("/")[2] in (*workshops.LESSONS, workshops.CAST, learning.FIRST_FILM) else ""}
 {f'<script src="{self.js}" defer></script>' if "data-write " in body else ""}
 <link rel="alternate" type="application/json" href="/data.json" title="Awesome Short Drama Skills data">
 {head_ld}
@@ -934,6 +938,9 @@ class Site:
                  f"目前收录 {len(items)} 个在仓库说明里写明适配 {label} 的短剧 skill，覆盖分镜、视频提示词和出片。星数最高的是 {top}。数据更新于 {d.updated}。",
                  f"{len(items)} short drama skills say in their README that they target {label}, covering storyboards, video prompts and production. Most starred: {top}. Data updated {d.updated}.")
         body = (self.h1(lang, L(lang, f'{label} 短剧 Skill', f'{label} skills for AI short drama')) + f'<p class="lead">{e(lead)}</p>'
+                + (f'<p><a href="{url(lang, learning.guide_url(workshops.CATALOG[key]))}">'
+                   f'{L(lang, "用这款模型做图生视频", "Animate a still with this model")} →</a></p>'
+                   if key in workshops.CATALOG else "")
                 + self.video_door(lang, key, "" if key in VIDEO_TARGETS else label)
                 + f'<div id="model-skills">{self.entries(items, lang)}</div>')
         title = L(lang, f"{label} 短剧 Skill：{len(items)} 个适配 {label} 的分镜和提示词 skill",
