@@ -400,14 +400,6 @@
 .film-course .step-pager a:last-child { margin-left: auto; text-align: end; }
 @media (min-width: 901px) {
   .film-course .learn-columns { grid-template-columns: minmax(260px, 27%) minmax(0, 1fr); gap: var(--s-12); }
-  .film-course .learn-heading {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(auto, 32%);
-    column-gap: var(--s-4);
-    align-items: center;
-  }
-  .film-course .learn-heading .learn-row, .film-course .learn-heading .lead { grid-column: 1 / -1; }
-  .film-course .learn-heading nav { grid-area: 2 / 2; justify-content: end; margin: 0; }
   .film-course .learn-toc { top: var(--s-3); max-height: calc(100dvh - var(--s-6)); }
   .film-course .learn-toc nav > input { position: sticky; top: 0; padding-block: var(--s-1); }
   .film-course .learn-toc summary { padding-block: var(--s-2); }

@@ -119,26 +119,30 @@
       if (box.id === "draft" && !root.dataset.lesson && /^(sds-home-material|sds-video-[a-z0-9-]{1,30})$/.test(source)) {
         url.searchParams.set("from", source);
       }
+      if (root.classList.contains("film-course") &&
+          new URLSearchParams(location.search).get("utm_source") === "case-share") {
+        url.searchParams.set("from", url.searchParams.get("from") + "-share");
+      }
       const text = box.id === "draft" ? draftForWriter(box.value) : box.value.trim();
       url.hash = "idea=" + encodeURIComponent(text);
       if (event.ctrlKey || event.metaKey || event.shiftKey) window.open(url, "_blank", "noopener");
       else leave(url);
     });
   }
-  function pointToDraft(event) {
-    if (event?.type === "click" || location.hash === "#draft") {
-      openDetails(desk);
-      modes.find((r) => r.value === "draft").checked = true;
-      updateDesk();
-      desk.scrollIntoView();
-      id("draft").focus({preventScroll: true});
-    }
+  function pointToDesk(event) {
+    const mode = (event?.currentTarget?.hash || location.hash).slice(1);
+    if (mode !== "idea" && mode !== "draft") return;
+    openDetails(desk);
+    modes.find((r) => r.value === mode).checked = true;
+    updateDesk();
+    desk.scrollIntoView();
+    id(mode).focus({preventScroll: true});
   }
-  pointToDraft();
-  for (const link of all('a[href="#draft"]')) {
-    link.addEventListener("click", pointToDraft);
+  pointToDesk();
+  for (const link of all('a[href="#draft"], a[href="#idea"]')) {
+    link.addEventListener("click", pointToDesk);
   }
-  window.addEventListener("hashchange", pointToDraft);
+  window.addEventListener("hashchange", pointToDesk);
   window.addEventListener("pageshow", updateDesk);
   updateDesk();
 
@@ -296,7 +300,10 @@
       selected.setAttribute("aria-current", "location");
       previous = selected;
       // Store the heading ID only. Never collect searches, URL parameters or text.
-      try { localStorage.setItem(position(lesson), selected.hash); } catch {}
+      try {
+        const shot = id(location.hash.slice(1))?.closest(".case-shot");
+        localStorage.setItem(position(lesson), shot ? "#" + shot.id : selected.hash);
+      } catch {}
     }
     function reveal(event) {
       const target = id(location.hash.slice(1));
@@ -311,12 +318,16 @@
       for (const group of groups) group.classList.toggle("is-active", group === active.group);
       layoutGroups();
       if (mobile.matches) toc.open = false;
+      // A new shot can have the same default reading chapter as the last one.
+      previous?.removeAttribute("aria-current");
+      previous = undefined;
       // The browser cannot follow a fragment while its chapter is hidden.
       if (target && !target.hidden && root.contains(target)) {
         if (event && target.matches("h2, h3")) {
           target.tabIndex = -1;
           target.focus({preventScroll: true});
         }
+        if (target.closest(".case-shot")) target.closest(".case-shot").open = true;
         target.scrollIntoView();
       }
       mark();
@@ -342,6 +353,8 @@
         localStorage.setItem(last, lesson);
         return;
       }
+      const saved = one(".case-saved");
+      if (saved) saved.hidden = localStorage.getItem("sds.bookmark.foyege") !== "1";
       const recent = localStorage.getItem(last);
       const item = library.find(row => row.dataset.guide === recent);
       if (!item) return;

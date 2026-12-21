@@ -35,7 +35,7 @@ def pages(site):
     description = "从人物底图到五秒车窗转脸，拆开生图参数、肤质提示词和逐秒动作。再用弗曳哥的群像教学与原片讲清换机位、转焦和悬念剪辑。"
     methods = (Path(__file__).resolve().parents[1] / "web/learn/foyege.html").read_text(encoding="utf-8")
     body = f"""<article class="watch-index">
-      <header>{site.h1("zh", title)}
+      <header><a href="/guides/foyege-ai-film/">↑ 案例目录</a>{site.h1("zh", title)}
         <p class="lead">先做一张经得起放大的脸，再写五秒里眼睛、头和光各怎么动。下面用弗曳哥的车窗镜头讲生成，用雪地邀舞和舞会预告讲剪辑。</p>
       </header>
       {methods}
