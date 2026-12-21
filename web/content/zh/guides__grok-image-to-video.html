@@ -11,6 +11,7 @@ exercise: 播放到转眼那一刻，找出能接入窗外反打的剪辑点。�
 check: 两条只取相同的前 5 秒比较。确认第一帧主体位置、眼神启动的时间和最后一秒的下巴高度。
 -->
 <h2 id="compare">两段真实输出，先静音看眼睛</h2>
+<p class="workshop-source">看左窗是试光。要跟拍《雨夜排练厅》，<a href="#shoot">换成看右边搭档的正片首帧和动作稿</a>。</p>
 <!-- two-takes -->
 <p><strong>我会把哪条剪进片子？</strong>如果窗外忽然有人叫她，用左边的单图版，声音放在第 1 秒之前。如果她读完一条难以启齿的消息，选右边这条，保留她低头停顿和眨眼的时间。</p>
 <p>两次都要求生成 5 秒。查调用记录才发现，单图工具实际传入 6 秒，输出 145 帧，1264 × 720。首尾帧工具传入 5 秒，输出 121 帧，1280 × 720。两条都是每秒 24 帧，保留原片。输入模式和时长都不同，每种只做了一次，不能把表演差异全归给尾帧。</p>
@@ -28,3 +29,11 @@ check: 两条只取相同的前 5 秒比较。确认第一帧主体位置、眼�
 <h2 id="fix">结尾对了，中间却在变脸</h2>
 <p>先把两张原图快速切换，看窗框、肩线、发际线跳不跳。若肩线已经不同，重做尾图时只改眼神和下巴。若原图能对上，回放中段检查眨眼那几帧。眼皮闭合容易被误看成换脸，盯鼻翼和下巴会更清楚。</p>
 <p class="workshop-source">依据本站两次生成记录和下载原片。xAI 开发文档的参考视频接口使用另一套字段，网页、CLI 和开发接口的控件不能照抄。</p>
+<h2 id="shoot">拍正片第三镜，留下收住笑的 4 秒</h2>
+<div class="take-choice">
+<a href="/static/drummer-night.png" download><img loading="lazy" src="/static/drummer-night.png" alt="" width="1672" height="941"><span>试光 · 看左窗</span></a>
+<a href="/static/rehearsal-3.png" download><img loading="lazy" src="/static/rehearsal-3.png" alt="" width="1672" height="941"><span>正片 · 下载朝右的首帧</span></a>
+</div>
+<p>这就是本站实际拍摄的第三镜。单图放进 image_to_video，6 秒、720p。下面是实际提交的英文原文，成片取前 4 秒。</p>
+<pre data-render translate="no" lang="en">Locked off intimate close-up, one continuous take. First second, her gaze stays DOWN reading a phone below the frame. At one second a small involuntary closed mouth smile of relief. At two seconds she glances up to her partner offscreen to SCREEN RIGHT, eyes leading a small turn to the right. She immediately suppresses her smile and presses her lips gently together. By four seconds her smile is gone. Hold that concerned gaze to the right. Her shoulders remain still. Natural breathing. Soft rain tapping glass only. No dialogue or music.</pre>
+<p>先试剪开头 4 秒，放到成片的第 5 至 9 秒。若她刚刚抬头就被切掉，把这 4 秒往后移，直到能看出笑意消失。<a href="/static/rehearsal-3.mp4" download>下载 Grok 第三镜原片</a> · <a href="/guides/foyege-ai-film/#first-take">回主课拍摄</a> · <a href="/guides/foyege-ai-film/#rushes">接着剪五镜</a></p>

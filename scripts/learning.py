@@ -367,7 +367,7 @@ def guides_index(site, lang):
     body = f"""<div class="learning learn-index">
       <div class="learn-row learn-mast">
         {site.h1(lang, title)}
-        <nav><a href="/guides/foyege-ai-film/#story">从第一步跟拍</a>{watch}<a href="#library">全部教程</a><a href="#pick">选工具</a></nav>
+        <nav><a href="/guides/foyege-ai-film/#film">看 15 秒成片</a><a href="/guides/foyege-ai-film/#story">从第一步跟拍</a>{watch}<a href="#library">全部教程</a><a href="#pick">选工具</a></nav>
       </div>
       <p class="learn-return" hidden>上次读到 <a></a></p>
       {process_tree.render()}
@@ -585,7 +585,7 @@ def lesson(site, lang, slug, fields, body):
 
     practice = exercise(guide) + writing_desk(site, lang, slug, draft)
     if cinema:
-        primary = ('<a class="btn primary" href="#models">按模型拍视频</a><a href="#motion">看试片</a><a href="#casting">选角和造型</a><a href="#skin">肤质</a>'
+        primary = ('<a class="btn primary" href="#models">按模型拍视频</a><a href="#film">看 15 秒成片</a><a href="#motion">看试片</a><a href="#casting">选角和造型</a><a href="#skin">肤质</a>'
                    '<a href="#quality-check">排错</a><a href="#story">从第一步跟拍</a>')
         body = body.replace("<!-- script-desk -->", practice, 1)
         practice = ""
@@ -602,6 +602,8 @@ def lesson(site, lang, slug, fields, body):
                          '<a href="/guides/image-to-video/#choose">按视频模型找教程</a>')
             primary = (f'<a class="btn primary" href="{start}">开始操作</a>{secondary}'
                        '<a href="/guides/foyege-ai-film/#quality-check">检查成片</a>')
+        if key == "video":
+            primary += '<a href="#shoot">拍正片第三镜</a>'
         links = f'<ol>{links}</ol><a href="#practice">动手练习</a><a href="#write">开始创作</a>'
         practice = f'<section id="practice"><h2>动手练习</h2>{practice}</section>'
 

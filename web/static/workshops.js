@@ -110,3 +110,13 @@ for (const lab of document.querySelectorAll(".take-lab")) {
   window.addEventListener("pagehide", pause);
   actions.hidden = false;
 }
+
+// Keep the film understandable without JS via the video's native subtitle menu.
+for (const player of document.querySelectorAll(".rehearsal video")) {
+  const language = document.documentElement.lang;
+  const caption = [...player.textTracks].find(track => track.language === language);
+  if (caption) caption.mode = "showing";
+  const pause = () => player.pause();
+  window.addEventListener("hashchange", pause);
+  window.addEventListener("pagehide", pause);
+}
