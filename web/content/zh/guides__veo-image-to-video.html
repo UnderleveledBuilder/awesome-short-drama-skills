@@ -1,37 +1,34 @@
 <!--
-title: 用 Flow 的 Veo 3.1 Lite 拍一条可剪的近景
-seo_title: 用 Flow 的 Veo 3.1 Lite 拍一条可剪的近景 | AI 影片学习中心
+title: Flow 的 Veo 3.1 Lite 图生视频提示词
+seo_title: Flow 的 Veo 3.1 Lite 图生视频提示词 | AI 影片学习中心
 description: 在 Flow 里区别 Frames 和 Ingredients，分别用首帧和首尾帧拍鼓手抬眼。Veo 3.1 Lite 没有 5 秒档，示范如何把 6 秒剪成 5 秒。
-crumb: 用 Flow 的 Veo 3.1 Lite 拍一条可剪的近景
+crumb: Flow 的 Veo 3.1 Lite 图生视频提示词
 kind: 教程
 route: video
 updated: 2026-12-20
-goal: 这场戏只留 5 秒。选 6 秒生成，给结尾留一秒可以剪掉的停顿。
-exercise: 先只放首帧。若结尾的眼神必须落在窗上，再做一版首尾帧。
-check: 比较两版时，停在剪辑点而非文件最后一帧。第 5 秒的目光已经到位了吗？
+goal: Frames 可选 4、6、8 秒。成片要 5 秒，生成 6 秒，动作在第 3 秒完成。
 -->
-<h2 id="start">找对 Frames 的两个输入框</h2>
-<p class="workshop-source">看左窗是试光。要跟拍《雨夜排练厅》，<a href="#shoot">换成看右边搭档的正片首帧和动作稿</a>。</p>
-<!-- frame-kit -->
-<ol>
-<li>电脑上打开 Flow，新建项目或进已有项目。用普通提示框，关闭 Agent。点击当前模型名称，选 Video，再选 Frames。看到 Add start frame 后，把鼓手低头的图拖进去。</li>
-<li>第一版让 Add end frame 空着。模型选 Veo 3.1 Lite，选横向 16:9、720p、1 条。这个入口的帧模式提供 4、6、8 秒，选 6 秒。</li>
-<li>贴下方动作提示。按 Generate 前再看一次型号和预计扣点。如果界面提示换成 Omni Flash，先退回检查模式，切换模型会改变可用选项。</li>
-</ol>
-<h2 id="prompt">把需要的结尾提前到第三秒</h2>
+<h2 id="prompt">6 秒固定近景提示词</h2>
 <pre data-render>连续的固定近景。第一秒她低头看手机。眼睛先转向画面左侧带雨滴的窗，下巴再抬起一点。到第三秒时视线已经停在窗外，之后保持这个姿势到片尾。房间里只有安静的雨声。嘴唇闭合，呼吸很轻。</pre>
-<p>如果总是看向镜头，把抬眼的尾帧拖到 Add end frame。只指定两个端点后，动作稿可以短一些。尾图约束的是整段最后一刻，不能保证想剪掉的那一秒里什么都不发生。</p>
+<h2 id="start">Frames · 6 秒，720p</h2>
+<p>电脑打开 Flow 项目，在普通提示框关闭 Agent。点模型名称 → Video → Frames，把<a href="/static/drummer-night.png" download>低头图</a>拖到 Add start frame，Add end frame 留空。</p>
+<p>选 Veo 3.1 Lite、16:9、720p、6 秒、1 条。粘贴上文，核对型号和扣点后点 Generate。若界面提示切换到 Omni Flash，先返回核对素材模式。</p>
+<p><strong>要点</strong>　把动作完成时间写进提示词。尾帧只限定第 6 秒的姿势，剪到第 5 秒时人物可能还在抬头。</p>
+<p><a href="#shoot">正片第三镜用另一张首帧，视线朝右。</a></p>
+<!-- frame-kit -->
+<p>人物一直看镜头时，把抬眼图拖到 Add end frame，动作稿改为下面这段。</p>
 <pre data-render>固定机位。视线从手机移向左窗，头跟着轻抬，动作在前半段完成。后半段安静停住，雨声延续。</pre>
-<h2 id="trim">六秒里留下哪五秒？</h2>
-<p>鼠标移到片段上，选 More → Add to Scene。在 Scenebuilder 拖片尾手柄。要精确卡点，也可从 More → Download 下载原片，在剪辑软件里从第 5 秒切开。若人物到第 6 秒才看向窗外，保留片尾，改剪开头那一秒。</p>
-<h2 id="ingredients">同一人换景时再考虑 Ingredients</h2>
-<p>要以这张图开场就用 Frames。想把同一位鼓手放到舞台上，才考虑 Ingredients 里的角色参考。看清当前界面实际提供的模型，素材模式和帧模式的可用型号可能不同。若仍要用这一档 Veo，可以先做好舞台静帧再回来。</p>
+<h2 id="trim">剪成 5 秒</h2>
+<p>移到片段上，选 More → Add to Scene，在 Scenebuilder 拖片尾手柄。也可从 More → Download 下载，在剪辑软件里切掉最后 1 秒。若人物到第 6 秒才看向窗外，保留片尾，剪掉开头 1 秒。</p>
+<h2 id="ingredients">换场景时用 Ingredients</h2>
+<p>要沿用人物、改成舞台背景，可用 Ingredients 的角色参考。可选型号与 Frames 可能不同。要继续用 Veo 3.1 Lite，可以先画舞台首帧，再回 Frames 生成。</p>
 <p class="workshop-source">依据 Google Flow 帮助中心的创建视频、模型功能表和场景剪辑说明。这里讲的是 Flow 网页入口。本站未在 Veo 渲染本镜。</p>
-<h2 id="shoot">拍正片第三镜，留下收住笑的 4 秒</h2>
+<h2 id="shoot">正片示例 · 看向右侧搭档，收住笑</h2>
 <div class="take-choice">
 <a href="/static/drummer-night.png" download><img loading="lazy" src="/static/drummer-night.png" alt="" width="1672" height="941"><span>试光 · 看左窗</span></a>
 <a href="/static/rehearsal-3.png" download><img loading="lazy" src="/static/rehearsal-3.png" alt="" width="1672" height="941"><span>正片 · 下载朝右的首帧</span></a>
 </div>
 <p>用 Flow 的 Veo 3.1 Lite。选 Frames，正片图只放开头，选 6 秒。把动作安排在前 4 秒。</p>
 <pre data-render>一条固定近景。头两秒，读消息的她刚刚笑出来。第三秒眼睛先抬向画外右侧，接着头跟上。第四秒抿回笑，余下两秒安静看向右侧。只听见雨点打在玻璃上，全程无人说话。</pre>
-<p>先试剪开头 4 秒，放到成片的第 5 至 9 秒。若她刚刚抬头就被切掉，把这 4 秒往后移，直到能看出笑意消失。<a href="/static/rehearsal-3.mp4" download>下载 Grok 第三镜原片</a> · <a href="/guides/foyege-ai-film/#first-take">回主课拍摄</a> · <a href="/guides/foyege-ai-film/#rushes">接着剪五镜</a></p>
+<p>取前 4 秒，放在成片第 5 到 9 秒。笑意消失得晚，就把取片区间向后移。</p>
+<p><a href="/static/rehearsal-3.mp4" download>下载 Grok 第三镜原片</a> · <a href="/guides/foyege-ai-film/#first-take">第三镜机位与素材绑定</a> · <a href="/guides/foyege-ai-film/#rushes">五镜素材和剪辑表</a></p>

@@ -1,38 +1,34 @@
 <!--
-title: 可灵 VIDEO 3.0 和 Omni，什么时候绑角色？
-seo_title: 可灵 VIDEO 3.0 和 Omni，什么时候绑角色？ | AI 影片学习中心
+title: 可灵 VIDEO 3.0 和 Omni 图生视频提示词
+seo_title: 可灵 VIDEO 3.0 和 Omni 图生视频提示词 | AI 影片学习中心
 description: 在可灵里用一张鼓手照片拍 5 秒，分清首尾帧、主体绑定、多镜头和动作控制，排查换景、转头变脸。
-crumb: 可灵 VIDEO 3.0 和 Omni，什么时候绑角色？
+crumb: 可灵 VIDEO 3.0 和 Omni 图生视频提示词
 kind: 教程
 route: video
 updated: 2026-12-20
-goal: 先拍一条不切镜的 5 秒近景。只在下一镜要复用人物的时候，再多做一份角色素材。
-exercise: 把第一版的抬头动作删掉，保留眼睛抬起。比较哪一条更像在偷看窗外。
-check: 片子中途不能切到窗外。窗框要在，鼓手也要一直在。
+goal: 单镜头关 Multi-Shot。要跨镜头保持同一张脸，在 Omni 绑定角色。
 -->
-<h2 id="start">普通版，先把 Multi-Shot 关掉</h2>
-<p class="workshop-source">看左窗是试光。要跟拍《雨夜排练厅》，<a href="#shoot">换成看右边搭档的正片首帧和动作稿</a>。</p>
-<!-- frame-kit -->
-<ol>
-<li>打开可灵国际版，进 Generate → Video Generation，选 VIDEO 3.0。左侧首帧放低头的照片，右侧 Add an end frame 先留空。</li>
-<li>这次只拍一条固定镜头。关掉 Multi-Shot，别进 Custom Multi-Shot。手里没有真人动作视频，Motion Control 也用不上。先不点 Bind elements。</li>
-<li>关闭 Native Audio，选 720p、5 秒、1 条。若显示画幅选项，保留横屏 16:9。粘贴动作稿，核对用点，再点 Generate。统一的雨声留到剪辑时加。</li>
-</ol>
-<h2 id="prompt">首帧已经定好，接下来让谁动？</h2>
+<h2 id="prompt">5 秒单镜头提示词</h2>
 <pre data-render>一条固定的连续近景。第一秒，鼓手低头看手机。随后她抬眼望向画面左边的窗，下巴跟着抬高一点。最后两秒，她静静地看着那扇窗。手机始终留在左下角，肩膀不动，焦点留在她的眼睛上。</pre>
-<p>如果突然出现窗外的街景，先检查 Multi-Shot，再删掉提示词里写给下一镜的街景。若只有脖子在转，改写中间一句，让瞳孔从左下角移到左侧窗框的中段。</p>
-<h2 id="omni">Omni 里别把首帧当成普通参考图</h2>
-<p>改选 VIDEO 3.0 Omni。上传低头图后明确指定 Start Frame。要让她准确看向窗框中段，再把第二张图指定为 End Frame。仍用 5 秒、720p、单镜头、原生音频关。普通版也能用 Add an end frame 放尾图。</p>
+<h2 id="start">VIDEO 3.0 · 5 秒，720p</h2>
+<p>可灵国际版 → Generate → Video Generation → VIDEO 3.0。左侧放<a href="/static/drummer-night.png" download>低头首帧</a>，右侧 Add an end frame 留空。</p>
+<p>关闭 Multi-Shot 和 Native Audio。选 720p、5 秒、1 条，画幅可选时用 16:9。粘贴上文，核对用点再点 Generate。雨声在剪辑时加。</p>
+<p><strong>要点</strong>　只写当前镜头内看得见的东西。写“她望向左窗”，别接着描写窗外街景，否则可能提前切镜。只有脖子在转时，改成“瞳孔先从左下移到左窗框中段”。</p>
+<p><a href="#shoot">正片第三镜用另一张首帧，视线朝右。</a></p>
+<!-- frame-kit -->
+<h2 id="omni">Omni · 指定首尾姿势</h2>
+<p>切到 VIDEO 3.0 Omni。低头图指定为 Start Frame，抬眼图指定为 End Frame。仍选 5 秒、720p、单镜头、原生音频关。普通版可用 Add an end frame 加尾图。</p>
 <pre data-render>镜头固定。开头停一拍，视线先移动，下巴再轻轻抬起，移动到结束姿势后停住。发丝自然跟随。双唇闭合，窗框、肩线和手机位置固定。</pre>
-<h2 id="element">换到舞台，怎样还像同一个人？</h2>
-<p>首帧只管这一镜从哪里开始。如果要切到完全不同的舞台机位，先准备<a href="/static/drummer-portrait.png" download>单人正面照</a>和同一个人的侧脸，用它们在 Omni 的 Element 里建角色。让新机位的首帧决定构图，绑定角色负责长相。别把三人试镜板整张扔进去。</p>
-<p>如果第一帧已错，先查是否只放了普通参考图。首帧正确、转脸后才错，先缩小转头幅度，再考虑补同一人的侧面。</p>
+<h2 id="element">换场景后保持同一张脸</h2>
+<p>把<a href="/static/drummer-portrait.png" download>单人正面照</a>和同一人的侧脸放进 Omni 的 Element，用 Bind elements 绑定。新机位的首帧决定构图，角色参考决定长相。Motion Control 用于跟随已有动作视频。</p>
+<p>开头构图就错，检查照片是否放进 Start Frame。转脸后才变样，缩小转头幅度，或补一张同侧人像。</p>
 <p class="workshop-source">依据快手 VIDEO 3.0 发布界面、可灵国际版 VIDEO 3.0 与 Omni 使用指南及单图动画教程。本站未在可灵渲染本镜。</p>
-<h2 id="shoot">拍正片第三镜，留下收住笑的 4 秒</h2>
+<h2 id="shoot">正片示例 · 看向右侧搭档，收住笑</h2>
 <div class="take-choice">
 <a href="/static/drummer-night.png" download><img loading="lazy" src="/static/drummer-night.png" alt="" width="1672" height="941"><span>试光 · 看左窗</span></a>
 <a href="/static/rehearsal-3.png" download><img loading="lazy" src="/static/rehearsal-3.png" alt="" width="1672" height="941"><span>正片 · 下载朝右的首帧</span></a>
 </div>
 <p>用 VIDEO 3.0 单镜头的起始图。关闭 Multi-Shot 和 Native Audio，720p、5 秒。Omni 同样指定 Start Frame。</p>
 <pre data-render>固定机位，只有画中人。低头读信 1 秒，嘴角轻轻扬起。第 2 秒结束时眼神向画外右方移动，头跟着轻转。第 4 秒前压下笑意，最后 1 秒看着右侧的同伴。全程保持原图的光线和画幅。</pre>
-<p>先试剪开头 4 秒，放到成片的第 5 至 9 秒。若她刚刚抬头就被切掉，把这 4 秒往后移，直到能看出笑意消失。<a href="/static/rehearsal-3.mp4" download>下载 Grok 第三镜原片</a> · <a href="/guides/foyege-ai-film/#first-take">回主课拍摄</a> · <a href="/guides/foyege-ai-film/#rushes">接着剪五镜</a></p>
+<p>取前 4 秒，放在成片第 5 到 9 秒。笑意消失得晚，就把取片区间向后移。</p>
+<p><a href="/static/rehearsal-3.mp4" download>下载 Grok 第三镜原片</a> · <a href="/guides/foyege-ai-film/#first-take">第三镜机位与素材绑定</a> · <a href="/guides/foyege-ai-film/#rushes">五镜素材和剪辑表</a></p>

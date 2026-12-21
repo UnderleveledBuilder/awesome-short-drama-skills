@@ -31,6 +31,7 @@ class ProcessTreeTests(unittest.TestCase):
         required = {slug for _, _, slugs in learning.ROUTES.values() for slug in slugs}
         required.add(learning.FIRST_FILM)
         self.assertEqual(required - {slug for slug, _ in links}, set())
+        guides, _ = learning.contents()
         for slug, anchor in links:
             # The film is assembled from editorial HTML plus interactive sections.
             # Its named anchors are checked on the final page by the site link audit.
@@ -41,6 +42,8 @@ class ProcessTreeTests(unittest.TestCase):
                 if lang == "en" and not file.exists():
                     continue
                 source, _ = learning.section_links(file.read_text(encoding="utf-8"))
+                if guides[slug].get("prompt"):
+                    source = learning.quick_answer(guides[slug]) + source
                 self.assertIn(f'id="{anchor}"', source, f"{lang}/{slug}#{anchor}")
 
 

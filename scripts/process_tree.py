@@ -17,10 +17,10 @@ PROCESS = (
     )),
     ("写剧本", "一场能拍的戏", (
         ("怎样把鼓手藏起笑意写成动作和台词？", FILM, "practice", "script"),
-        ("怎么把故事铺成 60 集大纲？", "60-episode-outline-tested", 8, "series"),
+        ("怎么把故事铺成 60 集大纲？", "60-episode-outline-tested", "quick-prompt", "series"),
         ("开头三秒怎么留住人？", "short-drama-hooks", 3, "hook"),
-        ("场次、动作和台词按什么格式写？", "vertical-drama-script-format", 7, "script"),
-        ("怎么让 AI 先给几个方向再动笔？", "write-script-with-ai", 3, "pitch"),
+        ("场次、动作和台词按什么格式写？", "vertical-drama-script-format", "quick-prompt", "script"),
+        ("怎么让 AI 先给几个方向再动笔？", "write-script-with-ai", "quick-prompt", "pitch"),
         ("集尾停在哪儿，观众想看下一集？", "short-drama-hooks", 4, "hook"),
         ("交稿前怎么查出人物和情节矛盾？", "common-ai-script-problems", 8, "script"),
     )),
@@ -52,7 +52,7 @@ PROCESS = (
         ("鼓手收住笑的四秒，怎么试拍？", FILM, "first-take", "generate"),
         ("不同模型怎么用？按素材和镜头选", "image-to-video", "choose", "motion"),
         *((f"{label} · {goal}", f"{slug}-image-to-video",
-           "compare" if slug == "grok" else "start", slug) for slug, label, goal, _ in MODELS),
+           "prompt", slug) for slug, label, goal, _ in MODELS),
         ("图生视频怎么写动作提示词？", FILM, "beat", "motion"),
         ("五个镜头分别用什么提示词？", FILM, "generate", "generate"),
         ("人物一动就换脸、画面发糊，先查哪里？", FILM, "quality-check", "quality"),
@@ -115,7 +115,7 @@ def _branch(label, outcome, questions, number=""):
     rows = []
     for question, slug, part, key in questions:
         anchor = f"part-{part}" if isinstance(part, int) else part
-        tag = '<small>跟拍</small>' if number and not rows else ""
+        tag = '<small>示例</small>' if number and not rows else ""
         rows.append(f'<li data-topic="{key}"><a href="/guides/{slug}/#{anchor}">{tag}{escape(question)}</a></li>')
     prefix = f'<span class="pt-number" aria-hidden="true">{number}</span>' if number else ""
     return (f'<details><summary>{prefix}<strong>{escape(label)}</strong>'
@@ -134,7 +134,7 @@ def render():
       </form>
       <p class="pt-empty" role="status" hidden>没找到相关问题。换个关键词，或清空搜索查看全部步骤。</p>
       <div class="pt-columns">
-        <section class="pt-work"><h2>制作流程<small>跟拍 15 秒短片《雨夜排练厅》</small></h2>{work}</section>
+        <section class="pt-work"><h2>制作流程<small>15 秒短片《雨夜排练厅》</small></h2>{work}</section>
         <section class="pt-reference"><h2>资料库</h2>{reference}</section>
       </div>
     </div>"""

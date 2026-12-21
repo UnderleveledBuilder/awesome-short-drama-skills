@@ -1372,7 +1372,7 @@ class Site:
             def entry(path):
                 return f"- [{self.titles[path][lang]}]({abs_url(lang, path)})"
             lines = ["# Awesome Short Drama Skills", "", languages, "",
-                     "> " + tr("学习中心提供教程和练习。清单按阶段、模型和类型整理开源工具。人工核对过仓库说明和分类，不等于实测过效果。"),
+                     "> " + tr("学习中心提供操作步骤、提示词和示例。清单按阶段、模型和类型整理开源工具。人工核对过仓库说明和分类，不等于实测过效果。"),
                      "", tr("我们撰写的简介、点评和分类按 CC0 发布。仓库自述和 SKILL.md 说明归原作者所有。安装前请读项目说明和许可证。"),
                      "", entry("/"), entry("/guides/"), entry("/glossary/"), entry("/about/"),
                      f"- [GitHub]({REPO_URL})", f"- [data.json]({BASE}/data.json)",

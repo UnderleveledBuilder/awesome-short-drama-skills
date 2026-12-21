@@ -148,6 +148,7 @@ test("the production tree links directly to a useful step in each language", asy
     const start = prefix(lang) + "/guides/";
     await p.goto(start);
     assert.equal(await p.locator(".pt-work details").count(), 8);
+    assert.equal(await p.locator('.pt-work a[href$="/vertical-drama-script-format/#quick-prompt"]').count(), 1);
     assert.equal(await p.locator(".process-tree details[open]").count(), 0);
     assert.equal(await p.locator(".pt-work li small").count(), 8);
     await p.locator(".pt-search input").fill(queries[index]);
@@ -237,7 +238,7 @@ test("check a local video by comparing the start, middle and end without uploadi
   assert.deepEqual(requests, []);
 });
 
-test("localized casting and model branches open the actual exercise", async (t) => {
+test("localized casting and model branches open the requested prompt or settings", async (t) => {
   const p = await open(t);
   const names = ["seedance", "kling", "wan", "hailuo", "veo", "runway", "grok"];
   for (const [lang] of locales) {
@@ -319,5 +320,37 @@ test("each locale connects the correct reaction frame to the cut and source foot
     await p.locator('.learn-heading a[href="#motion"]').click();
     await p.locator("#motion:visible").waitFor();
     assert.ok(await film.evaluate(v => v.paused));
+  }
+});
+
+test("phone readers can copy the first answer and open older deep links in every language", async (t) => {
+  const p = await open(t);
+  await p.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: {writeText: async (text) => { window.copied = text; }},
+    });
+  });
+  for (const [lang] of locales) {
+    const base = prefix(lang) + "/guides/";
+    for (const [slug, target] of [
+      ["foyege-ai-film", "excerpt-2"], ["character-design", "excerpt-1"],
+      ...["seedance", "kling", "wan", "hailuo", "veo", "runway", "grok"].map((name) => [name + "-image-to-video", "excerpt-1"]),
+      ["write-script-with-ai", "quick-text"],
+    ]) {
+      await p.goto(base + slug + "/");
+      assert.equal(await p.locator(".learn-complete, [data-progress], .learn-done").count(), 0);
+      const prompt = p.locator("#" + target);
+      const copy = p.locator('[data-copy="' + target + '"]');
+      assert.ok(await prompt.isVisible(), lang + " " + slug);
+      assert.ok((await copy.boundingBox()).y < 844, lang + " " + slug + " copy below first screen");
+      await copy.click();
+      assert.equal(await p.evaluate(() => window.copied), await prompt.innerText());
+    }
+    assert.ok(await p.locator("#example").isVisible());
+    assert.equal(await p.locator(".guide-notes").evaluate((el) => el.open), false);
+    await p.goto(base + "write-script-with-ai/#part-2");
+    await p.locator("#part-2:visible").waitFor();
+    assert.ok(await p.locator(".guide-notes").evaluate((el) => el.open));
   }
 });

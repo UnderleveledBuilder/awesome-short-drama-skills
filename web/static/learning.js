@@ -21,7 +21,22 @@
     if (hasDraft()) window.addEventListener("beforeunload", protectDraft);
     else window.removeEventListener("beforeunload", protectDraft);
   }
+  function openDetails(target) {
+    for (let node = target?.parentElement; node; node = node.parentElement) {
+      if (node.matches(".guide-notes, .guide-editor")) node.open = true;
+    }
+  }
+  function followFragment() {
+    const target = id(location.hash.slice(1));
+    if (!target || !target.closest(".guide-editor, .guide-notes")) return;
+    openDetails(target);
+    if (target.closest("details") === target) target.open = true;
+    target.scrollIntoView();
+  }
+  window.addEventListener("hashchange", followFragment);
+  followFragment();
   function focusDesk(box) {
+    openDetails(box);
     const focus = () => {
       desk.scrollIntoView();
       box.focus({preventScroll: true});
@@ -112,6 +127,7 @@
   }
   function pointToDraft(event) {
     if (event?.type === "click" || location.hash === "#draft") {
+      openDetails(desk);
       modes.find((r) => r.value === "draft").checked = true;
       updateDesk();
       desk.scrollIntoView();
@@ -319,53 +335,26 @@
   const prefix = "sds.guides.";
   const last = prefix + "last";
   const position = (slug) => prefix + "topic." + slug;
-  const completed = (slug) => prefix + "done." + slug;
-  const done = one(".learn-complete input");
   const library = all("[data-guide]");
-  function refreshProgress() {
+  function recentPage() {
     try {
       if (lesson) {
         localStorage.setItem(last, lesson);
-        done.checked = localStorage.getItem(completed(lesson)) === "1";
-        one(".learn-complete").hidden = false;
         return;
       }
       const recent = localStorage.getItem(last);
-      for (const item of library) {
-        const slug = item.dataset.guide;
-        item.querySelector(".learn-done").hidden = !localStorage.getItem(completed(slug));
-        if (slug === recent) {
-          const resume = one(".learn-return a");
-          resume.href = item.querySelector("a").href;
-          const topic = localStorage.getItem(position(slug));
-          if (topic && /^#[a-z0-9-]+$/.test(topic)) resume.hash = topic;
-          resume.textContent = item.querySelector(".learn-item-title").textContent;
-          one(".learn-return").hidden = false;
-        }
-      }
-      for (const route of all(".learn-route")) {
-        let count = 0;
-        for (const link of route.querySelectorAll("[data-step]")) {
-          const checked = !!localStorage.getItem(completed(link.dataset.step));
-          link.classList.toggle("is-done", checked);
-          if (checked) count++;
-        }
-        route.querySelector("[data-progress]").textContent = count;
-      }
-    } catch {
-      if (done) one(".learn-complete").hidden = true;
-    }
+      const item = library.find(row => row.dataset.guide === recent);
+      if (!item) return;
+      const resume = one(".learn-return a");
+      resume.href = item.querySelector("a").href;
+      const topic = localStorage.getItem(position(recent));
+      if (topic && /^#[a-z0-9-]+$/.test(topic)) resume.hash = topic;
+      resume.textContent = item.querySelector(".learn-item-title").textContent;
+      one(".learn-return").hidden = false;
+    } catch { /* Private browsing can disable local storage. */ }
   }
-  window.addEventListener("pageshow", refreshProgress);
+  window.addEventListener("pageshow", recentPage);
   if (lesson) {
-    done.addEventListener("change", () => {
-      try {
-        if (done.checked) localStorage.setItem(completed(lesson), "1");
-        else localStorage.removeItem(completed(lesson));
-      } catch {
-        one(".learn-complete").hidden = true;
-      }
-    });
     const toc = one(".learn-toc details");
     const mobile = matchMedia("(max-width: 900px)");
     const layout = () => { toc.open = !mobile.matches; };
@@ -378,7 +367,7 @@
     });
     let waiting = false;
     const updateSection = () => {
-      const current = entries.filter((a) => id(a.hash.slice(1)).getBoundingClientRect().top < 120).at(-1);
+      const current = entries.filter((a) => id(a.hash.slice(1)).getClientRects().length && id(a.hash.slice(1)).getBoundingClientRect().top < 120).at(-1);
       for (const a of entries) {
         if (a === current) a.setAttribute("aria-current", "location");
         else a.removeAttribute("aria-current");

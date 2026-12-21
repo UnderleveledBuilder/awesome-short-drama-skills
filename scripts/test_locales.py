@@ -137,7 +137,8 @@ class FilmLessons(unittest.TestCase):
         for slug in routes["cases"]:
             self.assertIn(lesson.guide_url(slug), home)
         slug = lesson.FIRST_FILM
-        self.assertTrue(all(guides[slug][k] for k in ("goal", "example", "exercise", "check")))
+        self.assertTrue(all(guides[slug][k] for k in ("goal", "example")))
+        self.assertFalse({"exercise", "check"} & guides[slug].keys())
         text = (site.WEB / "content" / "zh" / f"guides__{slug}.html").read_text(encoding="utf-8")
         self.assertIn("\n△", guides[slug]["example"])  # Even a short script opens as a draft.
         assets = re.findall(r'<a href="(/static/rain-[a-z]+[.]png)" download>', text)

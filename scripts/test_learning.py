@@ -43,19 +43,34 @@ class LearningTests(unittest.TestCase):
             self.assertIn(f"/en/guides/?from=sds-video-{key}&lang=en#draft", unescape(door))
         self.assertIn("/en/guides/?from=sds-home-material&lang=en#draft", unescape(instance.material_door("en")))
 
-    def test_handwritten_lesson_accepts_every_subset_of_practice_fields(self):
+    def test_legacy_exercises_never_display_as_assignments(self):
         for mask in range(8):
             with self.subTest(mask=mask):
                 guide = {"description": "Fallback"}
                 for i, key in enumerate(("example", "exercise", "check")):
                     if mask & (1 << i):
                         guide[key] = f"<{key}>"
-                snippet = learning.exercise(guide)
+                snippet = learning.quick_answer(guide)
                 self.assertEqual('data-edit="example"' in snippet, "example" in guide)
                 self.assertEqual('id="example"' in snippet, "example" in guide)
-                for key in ("example", "exercise", "check"):
-                    self.assertEqual(f"&lt;{key}&gt;" in snippet, key in guide)
-                self.assertEqual("Fallback" in snippet, mask == 0)
+                self.assertEqual("&lt;example&gt;" in snippet, "example" in guide)
+                self.assertNotIn("&lt;exercise&gt;", snippet)
+                self.assertNotIn("&lt;check&gt;", snippet)
+                if not mask:
+                    self.assertEqual(snippet, "")
+
+    def test_guide_answer_is_copyable_and_precedes_the_example(self):
+        guides, _ = learning.contents()
+        for slug, guide in guides.items():
+            with self.subTest(slug=slug):
+                self.assertFalse({"exercise", "check"} & guide.keys())
+                if slug in (learning.FIRST_FILM, learning.workshops.CAST, *learning.workshops.LESSONS):
+                    continue
+                self.assertTrue(guide["goal"] and guide["prompt"] and guide["example"])
+                result = learning.quick_answer(guide)
+                self.assertIn('data-copy="quick-text"', result)
+                self.assertLess(result.index('id="quick-text"'), result.index('id="example"'))
+                self.assertNotIn("动手练习", result)
 
     def test_sample_is_labeled_as_an_excerpt(self):
         instance = site.Site.__new__(site.Site)
