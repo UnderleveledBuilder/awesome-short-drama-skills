@@ -343,7 +343,10 @@ test("phone readers can copy the first answer and open older deep links in every
       const prompt = p.locator("#" + target);
       const copy = p.locator('[data-copy="' + target + '"]');
       assert.ok(await prompt.isVisible(), lang + " " + slug);
-      assert.ok((await copy.boundingBox()).y < 844, lang + " " + slug + " copy below first screen");
+      await p.evaluate(() => document.fonts.ready);
+      const bounds = await copy.boundingBox();
+      assert.ok(bounds.y >= 0 && bounds.y + bounds.height <= p.viewportSize().height,
+        lang + " " + slug + " copy must fit the first screen, bottom " + (bounds.y + bounds.height));
       await copy.click();
       assert.equal(await p.evaluate(() => window.copied), await prompt.innerText());
     }
@@ -396,5 +399,7 @@ test("localized production and skill pages link directly to the matching guide",
     assert.ok(article.image.endsWith("/drummer-cast.png"));
     assert.ok(await page.locator('main img[src="/static/drummer-cast.png"]').count());
     assert.equal(article.dateModified, await page.locator(".learn-heading time").getAttribute("datetime"));
+    assert.equal(await page.locator('.learn-reading a[rel="author"]').evaluate(a => a.href),
+      prefix(lang) + "/about/");
   }
 });
