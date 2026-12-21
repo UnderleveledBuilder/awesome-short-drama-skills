@@ -14,7 +14,8 @@ PUBLISHERS = {
     "www.thepaper.cn", "original.ifeng.com", "www.nrta.gov.cn",
     "www.gov.cn", "github.com", "agentskills.io", "docs.github.com",
     "creativecommons.org", "opensource.org", "news.bjd.com.cn", "snyk.io",
-    "www.yicai.com", "m.thepaper.cn",
+    "www.yicai.com", "m.thepaper.cn", "www.news.cn", "m.jiemian.com",
+    "www.theworldofchinese.com", "www.oscars.org", "arxiv.org",
 }
 
 

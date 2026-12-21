@@ -81,6 +81,34 @@ def guide_url(slug, anchor=""):
     return f"/guides/{slug}/" + (f"#{anchor}" if anchor else "")
 
 
+# Point to the task the reader came here to do. Use ordinary links so the
+# same paths work without JavaScript, including on translated category pages.
+STAGE_READING = {
+    "market": ("how-to-pick-short-drama-topic", "ai-topic-skills-tested", "can-ai-short-drama-make-money"),
+    "structure": ("60-episode-outline-tested", "short-drama-hooks"),
+    "character": ("character-design", "seedance-face-rules-tested"),
+    "adaptation": ("vertical-drama-script-format", "short-drama-hooks"),
+    "drafting": ("write-script-with-ai", "vertical-drama-script-format", "ways-to-ask-ai-for-a-script"),
+    "revision": ("common-ai-script-problems", "best-ai-model-for-short-drama-scripts"),
+    "production": ("what-is-ai-short-drama", "image-to-video", "foyege-ai-film"),
+    "prompt": ("seedance-prompt-guide", "image-to-video", "kling-image-to-video"),
+    "storyboard": ("seedance-prompt-guide", "seedance-multi-shot-tested", "foyege-ai-film"),
+}
+SKILL_READING = {
+    "zenstory-ai/drama-skills": ("write-script-with-ai", "how-to-choose"),
+    "luojiangyong/muse-video-skill": ("foyege-ai-film", "character-design"),
+    "wuwangzhang1216/directorskill": ("seedance-prompt-guide", "image-to-video"),
+}
+
+
+def related_reading(slugs):
+    if not slugs:
+        return ""
+    guides, _ = contents()
+    links = [f'<a href="{guide_url(s)}">{e(guides[s]["crumb"])}</a>' for s in slugs]
+    return '<p class="related-guides"><strong>相关教程</strong>　' + " · ".join(links) + "</p>"
+
+
 def route_menu(guides, routes):
     out = []
     for n, (key, group) in enumerate(routes.items(), 1):
@@ -393,8 +421,9 @@ def guides_index(site, lang):
       </details>
       {writing_desk(site, lang, "index")}
     </div>"""
-    site.page(lang, "/guides/", title=f"{title} | 剧本、分镜、模型实测与 Skill 教程",
-              description="从选题、剧本、分镜、写实底图、人物与场景、图生视频到剪辑和导出，跟拍一部 15 秒短片，或按制作问题查找教程。",
+    site.page(lang, "/guides/", title="AI 短剧制作教程：剧本、分镜与图生视频",
+              description="从剧本到剪辑，按制作步骤查教程。看 15 秒成片，下载首帧和原片，按视频模型复制提示词。",
+              lastmod=max((g.get("updated", "") for g in guides.values()), default=""),
               body=body, crumbs=[("教程", "/guides/")], wide=True)
 
 
@@ -631,7 +660,7 @@ def lesson(site, lang, slug, fields, body, guides_and_routes=None):
         <header class="learn-heading">
           <div class="learn-row">
             <a href="/guides/#{key}">{ROUTES[key][1]}</a>
-            <time datetime="{updated}">{updated}</time>
+            <span><a href="/about/" translate="no">Awesome Short Drama Skills</a> · <time datetime="{updated}">{updated}</time></span>
           </div>
           {site.h1(lang, fields["title"])}
           <p class="lead">{goal}</p>

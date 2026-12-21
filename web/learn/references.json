@@ -9,6 +9,16 @@
       "source": "本站实测 · 第三轮《评审体检》",
       "supports": "630 对骨架中，两位 AI 评审对 332 对的胜平负判断一致，记录里没有真人观众的追剧数据。",
       "url": "/evals/round-3/checks/"
+    },
+    {
+      "source": "Zheng et al. · Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena · Swapping positions",
+      "supports": "先读哪一份可能影响判断。这一轮交换顺序后两次都赢才计胜。",
+      "url": "https://arxiv.org/pdf/2306.05685#page=6"
+    },
+    {
+      "source": "本站原稿 · 《验尸官的婚礼》第二次大纲 · hongguo-shortdrama-screenwriting",
+      "supports": "逐段核对第 1 到 3 集的证据、反制和悬念，以及后面的回合安排。",
+      "url": "/evals/round-3/runs/zhu5859243-free__hongguo-shortdrama-screenwriting/run-2/"
     }
   ],
   "ai-script-cost-and-wait": [
@@ -42,6 +52,11 @@
       "source": "本站实测 · 第二轮《评审体检》",
       "supports": "198 对选题中，两位 AI 评审对 135 对的胜平负判断一致，单看故事能否写得长，逐场判断的一致率约为 45%。",
       "url": "/evals/round-2/checks/"
+    },
+    {
+      "source": "Zheng et al. · Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena · Swapping positions",
+      "supports": "同一对选题交换顺序后再评。论文解释顺序偏差，选题排名来自本站实验。",
+      "url": "https://arxiv.org/pdf/2306.05685#page=6"
     }
   ],
   "best-ai-model-for-short-drama-scripts": [
@@ -54,6 +69,11 @@
       "source": "本站实验（原始记录未公开） · 《Flash 开最大思考，方案是不是明显更好》· 6 对方案",
       "supports": "三家 AI 读者在 36 票中有 30 票选了最高档，GPT 自己的 12 票各占一半，答卷未公开。",
       "url": "#part-5"
+    },
+    {
+      "source": "Zheng et al. · Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena · Swapping positions",
+      "supports": "模型评审可能偏爱更长的回答，也受排列顺序影响。论文没有评测本站的剧本。",
+      "url": "https://arxiv.org/pdf/2306.05685#page=6"
     }
   ],
   "can-ai-short-drama-make-money": [
@@ -71,6 +91,16 @@
       "source": "国家广播电视总局 · 第 16 号令《微短剧发展管理办法》· 第五、十二、十七、三十四条",
       "supports": "在中国境内播出的微短剧按类别办理备案或审核手续，使用 AI 生成、制作的微短剧还需按规定逐集加提示标识。",
       "url": "https://www.nrta.gov.cn/art/2026/7/31/art_113_73785.html"
+    },
+    {
+      "source": "The World of Chinese · When Nobody Calls “Action!” · The Life of a Screenwriter in the AI Age",
+      "supports": "英语短剧编剧讲述使用 AI 后的工作变化和项目制作成本。文中没有披露个人稿费。",
+      "url": "https://www.theworldofchinese.com/2026/09/english-mico-drama-screenwriter-life-ai-age/"
+    },
+    {
+      "source": "新华社 · 广电总局部署开展新一轮微短剧低俗化同质化专项治理",
+      "supports": "接单前要核对肖像和声音授权，推广环节也有合规风险。",
+      "url": "https://www.news.cn/politics/20261106/a29cc25abd7b44c4bff22da7815a764a/c.html"
     }
   ],
   "character-design": [
@@ -126,6 +156,11 @@
       "source": "本站实测 · 第一轮《剧本类 skill · 开放题》",
       "supports": "10 个 skill 和对照组各跑 3 次，两位 AI 评审都判剧本三次全胜的有 4 个，结果只适用于本轮模型和任务。",
       "url": "/evals/round-1/"
+    },
+    {
+      "source": "Zheng et al. · Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena · Swapping positions",
+      "supports": "核对评审的顺序偏差。本站几轮测试对交换顺序后出现的分歧采用了不同计分法。",
+      "url": "https://arxiv.org/pdf/2306.05685#page=6"
     }
   ],
   "foyege-ai-film": [
@@ -209,6 +244,11 @@
       "source": "GitHub Docs · Licensing a repository · Choosing the right license",
       "supports": "公开仓库没有声明许可证时仍受默认版权规则约束，能浏览和派生仓库不代表已获商用许可。",
       "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository"
+    },
+    {
+      "source": "本站原稿 · 《七格药盒》· drama-skills",
+      "supports": "下载技能前先看实际交付物。这里保留了当次任务输入、剧本和运行记录。",
+      "url": "/evals/round-1/runs/zenstory-ai__drama-skills/run-1/"
     }
   ],
   "how-to-pick-short-drama-topic": [
@@ -226,6 +266,16 @@
       "source": "本站实测 · 第二轮《故事卡、故事类型和撞题》",
       "supports": "可逐张对照 36 份选题中的一句话卖点、人物和目标读者，卡片记录的是 AI 设想的观众。",
       "url": "/evals/round-2/stories/"
+    },
+    {
+      "source": "新华社 · 广电总局部署开展新一轮微短剧低俗化同质化专项治理",
+      "supports": "治理范围包括同一部剧改名重播，以及首页和榜单的同质化推荐。",
+      "url": "https://www.news.cn/politics/20261106/a29cc25abd7b44c4bff22da7815a764a/c.html"
+    },
+    {
+      "source": "界面新闻 · 红果短剧：将进一步加大对低质和同质化内容的治理力度",
+      "supports": "报道转述了平台对人物关系、情节和画面雷同的处理。这是对公告的报道。",
+      "url": "https://m.jiemian.com/article/15246881.html"
     }
   ],
   "image-to-video": [
@@ -257,6 +307,11 @@
       "source": "Agent Skills · Specification · Directory structure 与 SKILL.md format",
       "supports": "安装时要保留技能目录，入口文件 SKILL.md 以含名称和描述的 YAML 信息开头。",
       "url": "https://agentskills.io/specification"
+    },
+    {
+      "source": "Vercel Labs · skills · README · Quick Start",
+      "supports": "核对 Node.js 的版本要求、项目级和全局安装，以及指定智能体的写法。",
+      "url": "https://github.com/vercel-labs/skills#quick-start"
     }
   ],
   "kling-image-to-video": [
@@ -303,6 +358,11 @@
     {
       "source": "本站 · 火山方舟人像输入 · 2026-11-21 至 11-22",
       "supports": "8 次请求有 4 次通过，4 次被拦。文中列了测试条件，原始请求未公开。这个小样本无法预测其他账号的通过率。"
+    },
+    {
+      "source": "新华社 · 广电总局重申：扶持真人微短剧 规范AI微短剧",
+      "supports": "报道说明未经授权使用肖像和声音的风险。政策无法预测单次模型审核的结果。",
+      "url": "https://www.news.cn/culture/20261106/94e0bc07e3df47dbb71c99798c5970bd/c.html"
     }
   ],
   "seedance-image-to-video": [
@@ -398,6 +458,11 @@
       "source": "国家广播电视总局 · 第 16 号令《微短剧发展管理办法》· 第十四、十六条",
       "supports": "一类微短剧备案须交剧情梗概等材料，已公示后如改变主要人物定位或故事整体走向，须重新办理备案。",
       "url": "https://www.nrta.gov.cn/art/2026/7/31/art_113_73785.html"
+    },
+    {
+      "source": "Academy of Motion Picture Arts and Sciences · Nicholl · Script Formatting Guide",
+      "supports": "电影剧本有常见排版惯例，具体格式可有差异。这里的竖屏示例和单集时长由本站选定。",
+      "url": "https://www.oscars.org/nicholl/screenwriting-resources"
     }
   ],
   "wan-image-to-video": [
@@ -429,6 +494,11 @@
       "source": "本站实验（原始记录未公开） · 《聊天式底座》· 第五轮第 22.5 节",
       "supports": "改版后不加 skill 的写法对聊三轮，追看票为 8 比 12，拍摄票为 6 比 14，每组 20 票，答卷未公开。",
       "url": "#part-6"
+    },
+    {
+      "source": "Zheng et al. · Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena · Swapping positions",
+      "supports": "两位读者按相反顺序读稿，各投一票。论文讨论顺序对评审的影响。",
+      "url": "https://arxiv.org/pdf/2306.05685#page=6"
     }
   ],
   "what-is-a-short-drama-skill": [
@@ -441,6 +511,10 @@
       "source": "本站实测 · 第一轮《drama-skills 第 1 次运行》",
       "supports": "查看《七格药盒》的交付文件，可看到同一次运行分别写出了人物小传、60 集分集大纲和前 3 集剧本。",
       "url": "/evals/round-1/runs/zenstory-ai__drama-skills/run-1/"
+    },
+    {
+      "source": "Anthropic · Equipping agents for the real world with Agent Skills",
+      "supports": "短剧技能可以把分集模板、剧本样例和工作步骤放在一起，供智能体按需读取。"
     }
   ],
   "what-is-ai-short-drama": [
@@ -458,6 +532,11 @@
       "source": "本站实测 · 第一轮《故事卡和故事类型》",
       "supports": "33 张故事卡中有 15 张出现“小满”，首个付费点全在第 10 集，这批稿子无法证明哪一集收费最合适。",
       "url": "/evals/round-1/stories/"
+    },
+    {
+      "source": "人民日报海外版 · 推动AI微短剧品质化发展",
+      "supports": "《归墟》的制作经历与行业统计。上半年上线的微短剧总数包含真人剧。",
+      "url": "https://www.news.cn/politics/20260902/55c73c6ed2954781b152599026d0973e/c.html"
     }
   ],
   "what-is-an-agent": [
@@ -474,6 +553,10 @@
       "source": "本站实测 · 第一轮《剧本类 skill · 开放题》",
       "supports": "10 个 skill 和对照组各跑 3 次，两位 AI 评审都判剧本三次全胜的有 4 个，结果只适用于本轮模型和任务。",
       "url": "/evals/round-1/"
+    },
+    {
+      "source": "OpenAI · Agent approvals & security · Sandboxing and approvals",
+      "supports": "沙箱限制能访问的范围，审批设置决定什么时候需要向用户确认。"
     }
   ],
   "what-is-an-agent-skill": [
@@ -491,6 +574,18 @@
       "source": "本站实测 · 第一轮《剧本类 skill · 开放题》",
       "supports": "10 个 skill 和对照组各跑 3 次，两位 AI 评审都判剧本三次全胜的有 4 个，结果只适用于本轮模型和任务。",
       "url": "/evals/round-1/"
+    },
+    {
+      "source": "Anthropic · Equipping agents for the real world with Agent Skills",
+      "supports": "先读名称和描述，任务匹配后再加载指令与材料。安装前要审查随附脚本。"
+    },
+    {
+      "source": "Claude Code Docs · Plugins overview",
+      "supports": "插件可以打包多个技能、代理和工具，单个技能可以独立使用。"
+    },
+    {
+      "source": "Anthropic · Donating Agent Skills to the Agentic AI Foundation",
+      "supports": "核对开放标准的公布和移交时间。文中平台数量是公告当时的数字。"
     }
   ],
   "what-is-seedance": [
@@ -522,6 +617,11 @@
       "source": "本站实测 · 第一轮《评审体检》",
       "supports": "两位 AI 评审在剧本及人物大纲合计 60 对中只对 39 对的胜平负判断一致，不能用单一评审代替观众。",
       "url": "/evals/round-1/checks/"
+    },
+    {
+      "source": "本站原稿 · 《七格药盒》· drama-skills",
+      "supports": "从原始需求对照第一集的场景、动作和台词，查看实际交付的剧本。",
+      "url": "/evals/round-1/runs/zenstory-ai__drama-skills/run-1/"
     }
   ]
 }
