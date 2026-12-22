@@ -1300,6 +1300,21 @@ models  = ["kling"]
 agents  = ["claude-code", "codex", "gemini-cli"]
 checked = 2026-11-18
 
+[[skills]]
+repo    = "detongz/hopbase-api-skill"
+name    = "HopBase API Skill"
+desc    = "多模型视频与 LLM 网关接入 Skill：含 Seedance、可灵、Wan、MiniMax 异步轮询与零依赖自检脚本"
+desc_en = "Integration Skill and zero-dependency env verifier for the HopBase gateway, covering async polling for Seedance 2.5/2.0, Kling 4.0/3.0, Wan 3.0, and MiniMax Hailuo H3 plus OpenAI/Anthropic/Gemini/DeepSeek APIs."
+group   = "visual"
+stages  = ["production"]
+format  = "skill"
+lang    = "en"
+agents  = ["claude-code", "codex", "cursor", "opencode"]
+models  = ["seedance", "kling", "wan", "minimax"]
+install = "npx skills add detongz/hopbase-api-skill --skill hopbase-api"
+note    = "用于接入 HopBase 付费网关 API（聚合 Seedance、可灵、通义万相、MiniMax 及 LLM）；附离线自检脚本，不打印密钥"
+note_en = "Targets the HopBase paid gateway API (aggregating Seedance, Kling, Wan, MiniMax, and LLMs); includes an offline env checker that never prints secrets."
+
 # ───────────────────────── 上游：IP 评估与故事拆解 ─────────────────────────
 
 [[skills]]
