@@ -612,7 +612,7 @@ class Site:
         if path in (case_hub.HOME, "/guides/"):
             extra_assets += f'<link rel="stylesheet" href="{asset("learn-discovery.css")}">'
         if path in case_hub.COVERS:
-            jsonld[0]["image"] = f"{BASE}/static/{case_hub.COVERS[path]}-{lang.lower()}.png"
+            jsonld[0]["image"] = BASE + asset(f"{case_hub.COVERS[path]}-{lang.lower()}.png")
         if "data-share=" in body:
             extra_assets += f'<script defer src="{asset("case-hub.js")}"></script>'
         head_ld = "".join(ld(x) for x in [*jsonld, crumb_ld] if x)
