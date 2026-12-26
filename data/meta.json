@@ -64,6 +64,19 @@
       "stars": 464,
       "status": "ok"
     },
+    "AL-Global-Org/martllm-claude-plugin": {
+      "archived": false,
+      "description": "MartLLM plugin for Claude Code: make pictures, videos, voice-overs and music from a session with one MartLLM account (sign in in the browser), plus a keyless model price catalog. /plugin marketplace add al-global-tech/martllm-claude-plugin",
+      "first_seen": "2026-12-26",
+      "forks": 0,
+      "full_name": "AL-Global-Org/martllm-claude-plugin",
+      "license": "MIT",
+      "pushed_at": "2026-12-25",
+      "skill_count": 11,
+      "skill_count_truncated": false,
+      "stars": 0,
+      "status": "ok"
+    },
     "AharaOoO/acheng-director-skill": {
       "archived": false,
       "description": "Acheng Director — 电影级导演综合引擎 · 影视工业级 AI 导演中枢 (MiniMax H3 / Seedance / 132运镜白模)",

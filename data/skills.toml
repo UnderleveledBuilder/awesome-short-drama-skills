@@ -1372,6 +1372,23 @@ note    = "通用视频拆解，不专做短剧；要配模型 API Key"
 note_en = "General video breakdown, not specific to short drama; needs a model API key."
 checked = 2026-11-16
 
+# ─────────────────────────────────────────────────────────────────────────────
+
+[[skills]]
+repo    = "AL-Global-Org/martllm-claude-plugin"
+desc    = "短剧与广告片生成 skill 集：十一支技能，按剧本出图、出视频、配音、配乐，调用前先报价"
+desc_en = "Skill set for short drama and ad films: eleven skills that turn a script into pictures, video, voice-over and music, with every request priced before it runs"
+group   = "visual"
+stages  = ["storyboard", "prompt", "production"]
+format  = "skill"
+lang    = "multi"
+agents  = ["claude-code", "cursor"]
+install = "npx skills add AL-Global-Org/martllm-claude-plugin --skill martllm-ads-studio"
+name    = "MartLLM 短剧/广告出片"
+note    = "十一条 skill 里 martllm-ads-studio 专做剧情式广告片；其余覆盖出图、改图、视频、配音、配乐、3D 与选型。调用付费模型前先 quote 报价"
+note_en = "Of the eleven skills, martllm-ads-studio is the story-led ad film one; the rest cover image generation and editing, video, voice-over, music, 3D and model choice. It quotes a price before any paid call"
+checked = 2026-12-26
+
 # ───────────────────────── 编剧基本功 ─────────────────────────
 
 [[skills]]
