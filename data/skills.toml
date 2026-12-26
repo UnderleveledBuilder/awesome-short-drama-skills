@@ -1300,6 +1300,19 @@ models  = ["kling"]
 agents  = ["claude-code", "codex", "gemini-cli"]
 checked = 2026-11-18
 
+[[skills]]
+repo    = "yumaheymans/genmagic-mcp"
+name    = "GenMagic MCP Server (450+ Video/Image/Audio Models)"
+desc    = "按量付费 AI 短剧多模态 MCP 服务：单 Key 调用 Seedance 2.5/2.0、Veo 3.1、Wan 3.0、Nano Banana 2.1、配音与音乐，无需月度订阅"
+desc_en = "Pay-as-you-go multimodal agent skills (npx skills add https://genmagic.co/) and remote Streamable HTTP MCP server (https://genmagic.co/api/mcp/connect) for Seedance 2.5/2.0, Veo 3.1, Wan 3.0, Nano Banana, speech and music on one API key with no subscription."
+group   = "visual"
+stages  = ["character", "storyboard", "production"]
+format  = "skill"
+lang    = "en"
+agents  = ["claude-code", "codex", "cursor", "opencode"]
+models  = ["seedance", "veo", "wan", "nanobanana", "minimax"]
+install = "npx skills add https://genmagic.co/"
+
 # ───────────────────────── 上游：IP 评估与故事拆解 ─────────────────────────
 
 [[skills]]
