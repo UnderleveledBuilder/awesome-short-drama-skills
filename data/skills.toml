@@ -1300,6 +1300,19 @@ models  = ["kling"]
 agents  = ["claude-code", "codex", "gemini-cli"]
 checked = 2026-11-18
 
+[[skills]]
+repo    = "ChatCut-Inc/agent-plugin"
+desc    = "ChatCut 官方视频剪辑与生成插件：含文生/图生视频、生图、配音、配乐、动态字幕、MG 动效与多轨时间线剪辑 skill，接托管 MCP 或桌面端"
+desc_en = "ChatCut's official video editing and generation plugin: skills for video/image/voice/music generation, captions, motion graphics, and editable multitrack timeline cutting over hosted MCP or ChatCut Desktop."
+group   = "visual"
+stages  = ["character", "prompt", "production"]
+format  = "skill"
+lang    = "en"
+models  = ["seedance", "kling", "minimax", "nanobanana"]
+agents  = ["claude-code", "codex", "cursor", "gemini-cli", "workbuddy"]
+note    = "需登录 ChatCut 账号（OAuth），AI 生成与部分云端导出按积分扣费；编辑结果保留为可继续调整的多轨工程"
+note_en = "Requires a ChatCut account (OAuth); AI generation and certain cloud exports spend credits. Edits stay on an editable multitrack timeline."
+
 # ───────────────────────── 上游：IP 评估与故事拆解 ─────────────────────────
 
 [[skills]]
