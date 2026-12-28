@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-21",
+  "fetched_at": "2026-12-28",
   "repos": {
     "0xsline/short-drama": {
       "branch": "main",
@@ -326,12 +326,12 @@
       "branch": "main",
       "skills": [
         {
-          "description": "读取不同题材剧本，默认以《繁花》摄影为主，并按叙事需要选择其他导演的代表镜头手法，拆场、推导资产、设计分镜并制作 Blender 白模预演。按剧情语义转译风、重逢等意境为可播放的调度与镜头。用于剧本生成白模、导演风格分镜与镜头感优化，无需预先提供资产清单。摄影方法来自参考研习并独立实现。",
+          "description": "读取剧本或场次，按题材和人物关系选择摄影手法，拆场、设计分镜、生成可编辑的 Blender 白模预演并验收。适用于镜头感优化、人物调度、导演风格分镜、AI 短剧首尾帧和深度图导出。支持指定《繁花》等风格，无需预先提供资产清单。",
           "name": "cinematic-whitebox",
           "path": "SKILL.md"
         },
         {
-          "description": "读取不同题材剧本，默认以《繁花》摄影为主，并按叙事需要选择其他导演的代表镜头手法，拆场、推导资产、设计分镜并制作 Blender 白模预演。按剧情语义转译风、重逢等意境为可播放的调度与镜头。用于剧本生成白模、导演风格分镜与镜头感优化，无需预先提供资产清单。摄影方法来自参考研习并独立实现。",
+          "description": "读取剧本或场次，按题材和人物关系选择摄影手法，拆场、设计分镜、生成可编辑的 Blender 白模预演并验收。适用于镜头感优化、人物调度、导演风格分镜、AI 短剧首尾帧和深度图导出。支持指定《繁花》等风格，无需预先提供资产清单。",
           "name": "cinematic-whitebox",
           "path": "skills/cinematic-whitebox/SKILL.md"
         }
@@ -829,7 +829,7 @@
       "branch": "main",
       "skills": [
         {
-          "description": "AI 短剧与短视频工作室（三形态·短剧/短视频十段、视频复刻七步）：概念→角色→世界观→分场→剧本融合→资产→表演→分镜提示词→出片→后期发布，每段可单独进入也可顺序推进，上游改动只标下游过期。支持小说分集、接力续作、修订某集某场、查询制作进度。安装、代码维护与普通问答不启动制作。用于照原片复刻、视频换人、保留运镜、切镜、一采二采，以及 AI 短剧、漫剧、动态漫、竖屏微短剧、60 秒内短视频、口播脚本、开场钩子、发布文案与标签；提到即梦短剧工作室、Seedance、DreamScript、Anycook、DreamShot、宫格分镜、@素材引用、素材锚点、角色设定卡、画风三层、光影三件套、运…",
+          "description": "AI 短剧与短视频工作室（三形态·短剧/短视频十段、视频复刻七步）：概念→角色→世界观→分场→剧本融合→资产→表演→分镜提示词→出片→后期发布，每段可单独进入也可顺序推进，上游改动只标下游过期。支持小说分集、接力续作、修订某集某场、查询制作进度。安装、代码维护与普通问答不启动制作。用于照原片复刻、视频换人、保留运镜、切镜、一采二采，以及 AI 短剧、漫剧、动态漫、竖屏微短剧、60 秒内短视频、电商带货视频、商品演示、挂车口播、单品多版本与成交复盘、口播脚本、开场钩子、发布文案与标签；提到即梦短剧工作室、Seedance、DreamScript、Anycook、DreamShot、宫格分镜、@…",
           "name": "ai-short-drama-studio",
           "path": "SKILL.md"
         }
@@ -2279,7 +2279,7 @@
           "path": "skills/novel-staging/SKILL.md"
         },
         {
-          "description": "给 AI 短剧出分镜：三层结构——段（一次视频生成，≤15 秒）→ 分镜（段内 2–5 秒的剪切，认领剧本节拍） → 分镜图（每切一张关键帧：主分镜图钉 0.00 秒，子分镜图钉各自切点）。 每段自带一条 MiniMax H3 视频提示词（官方口径默认英文、逐镜换行，promptLang 可切中文）：对齐指令和 [Shot k] 切点时刻由分镜结构推导、逐字对账，台词逐字进 <d> 块（写法规范已内化为 references/h3-prompt.md，不依赖外部 skill）。 产出 storyboard.json + Markdown + 单页评审报告（分镜节奏带 / 分集分镜表 / 生成…",
+          "description": "给 AI 短剧出分镜：三层结构——段（一次视频生成，≤15 秒）→ 分镜（段内 2–5 秒的剪切，认领剧本节拍） → 分镜图（每切一条关键帧提示词，出不出图由下游决定）。 每段自带一条 MiniMax H3 视频提示词，默认全能参考格式（Ref2VA）：只挂场景、人物、道具的设定图， 官方六段英文结构，主体编号、出场镜头和 [Shot k] 切点时刻由分镜推导、逐字对账，台词逐字进 <d> 块； 已经出了分镜图时可改用多图对齐格式（两份写法规范都内化在 references/，不依赖外部 skill）。 产出 storyboard.json + Markdown + 单页评审报告（分镜节奏带…",
           "name": "novel-storyboard",
           "path": "skills/novel-storyboard/SKILL.md"
         }
@@ -2742,7 +2742,7 @@
       "branch": "main",
       "skills": [
         {
-          "description": "可灵 AI（Kling）官方 Plugin CLI（kling-plugin）的使用技能：从远端目录查找并加载创作工作流、生成图片、视频和音频、4.5 Preview 生成与样片转正片、使用可复用 Element 主体和动作控制。通过官方插件内置 CLI（kling-plugin，直连 /mcp/plugin）与可灵交互： 调用 text_to_image / image_to_image / text_to_video / image_to_video / omni_ref_video / draft_to_final_video / motion_control / text_to_au…",
+          "description": "可灵 AI（Kling）官方 CLI 的使用技能：从远端目录查找并加载创作工作流、生成图片、视频和音频、4.5 Preview 生成与样片转正片、使用可复用 Element 主体和动作控制。CLI 通过 MCP 服务与可灵交互： 调用 text_to_image / image_to_image / text_to_video / image_to_video / omni_ref_video / draft_to_final_video / motion_control / text_to_audio / audio_edit（模型与参数规格由 who_am_i 动态声明）， 返回 gen…",
           "name": "kling-cli",
           "path": "SKILL.md"
         }
@@ -2897,57 +2897,57 @@
       "branch": "main",
       "skills": [
         {
-          "description": "【套装内部技能 · 全流程用户通常无需直接调用；直接说需求给总控 short-drama-director 即可，总控会自动路由到本技能】【漫剧老李 V8.2.0-SLIM 套装 · 子技能】资产锁定阶段专精引擎：从剧本提取三清单（角色外观/道具/场景）→**按素材形态产出**（M0 外观档案复述块 / **M1 出图提示词 + 图号编号 + 《素材接线单》·默认** / M2 分批出图锁定），并管理场景空间连续性、道具单实例锁与人群调度。**本包不持有图**——图由用户在外部平台自行生成；本引擎禁止索要图片、禁止因缺图阻断下游。触发词：拆资产、资产提取、资产图册、生图提示词、角色资产板、场…",
+          "description": "【套装内部技能 · 全流程用户通常无需直接调用；直接说需求给总控 short-drama-director 即可，总控会自动路由到本技能】【漫剧老李 V9.0.0 套装 · 子技能】资产锁定阶段专精引擎：从剧本提取三清单（角色外观/道具/场景）→**按素材形态产出**（M0 外观档案复述块 / **M1 出图提示词 + 图号编号 + 《素材接线单》·默认** / M2 分批出图锁定），并管理场景空间连续性、道具单实例锁与人群调度。**本包不持有图**——图由用户在外部平台自行生成；本引擎禁止索要图片、禁止因缺图阻断下游。触发词：拆资产、资产提取、资产图册、生图提示词、角色资产板、场景提示词、…",
           "name": "sd-asset-engine",
           "path": "sd-asset-engine/SKILL.md"
         },
         {
-          "description": "【套装内部技能 · 全流程用户通常无需直接调用；直接说需求给总控 short-drama-director 即可，总控会自动路由到本技能】【漫剧老李 V8.2.0-SLIM 套装 · 子技能】打戏分镜专精引擎——负责一切打斗/武打/战斗场面的分镜提示词生成：打斗构思（动机/强弱错位/赌注/环境变数）、八步写作脑、八类自然句母版逐镜成句、铁律自检、摄影机行为锁与战场群战速查。触发词：打戏、武打、分镜打斗、战斗场面、大招、剑阵、法阵、法相、割草、对轰、招式、武学、拳法、刀剑对决、终结技、战场、群战、军阵、运镜锁。套装成员：总控 short-drama-director（锁系统与投喂格式权威）+…",
+          "description": "【套装内部技能 · 全流程用户通常无需直接调用；直接说需求给总控 short-drama-director 即可，总控会自动路由到本技能】【漫剧老李 V9.0.0 套装 · 子技能】打戏分镜专精引擎——负责一切打斗/武打/战斗场面的分镜提示词生成：打斗构思（动机/强弱错位/赌注/环境变数）、八步写作脑、八类自然句母版逐镜成句、铁律自检、摄影机行为锁与战场群战速查。触发词：打戏、武打、分镜打斗、战斗场面、大招、剑阵、法阵、法相、割草、对轰、招式、武学、拳法、刀剑对决、终结技、战场、群战、军阵、运镜锁。套装成员：总控 short-drama-director（锁系统与投喂格式权威）+ sd-de…",
           "name": "sd-combat-engine",
           "path": "sd-combat-engine/SKILL.md"
         },
         {
-          "description": "【套装内部技能 · 全流程用户通常无需直接调用；直接说需求给总控 short-drama-director 即可，总控会自动路由到本技能】【漫剧老李 V8.2.0-SLIM 套装 · 子技能】导演决策引擎（分镜选型依据层）：情境映射 E01~E15 + 80/15/5 权重机制 + 情绪锚点表 + 构图雷区 A/B 双态白名单，回答'这场戏该用什么镜头'，为分镜引擎提供选型依据。触发词：情境映射、这场戏用什么机位、情绪锚点、节拍表、雷区、构图雷区、正面居中能不能用、这镜该用什么。本技能为套装成员，完整全流程从总控 short-drama-director 进入。",
+          "description": "【套装内部技能 · 全流程用户通常无需直接调用；直接说需求给总控 short-drama-director 即可，总控会自动路由到本技能】【漫剧老李 V9.0.0 套装 · 子技能】导演决策引擎（分镜选型依据层）：情境映射 E01~E15 + 80/15/5 权重机制 + 情绪锚点表 + 构图雷区 A/B 双态白名单，回答'这场戏该用什么镜头'，为分镜引擎提供选型依据。触发词：情境映射、这场戏用什么机位、情绪锚点、节拍表、雷区、构图雷区、正面居中能不能用、这镜该用什么。本技能为套装成员，完整全流程从总控 short-drama-director 进入。",
           "name": "sd-decision-engine",
           "path": "sd-decision-engine/SKILL.md"
         },
         {
-          "description": "【套装内部技能 · 全流程用户通常无需直接调用；直接说需求给总控 short-drama-director 即可，总控会自动路由到本技能】【漫剧老李 V8.2.0-SLIM 套装 · 子技能】投喂适配引擎（交付层）：分镜稿→可投喂提示词的最后一关。A/B/C 三种输出模式（默认 C 导演轨纯净版）+ 输出前投喂层闸门（节奏/台词时长/字数/可投喂语义/图片数量/编号一致性**+素材形态一致性**）+ 素材映射与人物锚定 + **《素材接线单》** + 多段衔接策略 + 工程语言清洗。**本包不持有图**——图由用户在外部平台自行生成；默认 M1（编号占位），禁止索要图片、禁止因缺图阻断。触发…",
+          "description": "【套装内部技能 · 全流程用户通常无需直接调用；直接说需求给总控 short-drama-director 即可，总控会自动路由到本技能】【漫剧老李 V9.0.0 套装 · 子技能】投喂适配引擎（交付层）：分镜稿→可投喂提示词的最后一关。A/B/C 三种输出模式（默认 C 导演轨纯净版）+ 输出前投喂层闸门（节奏/台词时长/字数/可投喂语义/图片数量/编号一致性**+素材形态一致性**）+ 素材映射与人物锚定 + **《素材接线单》** + 多段衔接策略 + 工程语言清洗。**本包不持有图**——图由用户在外部平台自行生成；默认 M1（编号占位），禁止索要图片、禁止因缺图阻断。触发词：转Se…",
           "name": "sd-feed-engine",
           "path": "sd-feed-engine/SKILL.md"
         },
         {
-          "description": "【套装内部技能 · 全流程用户通常无需直接调用；直接说需求给总控 short-drama-director 即可，总控会自动路由到本技能】【漫剧老李 V8.2.0-SLIM 套装 · 子技能】成片质检与连续性管理专精引擎：跨镜/跨集一致性台账、剪辑转场设计与 Seedance 15 秒分段门、声音设计模板、后期音乐与声音设计（BGM Cue Sheet/音乐搜索词/AI 音乐提示词/版权检查）、出稿机检使用。**一致性门按素材形态改判**（M0/M1 比文字档案；M2 才做图像级核验；本包不持有图，禁止索要图片、禁止虚假核验断言）。触发词：审查、质检、连续性检查、看片、拉片、台词诊断后复核、…",
+          "description": "【套装内部技能 · 全流程用户通常无需直接调用；直接说需求给总控 short-drama-director 即可，总控会自动路由到本技能】【漫剧老李 V9.0.0 套装 · 子技能】成片质检与连续性管理专精引擎：跨镜/跨集一致性台账、剪辑转场设计与 Seedance 15 秒分段门、声音设计模板、后期音乐与声音设计（BGM Cue Sheet/音乐搜索词/AI 音乐提示词/版权检查）、出稿机检使用。**一致性门按素材形态改判**（M0/M1 比文字档案；M2 才做图像级核验；本包不持有图，禁止索要图片、禁止虚假核验断言）。触发词：审查、质检、连续性检查、看片、拉片、台词诊断后复核、剪辑转场、…",
           "name": "sd-qc-engine",
           "path": "sd-qc-engine/SKILL.md"
         },
         {
-          "description": "【套装内部技能 · 全流程用户通常无需直接调用；直接说需求给总控 short-drama-director 即可，总控会自动路由到本技能】【漫剧老李 V8.2.0-SLIM 套装 · 子技能】真人写实打斗专精引擎——负责现代格斗/警匪追逐/悬疑暗杀/喜剧打斗/儿童向打斗，以及小规模多人战斗（1v2/1v3/2v2/3v3）的动作设计与 Seedance 2.5/2.0 投喂提示词生产：R1 写实克制档、11 环动作动力链、真实格斗招式库（19 门武学/36 路腿法/擒拿 36 式）、防守三态与闪避大幅化、多人战斗调度、真实受力反馈与合规转译。触发词：真人打斗、写实格斗、现代搏击、警匪追逐、悬…",
+          "description": "【套装内部技能 · 全流程用户通常无需直接调用；直接说需求给总控 short-drama-director 即可，总控会自动路由到本技能】【漫剧老李 V9.0.0 套装 · 子技能】真人写实打斗专精引擎——负责现代格斗/警匪追逐/悬疑暗杀/喜剧打斗/儿童向打斗，以及小规模多人战斗（1v2/1v3/2v2/3v3）的动作设计与 Seedance 2.6/2.5/2.0 投喂提示词生产：R1 写实克制档、11 环动作动力链、真实格斗招式库（19 门武学/36 路腿法/擒拿 36 式）、防守三态与闪避大幅化、多人战斗调度、真实受力反馈与合规转译。触发词：真人打斗、写实格斗、现代搏击、警匪追逐、悬疑…",
           "name": "sd-real-engine",
           "path": "sd-real-engine/SKILL.md"
         },
         {
-          "description": "【套装内部技能 · 全流程用户通常无需直接调用；直接说需求给总控 short-drama-director 即可，总控会自动路由到本技能】【漫剧老李 V8.2.0-SLIM 套装 · 子技能 · 〇·1 素材来源锁 · 对标采风】素材采风与对标情报引擎（轻量版）：用户说「我要对标某个爆款」时，把该剧的公开信息从全网（含外网）找回来，按固定格式交付一份《对标情报卡》。核心能力——短剧信源分级清单（平台官方榜 / 数据指数站 / 行业媒体 / 社媒讨论 / 外网指数）、采风四步（定目标→定信源→检索→落卡）、对标情报卡十三项字段模板（含可迁移点与不可迁移点）、六条证据纪律（不编造 / 时点必标…",
+          "description": "【套装内部技能 · 全流程用户通常无需直接调用；直接说需求给总控 short-drama-director 即可，总控会自动路由到本技能】【漫剧老李 V9.0.0 套装 · 子技能 · 〇·1 素材来源锁 · 对标采风】素材采风与对标情报引擎（轻量版）：用户说「我要对标某个爆款」时，把该剧的公开信息从全网（含外网）找回来，按固定格式交付一份《对标情报卡》。核心能力——短剧信源分级清单（平台官方榜 / 数据指数站 / 行业媒体 / 社媒讨论 / 外网指数）、采风四步（定目标→定信源→检索→落卡）、对标情报卡十三项字段模板（含可迁移点与不可迁移点）、六条证据纪律（不编造 / 时点必标 / 来源必…",
           "name": "sd-recon-engine",
           "path": "sd-recon-engine/SKILL.md"
         },
         {
-          "description": "【套装内部技能 · 全流程用户通常无需直接调用；直接说需求给总控 short-drama-director 即可，总控会自动路由到本技能】【漫剧老李 V8.2.0-SLIM 套装 · 子技能】剧本创作与小说改编专精引擎：执行六阶段编剧链（来源登记→IP 与角色开发→全剧开发圣经→分集规划→正式剧本→五席圆桌审核＋授权后精修/重写），把小说、网文、大纲或已有剧本改编为来源可追溯、分集完整、台词可演的专业短剧/漫剧文字剧本。**另含「外来剧本润色层」——外部标准剧本（只有「角色：台词」、缺神态/动作/状态栏）→ 补表演层与调度层 → 适配本包分镜铁律；润色只补不动（不改台词/事件/人物），产出须…",
+          "description": "【套装内部技能 · 全流程用户通常无需直接调用；直接说需求给总控 short-drama-director 即可，总控会自动路由到本技能】【漫剧老李 V9.0.0 套装 · 子技能】剧本创作与小说改编专精引擎：执行六阶段编剧链（来源登记→IP 与角色开发→全剧开发圣经→分集规划→正式剧本→五席圆桌审核＋授权后精修/重写），把小说、网文、大纲或已有剧本改编为来源可追溯、分集完整、台词可演的专业短剧/漫剧文字剧本。**另含「外来剧本润色层」——外部标准剧本（只有「角色：台词」、缺神态/动作/状态栏）→ 补表演层与调度层 → 适配本包分镜铁律；润色只补不动（不改台词/事件/人物），产出须回签用户确…",
           "name": "sd-script-engine",
           "path": "sd-script-engine/SKILL.md"
         },
         {
-          "description": "【套装内部技能 · 全流程用户通常无需直接调用；直接说需求给总控 short-drama-director 即可，总控会自动路由到本技能】【漫剧老李 V8.2.0-SLIM 套装 · 子技能】文戏/日常戏分镜专精引擎（短剧视感版）：短剧视感机位体系 + 镜头经济性 + 表演克制 + 段内衔接5维度与运镜5模式，将小说/剧本原文转化为极简文字分镜脚本；**并产出故事板图（★标准出图资产）：每段一张多面板图，按动作相位七态拆格（起势/过程/接触/顶点/结果/反应/出口），格数由动作复杂度决定而非机械九宫格，出口帧=下段入口帧，CLEAN_GRID 干净版供生图 + 可选技术标注版**。**★ 须…",
+          "description": "【套装内部技能 · 全流程用户通常无需直接调用；直接说需求给总控 short-drama-director 即可，总控会自动路由到本技能】【漫剧老李 V9.0.0 套装 · 子技能】文戏/日常戏分镜专精引擎（短剧视感版）：短剧视感机位体系 + 镜头经济性 + 表演克制 + 段内衔接5维度与运镜5模式，将小说/剧本原文转化为极简文字分镜脚本；**并产出故事板图（★标准出图资产）：每段一张多面板图，按动作相位七态拆格（起势/过程/接触/顶点/结果/反应/出口），格数由动作复杂度决定而非机械九宫格，出口帧=下段入口帧，CLEAN_GRID 干净版供生图 + 可选技术标注版**。**★ 须感知 I…",
           "name": "sd-storyboard-engine",
           "path": "sd-storyboard-engine/SKILL.md"
         },
         {
-          "description": "【套装内部技能 · 全流程用户通常无需直接调用；直接说需求给总控 short-drama-director 即可，总控会自动路由到本技能】【漫剧老李 V8.2.0-SLIM 套装 · 子技能】玄幻仙侠打戏专精引擎——负责玄幻修仙/仙侠斗法/神魔异能/高燃国漫的打斗分镜与投喂提示词生成：黄金打戏颗粒度（2~3秒整秒细切·一镜一动一反馈）、双向攻防力量互换（防沙包化）、终结收束四大空间闭环协议、尺度四件套与画面几何、13种三层复合元素、法武合一招式总库、写实/修仙双轨物理参数库。触发词：玄幻打斗、仙侠斗法、法术对轰、万剑归宗、剑阵、法阵、法相、神魔大战、大招终结技、仙侠修真。套装成员：总控 sh…",
+          "description": "【套装内部技能 · 全流程用户通常无需直接调用；直接说需求给总控 short-drama-director 即可，总控会自动路由到本技能】【漫剧老李 V9.0.0 套装 · 子技能】玄幻仙侠打戏专精引擎——负责玄幻修仙/仙侠斗法/神魔异能/高燃国漫的打斗分镜与投喂提示词生成：黄金打戏颗粒度（2~3秒整秒细切·一镜一动一反馈）、双向攻防力量互换（防沙包化）、终结收束四大空间闭环协议、尺度四件套与画面几何、13种三层复合元素、法武合一招式总库、写实/修仙双轨物理参数库。触发词：玄幻打斗、仙侠斗法、法术对轰、万剑归宗、剑阵、法阵、法相、神魔大战、大招终结技、仙侠修真。套装成员：总控 short-d…",
           "name": "sd-xuanhuan-engine",
           "path": "sd-xuanhuan-engine/SKILL.md"
         },
         {
-          "description": "【漫剧老李AIGC 全流程Skill · V8.2.0-SLIM 精简套装版】抖音/红果爆款短剧与漫剧的工业化编剧＋视听导演系统（1 总控 + 10 子技能 · 四层纵深）。走通 剧本开发 → 分镜 → 资产提示词 → 打戏 → 投喂稿 → 出稿质检 全链路，产出可直接投喂 Seedance 2.5 / 2.0 的视频提示词组（模型版本强制锁定）。⚠️ 动手前五道前置锁（① 素材来源 ② 模型版本 ③ 画幅 ④ 交付形态 ⑤ 段缝衔接）＋ 画风锁：任何一道未指定时，必须停下询问用户并把选项摆出来让他勾，禁止默认跳过、禁止替用户推断——这是硬门，不是建议；另含动作强度三档定档。触发场景：写短剧…",
+          "description": "【漫剧老李AIGC 全流程Skill · V9.0.0 正式版】抖音/红果爆款短剧与漫剧的工业化编剧＋视听导演系统（1 总控 + 10 子技能 · 四层纵深）。走通 剧本开发 → 分镜 → 资产提示词 → 打戏 → 投喂稿 → 出稿质检 全链路，产出可直接投喂 Seedance 2.6 / 2.5 / 2.0 的视频提示词组（模型版本强制锁定）。⚠️ 动手前三组 8 项必选前置锁（发行市场与合规轨 / 素材来源 / 模型版本 / 画幅 / 角色板式 / 场景方案 / 黑白素描故事板 / 画风锁；多段任务另加 1 项 D 段缝衔接 = 共 9 项；交付形态已取消前置锁，统一走迷你工作台内置导出…",
           "name": "short-drama-director",
           "path": "short-drama-director/SKILL.md"
         }
@@ -3048,7 +3048,7 @@
           "path": "script-generator/SKILL.md"
         },
         {
-          "description": "爆款编剧skill（飞书版）。把一句口述、零散画面、大纲或对标作品发展成可演的中文Markdown剧本。用《The Coffee Break Screenwriter》方法卡构思人物与反转，细写对白、表演、场景质感和调度，支持直接成稿、共创、续写、定点修改、评估及参考片研究。可选飞书协作，定稿及采用修订同步同一项目。",
+          "description": "爆款编剧skill（飞书版）。把一句口述、零散画面、大纲或对标作品发展成可演的中文Markdown剧本。用《The Coffee Break Screenwriter》方法卡发展人物与反转，选择叙事结构，细写对白、表演、场景质感和调度，支持直接成稿、共创、续写、定点修改、评估及参考片研究。可选飞书协作，定稿及采用修订同步同一项目。",
           "name": "viral-screenwriter",
           "path": "viral-screenwriter/SKILL.md"
         }
@@ -3191,7 +3191,7 @@
           "path": "skills/drama-script/SKILL.md"
         },
         {
-          "description": "把已确认的单集剧本和可用角色、场景、道具资产拆成连续的镜头级视频片段，并为每个片段编写可直接提交 Seedance 2.0 系列的视频提示词。适用于短剧分镜、镜头节奏设计、参考图绑定、对白音效编排和视频生成前的提示词生产。",
+          "description": "把已确认的单集剧本和可用角色、场景、道具资产拆成连续的视频片段，或按用户要求局部优化一个现有分镜的镜头编排。",
           "name": "drama-shot-prompt",
           "path": "skills/drama-shot-prompt/SKILL.md"
         },
@@ -3250,7 +3250,7 @@
       "branch": "main",
       "skills": [
         {
-          "description": "Develop stories, scene ideas or references into visual concepts and model-native image prompts. Use for cinematic creation, plain-language photography guidance, camera/lens/focal-length selection, sourced equipment and film-shot lookup, Dream Decode, continuity, visual asset preparation and result…",
+          "description": "Develop stories, art references and results into visual concepts, model-native image prompts and Kling 4.5 Preview video prompts (可灵, Keling). Use for creative exploration, aesthetic direction, Dream Critic (审片、AI感、画面层次), visual storytelling (画风驱动动作、因果、道具连续性), first-frame selection (分镜图、首尾帧、循环), co…",
           "name": "zy-cinematic-realism",
           "path": "zy-cinematic-realism/SKILL.md"
         }
@@ -3402,9 +3402,19 @@
           "path": "skills/muse-google-veo-web/SKILL.md"
         },
         {
+          "description": "Generate, extend, and edit video with Meta Muse Video 2 (muse-video-2.0): multi-shot prompts, reference images and audio, extension chaining, video-to-video edits, native dialogue, and cost control at per-second billing. Use when the backend is Muse Video 2 in the Muse app, the Meta Model API, Muse…",
+          "name": "muse-video-2",
+          "path": "skills/muse-video-2/SKILL.md"
+        },
+        {
           "description": "Plan AI video like a production: beats, shot lists, storyboards, review gates, and a fast-track for simple jobs. Use when a video needs more than one shot, or when generations keep drifting off-story.",
           "name": "story-and-shots",
           "path": "skills/story-and-shots/SKILL.md"
+        },
+        {
+          "description": "All-in-one entry point for making a video with this pack: one intake, a route to the skill that owns each step, and five gates from brief to delivery. Use when starting a video job and you are not sure which skill to open first, or when a job spans planning, generation, editing, and export.",
+          "name": "video-production",
+          "path": "skills/video-production/SKILL.md"
         },
         {
           "description": "Write text-to-video and image-to-video prompts that hold up in real generation. Shot-brief grammar, JSON prompting, negative prompts, and failure-mode hardening. Use when drafting, reviewing, or fixing a video generation prompt for any model.",
@@ -3417,7 +3427,7 @@
           "path": "skills/video-qa/SKILL.md"
         }
       ],
-      "total": 10
+      "total": 12
     },
     "wddxh/ShortVideoDirector": {
       "branch": "main",
@@ -3666,7 +3676,7 @@
       "branch": "main",
       "skills": [
         {
-          "description": "Acts as a director and previs supervisor for film, video, and AI filmmaking. Turns scripts, prose, briefs, or existing image and video assets into production deliverables — subtext breakdown, beat sheet, director's book, blocking and staging, shot list with coverage, keyframe and storyboard prompts…",
+          "description": "Acts as a director and previs supervisor for film, video, and AI filmmaking. Turns scripts, prose, briefs, or existing image and video assets into production deliverables: subtext breakdown, beat sheet, director's book, blocking and staging, shot list with coverage, keyframe and storyboard prompts,…",
           "name": "cinematic-director",
           "path": "SKILL.md"
         }
@@ -3766,11 +3776,6 @@
       "branch": "main",
       "skills": [
         {
-          "description": "【仅限仓库维护者显式调用，勿自动触发】在维护者授权的只读隔离会话中研读短剧项目材料与成片，提炼脱敏创作指南、按级验证规则或降级废止旧规则。绝不用于日常短剧创作、未授权取数或媒体生成。",
-          "name": "short-drama-knowhow",
-          "path": "maintainers/skills/short-drama-knowhow/SKILL.md"
-        },
-        {
           "description": "从短剧剧本拆解并维护人物、造型、场景、道具、角色声线设定及跨场连戏锁，写入《视觉设定.md》。用于“拆角色/场景/道具”“做视觉设定”“判断沿用或新造型”“更新造型状态与声线”；不写图片或视频提示词，不负责跨文档审查或媒体生成。",
           "name": "short-drama-assets",
           "path": "skills/short-drama-assets/SKILL.md"
@@ -3831,7 +3836,7 @@
           "path": "skills/short-drama/SKILL.md"
         }
       ],
-      "total": 13
+      "total": 12
     },
     "zhaihao118/Micro-Drama-Skills": {
       "branch": "main",
