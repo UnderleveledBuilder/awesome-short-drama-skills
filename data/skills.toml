@@ -1300,6 +1300,20 @@ models  = ["kling"]
 agents  = ["claude-code", "codex", "gemini-cli"]
 checked = 2026-11-18
 
+[[skills]]
+repo    = "AceDataCloud/Skills"
+name    = "Seedance Video"
+desc    = "用分镜首尾帧或参考图生成短片，按任务编号取回结果，也可编辑或续接已有片段"
+desc_en = "Generate clips from storyboard frames or reference images, retrieve results by task ID, and edit or extend existing clips."
+group   = "visual"
+stages  = ["production"]
+format  = "skill"
+lang    = "en"
+models  = ["seedance"]
+install = "npx skills add acedatacloud/skills --skill seedance-video"
+note    = "仅安装仓库中的 seedance-video。由 Ace Data Cloud 维护，生成需开通付费 API。"
+note_en = "Installs only seedance-video from the collection. Maintained by Ace Data Cloud, with paid API access required for generation."
+
 # ───────────────────────── 上游：IP 评估与故事拆解 ─────────────────────────
 
 [[skills]]
