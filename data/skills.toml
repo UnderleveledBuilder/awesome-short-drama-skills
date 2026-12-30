@@ -451,6 +451,22 @@ checked = 2026-11-23
 
 # ───────────────────────── 编剧 ─────────────────────────
 
+
+[[skills]]
+repo    = "lingozhi/scenepond-mcp"
+desc    = "短剧与漫剧 Agent Skill（含 CLI/MCP）：把剧本拆成 9:16 分镜、2K 角色图与带原生音画视频"
+desc_en = "Short-drama and manju Agent Skills (including ai-short-drama-director), CLI, and progressive MCP server: breaks scripts into 9:16 storyboards, 2K character sheets, and native-audio video clips"
+group   = "pipeline"
+stages  = ["character", "storyboard", "prompt", "production"]
+format  = "skill"
+lang    = "en"
+agents  = ["claude-code", "codex", "cursor", "opencode", "gemini-cli"]
+models  = ["seedance", "kling"]
+install = "npx skills add lingozhi/scenepond-mcp"
+note    = "需要 Scenepond API Key 才可调用出片接口；支持 --dry-run 本地校验"
+note_en = "Requires a Scenepond API key to run generation calls; supports --dry-run validation"
+checked = 2026-12-30
+
 [[skills]]
 repo    = "lixiaoxiao9888-create/short-drama-factory"
 desc    = "抖音/红果短剧工业化编剧：一句创意或一部网文 → 60–100 集带付费卡点的剧本，配钩子、断章、反转公式和机检规则"
