@@ -449,6 +449,17 @@ note    = "只有 Codex 出图加 Grok 出片的组合做完过整部（6 集横
 note_en = "Only Codex images plus Grok video have produced complete works (a 6-episode landscape drama and three vertical shorts); other tools are untested."
 checked = 2026-11-23
 
+[[skills]]
+repo    = "liujiang2218931557/ai-video-director-skills"
+desc    = "短剧与漫剧导演 4 模块 skill：分镜调度、镜头衔接与省略剪辑，附 Python 连贯扫描与 FFmpeg 帧级审片工具"
+desc_en = "Four-module AI short-drama directing skills for Kling and Seedance: storyboards, shot continuity, ellipsis editing, plus zero-API-cost Python continuity scanner and FFmpeg frame-level cut auditor"
+group   = "pipeline"
+stages  = ["drafting", "storyboard", "prompt", "production", "revision"]
+format  = "skill"
+lang    = "zh"
+agents  = ["codex", "cursor"]
+models  = ["kling", "seedance"]
+
 # ───────────────────────── 编剧 ─────────────────────────
 
 [[skills]]
