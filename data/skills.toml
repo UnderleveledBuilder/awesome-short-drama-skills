@@ -1494,6 +1494,15 @@ lang    = "multi"
 checked = 2026-10-13
 
 [[skills]]
+repo    = "26IMT/reeltv"
+desc    = "ReelTV：开源 AI 短剧创作平台 + 可自部署会员站，无限画布剧本、智能分镜、九宫格出图、图生视频、多轨剪辑与 3D 白模导演台，内置 15 个短剧 Skill 与 19 个 MCP 工具"
+desc_en = "ReelTV: open-source AI short-drama platform and self-hostable membership site; infinite canvas with script, storyboard, nine-grid contact sheet, image-to-video, multi-track editor and 3D blocking stage, 15 skills and 19 MCP tools"
+group   = "platform"
+stages  = ["drafting", "storyboard", "production", "prompt"]
+format  = "app"
+lang    = "multi"
+
+[[skills]]
 repo    = "chatfire-AI/huobao-drama"
 desc    = "火宝短剧：一句话生成完整短剧，从剧本到成片全自动"
 desc_en = "Huobao Drama: generates a complete short drama from one sentence, fully automated from script to final video"
